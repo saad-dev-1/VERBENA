@@ -1,0 +1,349 @@
+import AdminLayout from '@/Layouts/AdminLayout';
+import { Head, Link } from '@inertiajs/react';
+import { BarChart3, ExternalLink } from 'lucide-react';
+import { TrendingUp, TrendingDown, Users, FileText, DollarSign, AlertCircle, Download, LifeBuoy, Mail } from 'lucide-react';
+
+interface Stats {
+    total_clients: number;
+    active_clients: number;
+    suspended_clients: number;
+    mrr: number;
+    arr: number;
+    churn_rate: number;
+    total_content: number;
+    published_content: number;
+    pending_content: number;
+    total_revenue: number;
+    unpaid_revenue: number;
+    unread_messages: number;
+    open_tickets: number;
+}
+
+interface MonthData {
+    month: string;
+    revenue?: number;
+    clients?: number;
+}
+
+interface TopClient {
+    id: number;
+    company_name: string;
+    user_email: string | null;
+    plan: string | null;
+    monthly_price: number;
+    total_paid: number;
+    content_count: number;
+}
+
+interface Props {
+    stats: Stats;
+    revenueByMonth: MonthData[];
+    clientsByMonth: MonthData[];
+    topClients: TopClient[];
+    recentClients: any[];
+    recentContent: any[];
+    recentInvoices: any[];
+}
+
+export default function AdminDashboard({
+    stats,
+    revenueByMonth,
+    clientsByMonth,
+    topClients,
+    recentClients,
+    recentContent,
+    recentInvoices,
+}: Props) {
+    const formatDate = (dateStr: string) => {
+        const date = new Date(dateStr);
+        const diffH = Math.floor((Date.now() - date.getTime()) / (1000 * 60 * 60));
+        if (diffH < 1) return 'Just now';
+        if (diffH < 24) return `${diffH}h ago`;
+        const diffD = Math.floor(diffH / 24);
+        if (diffD === 1) return '1 day ago';
+        return `${diffD}d ago`;
+    };
+
+    // Primary stat cards
+    const primaryStats = [
+        {
+            label: 'MRR',
+            value: `$${stats.mrr.toLocaleString()}`,
+            subtext: `${stats.active_clients} active subscriptions`,
+            icon: DollarSign,
+            color: 'text-green-600',
+            bg: 'bg-green-50',
+        },
+        {
+            label: 'ARR',
+            value: `$${stats.arr.toLocaleString()}`,
+            subtext: 'Annual run rate',
+            icon: TrendingUp,
+            color: 'text-blue-600',
+            bg: 'bg-blue-50',
+        },
+        {
+            label: 'Total Revenue',
+            value: `$${stats.total_revenue.toLocaleString()}`,
+            subtext: stats.unpaid_revenue > 0 ? `$${stats.unpaid_revenue} unpaid` : 'All invoices paid',
+            icon: DollarSign,
+            color: 'text-verbena-gold',
+            bg: 'bg-verbena-gold/10',
+        },
+        {
+            label: 'Churn Rate',
+            value: `${stats.churn_rate}%`,
+            subtext: 'Cancelled / total subscriptions',
+            icon: stats.churn_rate > 10 ? TrendingDown : TrendingUp,
+            color: stats.churn_rate > 10 ? 'text-red-600' : 'text-green-600',
+            bg: stats.churn_rate > 10 ? 'bg-red-50' : 'bg-green-50',
+        },
+    ];
+
+    // Secondary stat cards
+    const secondaryStats = [
+        { label: 'Total Clients', value: stats.total_clients, subtext: `${stats.active_clients} active` },
+        { label: 'Total Content', value: stats.total_content, subtext: `${stats.published_content} published` },
+        { label: 'Open Tickets', value: stats.open_tickets, subtext: 'Need attention' },
+        { label: 'Unread Messages', value: stats.unread_messages, subtext: 'Contact inquiries' },
+    ];
+
+    // Calculate max for chart scaling
+    const maxRevenue = Math.max(...revenueByMonth.map((m) => m.revenue || 0), 1);
+
+    return (
+        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-verbena-text">Admin Dashboard</h1>}>
+            <Head title="Admin Dashboard — Verbena" />
+
+            {/* Header */}
+            <div className="flex flex-wrap gap-2">
+    <a
+        href="https://analytics.google.com/analytics/web/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-md hover:bg-blue-700 transition text-sm font-medium"
+    >
+        <BarChart3 size={16} />
+        Google Analytics
+        <ExternalLink size={12} />
+    </a>
+    <a
+        href="/admin/clients/report"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 bg-red-600 text-white px-5 py-2.5 rounded-md hover:bg-red-700 transition text-sm font-medium"
+    >
+        <FileText size={16} />
+        PDF Report
+    </a>
+    <a
+        href="/admin/clients/export"
+        className="inline-flex items-center gap-2 border border-verbena-border text-verbena-text px-5 py-2.5 rounded-md hover:border-verbena-text transition text-sm font-medium"
+    >
+        <Download size={16} />
+        CSV
+    </a>
+</div>
+
+            {/* Primary Stats */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
+                {primaryStats.map((stat, i) => {
+                    const Icon = stat.icon;
+                    return (
+                        <div key={i} className="bg-white border border-verbena-border rounded-lg p-5 md:p-6">
+                            <div className="flex items-start justify-between mb-3">
+                                <div className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-verbena-muted">
+                                    {stat.label}
+                                </div>
+                                <div className={`w-8 h-8 rounded-md flex items-center justify-center ${stat.bg} ${stat.color}`}>
+                                    <Icon size={16} strokeWidth={2} />
+                                </div>
+                            </div>
+                            <div className="font-serif text-2xl sm:text-3xl md:text-4xl text-verbena-text mb-1">
+                                {stat.value}
+                            </div>
+                            <div className="text-xs text-verbena-muted">{stat.subtext}</div>
+                        </div>
+                    );
+                })}
+            </div>
+
+            {/* Secondary Stats */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
+                {secondaryStats.map((stat, i) => (
+                    <div key={i} className="bg-white border border-verbena-border rounded-lg p-4 md:p-5">
+                        <div className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-verbena-muted mb-2">
+                            {stat.label}
+                        </div>
+                        <div className="font-serif text-2xl md:text-3xl text-verbena-text mb-1">
+                            {stat.value}
+                        </div>
+                        <div className="text-xs text-verbena-muted">{stat.subtext}</div>
+                    </div>
+                ))}
+            </div>
+
+            {/* Revenue Chart */}
+            <div className="bg-white border border-verbena-border rounded-lg p-5 md:p-8 mb-6 md:mb-8">
+                <div className="flex items-center justify-between mb-6 md:mb-8">
+                    <div>
+                        <h3 className="font-serif text-xl md:text-2xl text-verbena-text mb-1">
+                            Revenue Growth
+                        </h3>
+                        <p className="text-xs md:text-sm text-verbena-muted">Last 6 months</p>
+                    </div>
+                    <div className="text-right">
+                        <div className="font-serif text-2xl md:text-3xl text-verbena-text">
+                            ${stats.total_revenue.toLocaleString()}
+                        </div>
+                        <div className="font-mono text-xs text-green-600 uppercase tracking-wider">
+                            Total
+                        </div>
+                    </div>
+                </div>
+
+                <div className="flex items-end justify-between gap-2 md:gap-4 h-40 md:h-52">
+                    {revenueByMonth.map((data, i) => {
+                        const revenue = data.revenue || 0;
+                        const heightPct = maxRevenue > 0 ? Math.max((revenue / maxRevenue) * 100, 3) : 3;
+
+                        return (
+                            <div key={i} className="flex-1 flex flex-col items-center gap-2 md:gap-3">
+                                <div className="text-xs text-verbena-muted font-mono">
+                                    ${revenue.toLocaleString()}
+                                </div>
+                                <div
+                                    className="w-full bg-gradient-to-t from-verbena-gold to-verbena-gold-light rounded-t transition-all duration-500 hover:opacity-80"
+                                    style={{ height: `${heightPct}%` }}
+                                />
+                                <div className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-verbena-muted">
+                                    {data.month}
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+
+            {/* Two Column Layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
+                {/* Top Clients */}
+                <div className="bg-white border border-verbena-border rounded-lg overflow-hidden">
+                    <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between">
+                        <div>
+                            <h3 className="font-serif text-lg md:text-xl text-verbena-text">Top Clients</h3>
+                            <p className="text-xs text-verbena-muted">By lifetime revenue</p>
+                        </div>
+                        <Link href="/admin/clients" className="text-xs md:text-sm text-red-600 hover:text-red-700 transition">
+                            View all →
+                        </Link>
+                    </div>
+                    <div className="divide-y divide-verbena-border">
+                        {topClients.length > 0 ? topClients.map((client) => (
+                            <div key={client.id} className="p-4 md:p-5 hover:bg-verbena-cream/30 transition">
+                                <div className="flex items-center justify-between gap-3">
+                                    <div className="flex-1 min-w-0">
+                                        <div className="font-medium text-verbena-text text-sm md:text-base truncate">
+                                            {client.company_name}
+                                        </div>
+                                        <div className="text-xs text-verbena-muted truncate">
+                                            {client.user_email}
+                                        </div>
+                                    </div>
+                                    <div className="text-right flex-shrink-0">
+                                        <div className="font-serif text-base md:text-lg text-verbena-text">
+                                            ${client.total_paid.toLocaleString()}
+                                        </div>
+                                        <div className="text-xs text-verbena-muted capitalize">
+                                            {client.plan || '—'}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )) : (
+                            <div className="p-6 text-center text-sm text-verbena-muted">
+                                No clients yet.
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* Recent Invoices */}
+                <div className="bg-white border border-verbena-border rounded-lg overflow-hidden">
+                    <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between">
+                        <div>
+                            <h3 className="font-serif text-lg md:text-xl text-verbena-text">Recent Payments</h3>
+                            <p className="text-xs text-verbena-muted">Latest paid invoices</p>
+                        </div>
+                    </div>
+                    <div className="divide-y divide-verbena-border">
+                        {recentInvoices.length > 0 ? recentInvoices.map((inv) => (
+                            <div key={inv.id} className="p-4 md:p-5 hover:bg-verbena-cream/30 transition">
+                                <div className="flex items-center justify-between gap-3">
+                                    <div className="flex-1 min-w-0">
+                                        <div className="font-mono text-xs text-verbena-text truncate">
+                                            {inv.invoice_number}
+                                        </div>
+                                        <div className="text-xs text-verbena-muted truncate">
+                                            {inv.client?.company_name} · {formatDate(inv.paid_at)}
+                                        </div>
+                                    </div>
+                                    <div className="text-right flex-shrink-0">
+                                        <div className="font-serif text-base md:text-lg text-green-600">
+                                            +${inv.amount.toLocaleString()}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )) : (
+                            <div className="p-6 text-center text-sm text-verbena-muted">
+                                No payments yet.
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            {/* Recent Content */}
+            <div className="bg-white border border-verbena-border rounded-lg overflow-hidden">
+                <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between">
+                    <div>
+                        <h3 className="font-serif text-lg md:text-xl text-verbena-text">Recent Content</h3>
+                        <p className="text-xs text-verbena-muted">Latest pieces across all clients</p>
+                    </div>
+                    <Link href="/admin/content" className="text-xs md:text-sm text-red-600 hover:text-red-700 transition">
+                        View all →
+                    </Link>
+                </div>
+                <div className="divide-y divide-verbena-border">
+                    {recentContent.length > 0 ? recentContent.map((item) => (
+                        <div key={item.id} className="p-4 md:p-5 hover:bg-verbena-cream/30 transition">
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                <div className="flex-1 min-w-0">
+                                    <div className="font-medium text-verbena-text text-sm md:text-base truncate">
+                                        {item.title}
+                                    </div>
+                                    <div className="text-xs text-verbena-muted">
+                                        {item.client?.company_name} · {item.type} · {formatDate(item.created_at)}
+                                    </div>
+                                </div>
+                                <span className={`text-xs px-2 py-1 rounded font-medium whitespace-nowrap self-start ${
+                                    item.status === 'published' ? 'text-green-600 bg-green-50' :
+                                    item.status === 'review' ? 'text-amber-600 bg-amber-50' :
+                                    item.status === 'approved' ? 'text-blue-600 bg-blue-50' :
+                                    'text-verbena-muted bg-verbena-cream'
+                                }`}>
+                                    {item.status}
+                                </span>
+                            </div>
+                        </div>
+                    )) : (
+                        <div className="p-6 text-center text-sm text-verbena-muted">
+                            No content yet.
+                        </div>
+                    )}
+                </div>
+            </div>
+        </AdminLayout>
+    );
+}

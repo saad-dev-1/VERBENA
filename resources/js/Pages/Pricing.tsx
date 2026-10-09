@@ -1,0 +1,152 @@
+import PublicLayout from '@/Layouts/PublicLayout';
+import { Link } from '@inertiajs/react';
+import SEO from '@/Components/SEO';
+
+export default function Pricing() {
+    const tiers = [
+        {
+            name: 'Starter',
+            price: '$400',
+            tagline: 'For small businesses testing content.',
+            features: [
+                { text: '2 blog posts/month', included: true },
+                { text: '10 social posts/month', included: true },
+                { text: 'Basic keyword research', included: true },
+                { text: 'Email support', included: true },
+                { text: 'SEO optimization', included: false },
+                { text: 'Monthly reports', included: false },
+                { text: 'Priority support', included: false },
+            ],
+        },
+        {
+            name: 'Growth',
+            price: '$800',
+            tagline: 'For growing businesses ready to scale.',
+            popular: true,
+            features: [
+                { text: '4 blog posts/month', included: true },
+                { text: '20 social posts/month', included: true },
+                { text: '2 emails/month', included: true },
+                { text: 'SEO optimization', included: true },
+                { text: 'Monthly reports', included: true },
+                { text: 'Priority support', included: true },
+                { text: 'Strategy calls', included: false },
+            ],
+        },
+        {
+            name: 'Premium',
+            price: '$1,500',
+            tagline: 'For businesses that want full coverage.',
+            features: [
+                { text: '8 blog posts/month', included: true },
+                { text: '40 social posts/month', included: true },
+                { text: '4 emails/month', included: true },
+                { text: 'Full SEO + strategy', included: true },
+                { text: 'Bi-weekly reports', included: true },
+                { text: 'Dedicated Slack channel', included: true },
+                { text: 'Strategy calls', included: true },
+            ],
+        },
+    ];
+
+    return (
+        <PublicLayout>
+            <SEO
+                title="Pricing — Simple, Transparent Content Plans"
+                description="No hidden fees. No long-term contracts. Cancel anytime. Plans from $400/month."
+                keywords="content pricing, content marketing plans, blog subscription"
+            />
+
+            {/* Hero */}
+            <section className="bg-verbena-dark text-verbena-cream">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-28 lg:py-40 text-center">
+                    <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-4 md:mb-6">
+                        Pricing
+                    </div>
+                    <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-none mb-6 md:mb-8 max-w-4xl mx-auto">
+                        Simple. Transparent.
+                    </h1>
+                    <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-verbena-cream/70 max-w-2xl mx-auto">
+                        No hidden fees. No long-term contracts. Cancel anytime.
+                    </p>
+                </div>
+            </section>
+
+            {/* Pricing Table */}
+            <section className="bg-verbena-cream">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                        {tiers.map((tier, i) => (
+                            <div
+                                key={i}
+                                className={`rounded-lg p-6 md:p-8 flex flex-col ${
+                                    tier.popular
+                                        ? 'bg-verbena-dark text-verbena-cream border-2 border-verbena-gold relative md:scale-105 md:z-10'
+                                        : 'bg-verbena-surface border border-verbena-border'
+                                }`}
+                            >
+                                {tier.popular && (
+                                    <div className="absolute -top-3 left-6 md:left-8 bg-verbena-gold text-verbena-dark font-mono text-xs uppercase tracking-widest px-3 py-1 rounded">
+                                        Most Popular
+                                    </div>
+                                )}
+                                <div className="font-serif text-xl md:text-2xl mb-2">{tier.name}</div>
+                                <div className="flex items-baseline gap-1 mb-3">
+                                    <span className="font-serif text-4xl md:text-5xl">{tier.price}</span>
+                                    <span className={tier.popular ? 'text-verbena-cream/60 text-sm' : 'text-verbena-muted text-sm'}>/month</span>
+                                </div>
+                                <p className={`text-xs md:text-sm mb-6 md:mb-8 ${tier.popular ? 'text-verbena-cream/70' : 'text-verbena-muted'}`}>
+                                    {tier.tagline}
+                                </p>
+                                <ul className="space-y-2 md:space-y-3 mb-6 md:mb-8 flex-grow">
+                                    {tier.features.map((f, j) => (
+                                        <li
+                                            key={j}
+                                            className={`text-xs md:text-sm flex items-start gap-2 ${!f.included ? 'opacity-30' : ''}`}
+                                        >
+                                            <span className="text-verbena-gold">{f.included ? '✓' : '×'}</span>
+                                            <span className={!f.included ? 'line-through' : ''}>{f.text}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <Link
+                                    href="/register"
+                                    className={`text-center px-6 py-3 rounded transition text-sm ${
+                                        tier.popular
+                                            ? 'bg-verbena-gold text-verbena-dark hover:bg-verbena-gold-dark'
+                                            : 'bg-verbena-text text-verbena-cream hover:bg-verbena-dark'
+                                    }`}
+                                >
+                                    Get Started
+                                </Link>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* FAQ */}
+            <section className="bg-verbena-surface">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+                    <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-verbena-text mb-8 md:mb-12 text-center leading-tight">
+                        Common questions.
+                    </h2>
+                    <div className="space-y-5 md:space-y-6">
+                        {[
+                            { q: 'Can I cancel anytime?', a: 'Absolutely. No long-term contracts. Cancel anytime, no penalties.' },
+                            { q: 'How fast is delivery?', a: 'First batch within 7 days. After that, we follow a monthly schedule.' },
+                            { q: 'Do you handle SEO?', a: 'Yes. Full SEO optimization is included in Growth and Premium packages.' },
+                            { q: 'Is AI content original?', a: 'Yes. AI drafts, human editors refine, and every piece goes through a plagiarism check.' },
+                            { q: 'Is there a setup fee?', a: 'No. Just the monthly subscription. No hidden charges.' },
+                        ].map((item, i) => (
+                            <div key={i} className="border-b border-verbena-border pb-5 md:pb-6">
+                                <div className="font-semibold text-sm md:text-base text-verbena-text mb-2">{item.q}</div>
+                                <div className="text-sm md:text-base text-verbena-muted">{item.a}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        </PublicLayout>
+    );
+}

@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /content/
+Disallow: /requests/
+Disallow: /settings
+Disallow: /billing
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+
+# Sitemap: https://yourdomain.com/sitemap.xml (add after domain purchase)

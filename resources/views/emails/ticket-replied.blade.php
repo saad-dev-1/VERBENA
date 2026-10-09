@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>New Reply</title>
+</head>
+<body style="margin: 0; padding: 0; background: #FAFAF8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background: #FAFAF8; padding: 40px 20px;">
+        <tr>
+            <td align="center">
+                <table width="600" cellpadding="0" cellspacing="0" style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 8px; overflow: hidden;">
+                    <tr>
+                        <td style="background: #1A1A1A; padding: 32px 40px;">
+                            <div style="font-family: Georgia, serif; font-size: 28px; color: #F5F1EA;">Verbena</div>
+                            <div style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #B8925A; margin-top: 4px;">
+                                Support Reply
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 40px;">
+                            <h1 style="font-family: Georgia, serif; font-size: 26px; color: #0F0F0F; margin: 0 0 16px; line-height: 1.2;">
+                                New reply on your ticket.
+                            </h1>
+                            <p style="font-size: 15px; color: #6B6B6B; line-height: 1.6; margin: 0 0 20px;">
+                                Ticket: <strong>{{ $ticket->subject }}</strong>
+                            </p>
+
+                            <div style="background: #FAFAF8; border: 1px solid #E5E2DC; border-left: 3px solid #B8925A; border-radius: 4px; padding: 20px; margin-bottom: 24px;">
+                                <div style="font-size: 12px; color: #6B6B6B; margin-bottom: 8px; font-family: monospace; text-transform: uppercase; letter-spacing: 1px;">
+                                    {{ $reply->is_admin ? 'Verbena Support' : 'You' }}
+                                </div>
+                                <div style="font-size: 15px; color: #0F0F0F; line-height: 1.6; white-space: pre-wrap;">{{ $reply->message }}</div>
+                            </div>
+
+                            <table cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td style="background: #B8925A; border-radius: 4px;">
+                                        <a href="{{ url('/support/' . $ticket->id) }}" style="display: inline-block; padding: 14px 32px; color: #0F0F0F; font-size: 15px; font-weight: 600; text-decoration: none;">
+                                            View Ticket →
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background: #FAFAF8; border-top: 1px solid #E5E2DC; padding: 24px 40px; text-align: center;">
+                            <div style="font-size: 12px; color: #6B6B6B;">
+                                Verbena · Built in Pakistan. Serving the world.
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
