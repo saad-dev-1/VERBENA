@@ -24,6 +24,7 @@ use App\Models\PaymentSubmission;
 use App\Models\Testimonial;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -33,34 +34,38 @@ use Inertia\Inertia;
 // ============================================
 
 Route::get('/', function () {
-    $testimonials = Testimonial::approved()
-        ->orderByDesc('is_featured')
-        ->latest()
-        ->take(6)
-        ->get()
-        ->map(fn ($t) => [
-            'id' => $t->id,
-            'content' => $t->content,
-            'rating' => $t->rating,
-            'author_name' => $t->author_name,
-            'author_role' => $t->author_role,
-            'company_name' => $t->company_name,
-            'is_featured' => $t->is_featured,
-        ]);
+    $testimonials = Cache::remember('home.testimonials', 600, function () {
+        return Testimonial::approved()
+            ->orderByDesc('is_featured')
+            ->latest()
+            ->take(6)
+            ->get()
+            ->map(fn ($t) => [
+                'id' => $t->id,
+                'content' => $t->content,
+                'rating' => $t->rating,
+                'author_name' => $t->author_name,
+                'author_role' => $t->author_role,
+                'company_name' => $t->company_name,
+                'is_featured' => $t->is_featured,
+            ]);
+    });
 
-    $featuredCaseStudies = CaseStudy::published()
-        ->orderByDesc('is_featured')
-        ->latest('published_at')
-        ->take(3)
-        ->get()
-        ->map(fn ($cs) => [
-            'id' => $cs->id,
-            'title' => $cs->title,
-            'slug' => $cs->slug,
-            'industry' => $cs->industry,
-            'excerpt' => $cs->excerpt,
-            'results' => $cs->results,
-        ]);
+    $featuredCaseStudies = Cache::remember('home.case_studies', 600, function () {
+        return CaseStudy::published()
+            ->orderByDesc('is_featured')
+            ->latest('published_at')
+            ->take(3)
+            ->get()
+            ->map(fn ($cs) => [
+                'id' => $cs->id,
+                'title' => $cs->title,
+                'slug' => $cs->slug,
+                'industry' => $cs->industry,
+                'excerpt' => $cs->excerpt,
+                'results' => $cs->results,
+            ]);
+    });
 
     return Inertia::render('Home', [
         'canLogin' => Route::has('login'),
@@ -96,7 +101,7 @@ Route::get('/p/{slug}', function ($slug) {
     $content = ContentPiece::where('slug', $slug)
         ->where('is_public', true)
         ->where('status', 'published')
-        ->with('client')
+        ->with('client:id,company_name')
         ->firstOrFail();
 
     return Inertia::render('PublicContent', ['content' => $content]);
@@ -113,7 +118,10 @@ Route::get('/sitemap.xml', function () {
         ['loc' => url('/case-studies'), 'changefreq' => 'monthly', 'priority' => '0.8'],
     ];
 
-    $publishedContent = ContentPiece::where('is_public', true)->where('status', 'published')->get();
+    $publishedContent = ContentPiece::where('is_public', true)
+        ->where('status', 'published')
+        ->select('slug', 'updated_at')
+        ->get();
 
     foreach ($publishedContent as $piece) {
         $urls[] = [
@@ -159,7 +167,9 @@ Route::middleware(['auth', 'client.access'])->group(function () {
     Route::post('/testimonials', [TestimonialController::class, 'store'])->name('testimonials.store');
     Route::get('/referrals', [ReferralController::class, 'index'])->name('referrals');
 
+    // ----------------------------------------
     // Dashboard
+    // ----------------------------------------
     Route::get('/dashboard', function () {
         /** @var \App\Models\User $user */
         $user = Auth::user();
@@ -186,7 +196,11 @@ Route::middleware(['auth', 'client.access'])->group(function () {
         }
 
         $recentContent = $client
-            ? ContentPiece::where('client_id', $client->id)->latest()->take(4)->get()
+            ? ContentPiece::where('client_id', $client->id)
+                ->select('id', 'title', 'type', 'status', 'word_count', 'created_at')
+                ->latest()
+                ->take(4)
+                ->get()
             : collect();
 
         $subscription = $client
@@ -272,17 +286,26 @@ Route::middleware(['auth', 'client.access'])->group(function () {
     Route::post('/onboarding/welcome-seen', [OnboardingController::class, 'markWelcomeSeen'])->name('onboarding.welcomeSeen');
     Route::post('/onboarding/complete', [OnboardingController::class, 'complete'])->name('onboarding.complete');
 
-    // Content — View
+    // ----------------------------------------
+    // Content — List (optimized columns)
+    // ----------------------------------------
     Route::get('/content', function () {
         /** @var \App\Models\User $user */
         $user = Auth::user();
         $client = $user->client();
-        $contentItems = $client ? ContentPiece::where('client_id', $client->id)->latest()->get() : collect();
+        $contentItems = $client
+            ? ContentPiece::where('client_id', $client->id)
+                ->select('id', 'title', 'type', 'status', 'word_count', 'created_at')
+                ->latest()
+                ->get()
+            : collect();
 
         return Inertia::render('Content', ['contentItems' => $contentItems]);
     })->name('content');
 
-    // Content — Create
+    // ----------------------------------------
+    // Content — Create (permission)
+    // ----------------------------------------
     Route::middleware('client.permission:create_content')->group(function () {
         Route::get('/content/create', function () {
             /** @var \App\Models\User $user */
@@ -311,12 +334,19 @@ Route::middleware(['auth', 'client.access'])->group(function () {
         Route::post('/content/{content}/unpublish', [ContentGenerationController::class, 'unpublish'])->name('content.unpublish');
     });
 
-    // Content Requests
+    // ----------------------------------------
+    // Content Requests — List (optimized)
+    // ----------------------------------------
     Route::get('/requests', function () {
         /** @var \App\Models\User $user */
         $user = Auth::user();
         $client = $user->client();
-        $requests = $client ? ContentRequest::where('client_id', $client->id)->latest()->get() : collect();
+        $requests = $client
+            ? ContentRequest::where('client_id', $client->id)
+                ->select('id', 'type', 'title', 'status', 'priority', 'created_at')
+                ->latest()
+                ->get()
+            : collect();
 
         return Inertia::render('Requests', ['requests' => $requests]);
     })->name('requests');
@@ -354,7 +384,9 @@ Route::middleware(['auth', 'client.access'])->group(function () {
         ]);
     })->name('requests.status');
 
+    // ----------------------------------------
     // Content Detail
+    // ----------------------------------------
     Route::get('/content/{id}', function ($id) {
         $content = ContentPiece::findOrFail($id);
         /** @var \App\Models\User $user */
@@ -376,7 +408,9 @@ Route::middleware(['auth', 'client.access'])->group(function () {
         return Inertia::render('ContentDetail', ['content' => $content]);
     })->name('content.show');
 
+    // ----------------------------------------
     // Reports
+    // ----------------------------------------
     Route::get('/reports', function () {
         /** @var \App\Models\User $user */
         $user = Auth::user();
@@ -404,9 +438,11 @@ Route::middleware(['auth', 'client.access'])->group(function () {
 
         $fourMonthsAgo = now()->subMonths(3)->startOfMonth();
         $driver = DB::connection()->getDriverName();
-        $monthExpr = $driver === 'sqlite'
-            ? "strftime('%Y-%m', created_at)"
-            : "DATE_FORMAT(created_at, '%Y-%m')";
+        $monthExpr = match ($driver) {
+            'sqlite' => "strftime('%Y-%m', created_at)",
+            'pgsql' => "TO_CHAR(created_at, 'YYYY-MM')",
+            default => "DATE_FORMAT(created_at, '%Y-%m')",
+        };
 
         $monthlyRaw = ContentPiece::where('client_id', $client->id)
             ->where('created_at', '>=', $fourMonthsAgo)
@@ -448,7 +484,9 @@ Route::middleware(['auth', 'client.access'])->group(function () {
         ]);
     })->name('reports');
 
+    // ----------------------------------------
     // Billing
+    // ----------------------------------------
     Route::middleware('client.permission:manage_billing')->group(function () {
         Route::get('/billing', function () {
             /** @var \App\Models\User $user */
@@ -465,7 +503,7 @@ Route::middleware(['auth', 'client.access'])->group(function () {
             $unpaidCount = Invoice::where('client_id', $client->id)->where('status', '!=', 'paid')->count();
 
             $submissions = PaymentSubmission::where('client_id', $client->id)
-                ->with('invoice')
+                ->with('invoice:id,invoice_number')
                 ->latest()
                 ->take(20)
                 ->get();
@@ -491,7 +529,9 @@ Route::middleware(['auth', 'client.access'])->group(function () {
         Route::get('/billing/payment-submissions', [PaymentSubmissionController::class, 'index'])->name('billing.payment-submissions.index');
     });
 
+    // ----------------------------------------
     // Settings
+    // ----------------------------------------
     Route::get('/settings', function () {
         /** @var \App\Models\User $user */
         $user = Auth::user();
@@ -516,7 +556,9 @@ Route::middleware(['auth', 'client.access'])->group(function () {
         Route::post('/settings/brand-colors', [SettingsController::class, 'updateBrandColors'])->name('settings.brandColors.update');
     });
 
+    // ----------------------------------------
     // Team
+    // ----------------------------------------
     Route::middleware('client.permission:manage_team')->group(function () {
         Route::get('/team', [TeamController::class, 'index'])->name('team');
         Route::post('/team/invite', [TeamController::class, 'invite'])->name('team.invite');
@@ -526,7 +568,9 @@ Route::middleware(['auth', 'client.access'])->group(function () {
         Route::delete('/team/{id}/cancel', [TeamController::class, 'cancel'])->name('team.cancel');
     });
 
+    // ----------------------------------------
     // Support
+    // ----------------------------------------
     Route::get('/support', [SupportTicketController::class, 'index'])->name('support');
     Route::get('/support/create', [SupportTicketController::class, 'create'])->name('support.create');
     Route::post('/support', [SupportTicketController::class, 'store'])->name('support.store');
@@ -573,19 +617,16 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/messages/{message}/replied', [AdminController::class, 'markMessageReplied'])->name('messages.replied');
     Route::delete('/messages/{message}', [AdminController::class, 'deleteMessage'])->name('messages.delete');
 
-    // Payment Submissions
     Route::get('/payment-submissions', [AdminController::class, 'paymentSubmissions'])->name('payment-submissions');
     Route::post('/payment-submissions/{id}/approve', [AdminController::class, 'approvePaymentSubmission'])->name('payment-submissions.approve');
     Route::post('/payment-submissions/{id}/reject', [AdminController::class, 'rejectPaymentSubmission'])->name('payment-submissions.reject');
 
-    // Testimonials
     Route::get('/testimonials', [AdminController::class, 'testimonials'])->name('testimonials');
     Route::post('/testimonials/{id}/approve', [AdminController::class, 'approveTestimonial'])->name('testimonials.approve');
     Route::post('/testimonials/{id}/reject', [AdminController::class, 'rejectTestimonial'])->name('testimonials.reject');
     Route::post('/testimonials/{id}/feature', [AdminController::class, 'toggleTestimonialFeatured'])->name('testimonials.feature');
     Route::delete('/testimonials/{id}', [AdminController::class, 'deleteTestimonial'])->name('testimonials.delete');
 
-    // Case Studies
     Route::get('/case-studies', [AdminController::class, 'caseStudies'])->name('case-studies');
     Route::get('/case-studies/create', [AdminController::class, 'createCaseStudy'])->name('case-studies.create');
     Route::post('/case-studies', [AdminController::class, 'storeCaseStudy'])->name('case-studies.store');
@@ -595,7 +636,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/case-studies/{id}/toggle-published', [AdminController::class, 'toggleCaseStudyPublished'])->name('case-studies.togglePublished');
     Route::post('/case-studies/{id}/toggle-featured', [AdminController::class, 'toggleCaseStudyFeatured'])->name('case-studies.toggleFeatured');
 
-    // Referrals
     Route::get('/referrals', [AdminController::class, 'referrals'])->name('referrals');
     Route::post('/referrals/{id}/pay', [AdminController::class, 'payReferralCommission'])->name('referrals.pay');
     Route::post('/referrals/{id}/toggle', [AdminController::class, 'toggleReferralStatus'])->name('referrals.toggle');

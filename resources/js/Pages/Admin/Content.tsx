@@ -1,7 +1,7 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, Link, router } from '@inertiajs/react';
-import { useState, useEffect } from 'react';
-import { Trash2, Edit, Eye, X, CheckSquare, Square, Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { Trash2, Edit, Eye, X, CheckSquare, Square, Loader2, Search } from 'lucide-react';
 
 interface ContentRow {
     id: number;
@@ -62,7 +62,6 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
         });
     };
 
-    // Build filter params
     const buildParams = () => {
         const params: Record<string, string> = {};
         if (search) params.search = search;
@@ -72,7 +71,6 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
         return params;
     };
 
-    // Apply filters — full page reload (no preserveState)
     const applyFilters = () => {
         setSelectedIds([]);
         router.get('/admin/content', buildParams(), {
@@ -80,7 +78,6 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
         });
     };
 
-    // Auto-apply on status button click
     const handleStatusClick = (newStatus: string) => {
         setStatus(newStatus);
         setSelectedIds([]);
@@ -96,7 +93,6 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
         });
     };
 
-    // Auto-apply on dropdown change
     const handleClientChange = (newClientId: string) => {
         setClientId(newClientId);
         setSelectedIds([]);
@@ -185,39 +181,46 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
     const allSelected = contentItems.length > 0 && selectedIds.length === contentItems.length;
 
     return (
-        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-verbena-text">Content</h1>}>
+        <AdminLayout header={<h1 className="font-serif text-lg sm:text-xl md:text-2xl text-verbena-text truncate">Content</h1>}>
             <Head title="Content — Admin" />
 
             {/* Header */}
-            <div className="mb-6 md:mb-8">
-                <div className="font-mono text-xs uppercase tracking-[0.25em] text-red-600 mb-2">
+            <div className="mb-4 sm:mb-6 md:mb-8">
+                <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-red-600 mb-1.5 sm:mb-2">
                     Content Moderation
                 </div>
-                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-verbena-text mb-2">
+                <h2 className="font-serif text-xl sm:text-2xl md:text-4xl text-verbena-text mb-1 sm:mb-2 leading-tight">
                     All content pieces.
                 </h2>
-                <p className="text-sm md:text-base text-verbena-muted">
+                <p className="text-xs sm:text-sm md:text-base text-verbena-muted">
                     {contentItems.length} total across all clients
                 </p>
             </div>
 
             {/* Filters */}
-            <div className="bg-white border border-verbena-border rounded-lg p-4 md:p-5 mb-5 md:mb-6 space-y-3">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-                    <div className="md:col-span-2">
-                        <input
-                            type="text"
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            onKeyDown={(e) => e.key === 'Enter' && applyFilters()}
-                            placeholder="Search by title... (press Enter)"
-                            className="w-full border border-verbena-border rounded-md px-3 py-2 bg-verbena-bg text-verbena-text focus:border-red-400 focus:outline-none transition text-sm"
-                        />
-                    </div>
+            <div className="bg-white border border-verbena-border rounded-lg p-3 sm:p-4 md:p-5 mb-4 sm:mb-5 md:mb-6 space-y-3">
+                {/* Search input */}
+                <div className="relative">
+                    <Search
+                        size={14}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 text-verbena-muted pointer-events-none"
+                    />
+                    <input
+                        type="text"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        onKeyDown={(e) => e.key === 'Enter' && applyFilters()}
+                        placeholder="Search by title..."
+                        className="w-full border border-verbena-border rounded-md pl-9 pr-3 py-2 bg-verbena-bg text-verbena-text focus:border-red-400 focus:outline-none transition text-sm"
+                    />
+                </div>
+
+                {/* Client + Type dropdowns */}
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
                     <select
                         value={clientId}
                         onChange={(e) => handleClientChange(e.target.value)}
-                        className="border border-verbena-border rounded-md px-3 py-2 bg-verbena-bg text-verbena-text focus:border-red-400 focus:outline-none transition text-sm"
+                        className="border border-verbena-border rounded-md px-2.5 sm:px-3 py-2 bg-verbena-bg text-verbena-text focus:border-red-400 focus:outline-none transition text-xs sm:text-sm truncate"
                     >
                         <option value="">All Clients</option>
                         {clients.map((c) => (
@@ -227,7 +230,7 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                     <select
                         value={type}
                         onChange={(e) => handleTypeChange(e.target.value)}
-                        className="border border-verbena-border rounded-md px-3 py-2 bg-verbena-bg text-verbena-text focus:border-red-400 focus:outline-none transition text-sm"
+                        className="border border-verbena-border rounded-md px-2.5 sm:px-3 py-2 bg-verbena-bg text-verbena-text focus:border-red-400 focus:outline-none transition text-xs sm:text-sm truncate"
                     >
                         <option value="all">All Types</option>
                         <option value="blog">Blog Post</option>
@@ -236,7 +239,8 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                     </select>
                 </div>
 
-                <div className="flex flex-wrap gap-2 items-center">
+                {/* Status pills */}
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                     {[
                         { key: 'all', label: 'All Status' },
                         { key: 'draft', label: 'Draft' },
@@ -247,71 +251,73 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                         <button
                             key={f.key}
                             onClick={() => handleStatusClick(f.key)}
-                            className={`px-3 py-1.5 rounded text-xs transition ${
+                            className={`px-2.5 sm:px-3 py-1.5 rounded text-[10px] sm:text-xs whitespace-nowrap transition ${
                                 status === f.key
-                                    ? 'bg-verbena-dark text-verbena-cream'
-                                    : 'bg-verbena-bg border border-verbena-border text-verbena-muted hover:border-verbena-text'
+                                    ? 'bg-red-600 text-white'
+                                    : 'bg-verbena-bg border border-verbena-border text-verbena-muted hover:border-red-400 hover:text-red-600'
                             }`}
                         >
                             {f.label}
                         </button>
                     ))}
-                    <div className="ml-auto flex gap-2">
-                        <button
-                            onClick={applyFilters}
-                            className="bg-red-600 text-white px-4 py-1.5 rounded text-xs font-medium hover:bg-red-700 transition"
-                        >
-                            Apply Filters
-                        </button>
-                        <button
-                            onClick={resetFilters}
-                            className="border border-verbena-border text-verbena-muted px-4 py-1.5 rounded text-xs hover:border-verbena-text transition"
-                        >
-                            Reset
-                        </button>
-                    </div>
+                </div>
+
+                {/* Apply Filters + Reset buttons */}
+                <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                    <button
+                        onClick={applyFilters}
+                        className="flex-1 sm:flex-none sm:px-5 bg-red-600 text-white py-2 rounded-md text-xs sm:text-sm font-medium hover:bg-red-700 transition"
+                    >
+                        Apply Filters
+                    </button>
+                    <button
+                        onClick={resetFilters}
+                        className="flex-1 sm:flex-none sm:px-5 border border-verbena-border text-verbena-muted py-2 rounded-md text-xs sm:text-sm hover:border-verbena-text hover:text-verbena-text transition"
+                    >
+                        Reset Filters
+                    </button>
                 </div>
             </div>
 
             {/* Bulk Actions Bar */}
             {selectedIds.length > 0 && (
-                <div className="bg-red-50 border border-red-200 rounded-lg p-3 md:p-4 mb-4 flex flex-wrap items-center gap-2 md:gap-3 sticky top-20 z-20">
-                    <div className="font-medium text-red-900 text-sm">
+                <div className="bg-red-50 border border-red-200 rounded-lg p-2.5 sm:p-3 md:p-4 mb-3 sm:mb-4 flex flex-wrap items-center gap-2 md:gap-3 sticky top-20 z-20">
+                    <div className="font-medium text-red-900 text-xs sm:text-sm whitespace-nowrap">
                         {selectedIds.length} selected
                     </div>
-                    <div className="h-4 w-px bg-red-300" />
+                    <div className="h-4 w-px bg-red-300 hidden sm:block" />
                     <button
                         onClick={() => handleBulkAction('publish')}
                         disabled={bulkProcessing}
-                        className="px-3 py-1.5 bg-green-600 text-white rounded text-xs font-medium hover:bg-green-700 transition disabled:opacity-50"
+                        className="px-2.5 sm:px-3 py-1.5 bg-green-600 text-white rounded text-[10px] sm:text-xs font-medium hover:bg-green-700 transition disabled:opacity-50"
                     >
                         Publish
                     </button>
                     <button
                         onClick={() => handleBulkAction('approve')}
                         disabled={bulkProcessing}
-                        className="px-3 py-1.5 bg-blue-600 text-white rounded text-xs font-medium hover:bg-blue-700 transition disabled:opacity-50"
+                        className="px-2.5 sm:px-3 py-1.5 bg-blue-600 text-white rounded text-[10px] sm:text-xs font-medium hover:bg-blue-700 transition disabled:opacity-50"
                     >
                         Approve
                     </button>
                     <button
                         onClick={() => handleBulkAction('unpublish')}
                         disabled={bulkProcessing}
-                        className="px-3 py-1.5 bg-amber-600 text-white rounded text-xs font-medium hover:bg-amber-700 transition disabled:opacity-50"
+                        className="px-2.5 sm:px-3 py-1.5 bg-amber-600 text-white rounded text-[10px] sm:text-xs font-medium hover:bg-amber-700 transition disabled:opacity-50"
                     >
                         Unpublish
                     </button>
                     <button
                         onClick={() => handleBulkAction('delete')}
                         disabled={bulkProcessing}
-                        className="px-3 py-1.5 bg-red-600 text-white rounded text-xs font-medium hover:bg-red-700 transition disabled:opacity-50 flex items-center gap-1"
+                        className="px-2.5 sm:px-3 py-1.5 bg-red-600 text-white rounded text-[10px] sm:text-xs font-medium hover:bg-red-700 transition disabled:opacity-50 flex items-center gap-1"
                     >
                         {bulkProcessing ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
                         Delete
                     </button>
                     <button
                         onClick={() => setSelectedIds([])}
-                        className="ml-auto text-xs text-red-700 hover:text-red-900 transition flex items-center gap-1"
+                        className="ml-auto text-[10px] sm:text-xs text-red-700 hover:text-red-900 transition flex items-center gap-1"
                     >
                         <X size={12} />
                         Clear
@@ -322,29 +328,58 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
             {/* Content List */}
             {contentItems.length > 0 ? (
                 <>
-                    {/* Mobile cards */}
-                    <div className="lg:hidden space-y-3">
+                    {/* Mobile + Tablet cards */}
+                    <div className="lg:hidden space-y-2.5 sm:space-y-3">
                         {contentItems.map((item) => (
-                            <div key={item.id} className={`bg-white border rounded-lg p-4 ${selectedIds.includes(item.id) ? 'border-red-400 bg-red-50/30' : 'border-verbena-border'}`}>
-                                <div className="flex items-start gap-3 mb-3">
+                            <div
+                                key={item.id}
+                                className={`bg-white border rounded-lg p-3 sm:p-4 ${
+                                    selectedIds.includes(item.id)
+                                        ? 'border-red-400 bg-red-50/30'
+                                        : 'border-verbena-border'
+                                }`}
+                            >
+                                <div className="flex items-start gap-2.5 sm:gap-3 mb-3">
                                     <button
                                         onClick={() => toggleSelect(item.id)}
-                                        className="mt-1 text-verbena-muted hover:text-red-600 transition flex-shrink-0"
+                                        className="mt-1 text-verbena-muted hover:text-red-600 transition shrink-0"
+                                        aria-label="Select item"
                                     >
-                                        {selectedIds.includes(item.id) ? <CheckSquare size={18} className="text-red-600" /> : <Square size={18} />}
+                                        {selectedIds.includes(item.id) ? (
+                                            <CheckSquare size={18} className="text-red-600" />
+                                        ) : (
+                                            <Square size={18} />
+                                        )}
                                     </button>
                                     <div className="flex-1 min-w-0">
-                                        <div className="font-medium text-verbena-text mb-2 text-sm">{item.title}</div>
-                                        <div className="text-xs text-verbena-muted mb-2">{item.client_name} · {formatDate(item.created_at)}</div>
+                                        <div className="font-medium text-verbena-text mb-1.5 text-sm leading-snug break-words">
+                                            {item.title}
+                                        </div>
+                                        <div className="text-[10px] sm:text-xs text-verbena-muted mb-2 truncate">
+                                            {item.client_name} · {formatDate(item.created_at)}
+                                        </div>
                                         <div className="flex items-center gap-2 flex-wrap">
-                                            <span className="font-mono text-xs uppercase tracking-widest text-verbena-gold">{typeLabels[item.type] || item.type}</span>
-                                            <span className="text-xs text-verbena-muted">{item.word_count}w</span>
-                                            <span className={`text-xs px-2 py-0.5 rounded font-medium ${statusColors[item.status] || statusColors['draft']}`}>{item.status}</span>
+                                            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-red-600">
+                                                {typeLabels[item.type] || item.type}
+                                            </span>
+                                            <span className="text-[10px] sm:text-xs text-verbena-muted">
+                                                {item.word_count}w
+                                            </span>
+                                            <span
+                                                className={`text-[10px] sm:text-xs px-2 py-0.5 rounded font-medium capitalize ${
+                                                    statusColors[item.status] || statusColors['draft']
+                                                }`}
+                                            >
+                                                {item.status}
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
                                 <div className="flex gap-2">
-                                    <Link href={`/admin/content/${item.id}/edit`} className="flex-1 inline-flex items-center justify-center gap-1.5 bg-verbena-gold text-verbena-dark py-2 rounded text-xs font-medium">
+                                    <Link
+                                        href={`/admin/content/${item.id}/edit`}
+                                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-verbena-dark text-verbena-cream py-2 rounded text-xs font-medium hover:bg-verbena-text transition"
+                                    >
                                         <Edit size={12} />
                                         Edit
                                     </Link>
@@ -352,7 +387,7 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                                         href={`/content/${item.id}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex-1 inline-flex items-center justify-center gap-1.5 border border-verbena-border text-verbena-text py-2 rounded text-xs font-medium"
+                                        className="flex-1 inline-flex items-center justify-center gap-1.5 border border-verbena-border text-verbena-text py-2 rounded text-xs font-medium hover:border-verbena-text transition"
                                     >
                                         <Eye size={12} />
                                         View
@@ -360,9 +395,13 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                                     <button
                                         onClick={() => handleDelete(item.id, item.title)}
                                         disabled={processing === item.id}
-                                        className="flex-1 inline-flex items-center justify-center gap-1.5 border border-red-300 text-red-600 py-2 rounded text-xs font-medium disabled:opacity-50"
+                                        className="flex-1 inline-flex items-center justify-center gap-1.5 border border-red-300 text-red-600 py-2 rounded text-xs font-medium disabled:opacity-50 hover:bg-red-50 transition"
                                     >
-                                        {processing === item.id ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
+                                        {processing === item.id ? (
+                                            <Loader2 size={12} className="animate-spin" />
+                                        ) : (
+                                            <Trash2 size={12} />
+                                        )}
                                         Delete
                                     </button>
                                 </div>
@@ -380,8 +419,13 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                                             <button
                                                 onClick={toggleSelectAll}
                                                 className="text-verbena-muted hover:text-red-600 transition"
+                                                aria-label="Select all"
                                             >
-                                                {allSelected ? <CheckSquare size={18} className="text-red-600" /> : <Square size={18} />}
+                                                {allSelected ? (
+                                                    <CheckSquare size={18} className="text-red-600" />
+                                                ) : (
+                                                    <Square size={18} />
+                                                )}
                                             </button>
                                         </th>
                                         <th className="text-left px-4 py-3 font-mono text-xs uppercase tracking-widest text-verbena-muted">Title</th>
@@ -394,13 +438,23 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                                 </thead>
                                 <tbody className="divide-y divide-verbena-border">
                                     {contentItems.map((item) => (
-                                        <tr key={item.id} className={`hover:bg-verbena-cream/30 transition ${selectedIds.includes(item.id) ? 'bg-red-50/30' : ''}`}>
+                                        <tr
+                                            key={item.id}
+                                            className={`hover:bg-verbena-cream/30 transition ${
+                                                selectedIds.includes(item.id) ? 'bg-red-50/30' : ''
+                                            }`}
+                                        >
                                             <td className="px-4 py-4">
                                                 <button
                                                     onClick={() => toggleSelect(item.id)}
                                                     className="text-verbena-muted hover:text-red-600 transition"
+                                                    aria-label="Select row"
                                                 >
-                                                    {selectedIds.includes(item.id) ? <CheckSquare size={18} className="text-red-600" /> : <Square size={18} />}
+                                                    {selectedIds.includes(item.id) ? (
+                                                        <CheckSquare size={18} className="text-red-600" />
+                                                    ) : (
+                                                        <Square size={18} />
+                                                    )}
                                                 </button>
                                             </td>
                                             <td className="px-4 py-4">
@@ -409,11 +463,13 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                                             </td>
                                             <td className="px-4 py-4 text-sm text-verbena-text">{item.client_name}</td>
                                             <td className="px-4 py-4">
-                                                <span className="font-mono text-xs uppercase tracking-widest text-verbena-gold">{typeLabels[item.type] || item.type}</span>
+                                                <span className="font-mono text-xs uppercase tracking-widest text-red-600">
+                                                    {typeLabels[item.type] || item.type}
+                                                </span>
                                             </td>
                                             <td className="px-4 py-4 text-sm text-verbena-muted">{item.word_count}</td>
                                             <td className="px-4 py-4">
-                                                <span className={`text-xs px-2 py-1 rounded font-medium ${statusColors[item.status] || statusColors['draft']}`}>
+                                                <span className={`text-xs px-2 py-1 rounded font-medium capitalize ${statusColors[item.status] || statusColors['draft']}`}>
                                                     {item.status}
                                                 </span>
                                             </td>
@@ -421,7 +477,7 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                                                 <div className="flex items-center justify-end gap-1">
                                                     <Link
                                                         href={`/admin/content/${item.id}/edit`}
-                                                        className="p-1.5 text-verbena-gold hover:bg-verbena-cream rounded transition"
+                                                        className="p-1.5 text-verbena-dark hover:bg-verbena-cream rounded transition"
                                                         title="Edit"
                                                     >
                                                         <Edit size={14} />
@@ -441,7 +497,11 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                                                         className="p-1.5 text-red-600 hover:bg-red-50 rounded transition disabled:opacity-50"
                                                         title="Delete"
                                                     >
-                                                        {processing === item.id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
+                                                        {processing === item.id ? (
+                                                            <Loader2 size={14} className="animate-spin" />
+                                                        ) : (
+                                                            <Trash2 size={14} />
+                                                        )}
                                                     </button>
                                                 </div>
                                             </td>
@@ -453,7 +513,7 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                     </div>
                 </>
             ) : (
-                <div className="bg-white border border-verbena-border rounded-lg p-12 text-center text-verbena-muted">
+                <div className="bg-white border border-verbena-border rounded-lg p-8 sm:p-12 text-center text-verbena-muted text-sm">
                     No content found matching your filters.
                 </div>
             )}

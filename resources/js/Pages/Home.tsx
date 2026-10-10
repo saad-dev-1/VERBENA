@@ -40,7 +40,7 @@ function TypingHeadline() {
     }, [charIndex, isDeleting, wordIndex]);
 
     return (
-        <span className="text-verbena-gold">
+        <span className="text-verbena-gold inline-block">
             {display}
             <span className="animate-pulse-bg">|</span>
         </span>
@@ -85,51 +85,56 @@ export default function Home({
 
             {/* HERO */}
             <section className="bg-dark-premium grain-overlay text-verbena-cream relative overflow-hidden">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24 md:pt-20 md:pb-28 lg:pt-24 lg:pb-32 relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                        <div className="lg:col-span-7">
-                            <div className="flex items-center gap-3 mb-6 md:mb-8">
-                                <span className="w-8 h-px bg-verbena-gold" />
-                                <span className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-20 md:pt-16 md:pb-24 lg:pt-24 lg:pb-32 relative z-10">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-8 lg:gap-10 items-center">
+                        {/* Text */}
+                        <div className="md:col-span-7 min-w-0">
+                            <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6 md:mb-8">
+                                <span className="w-6 sm:w-8 h-px bg-verbena-gold shrink-0" />
+                                <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.25em] text-verbena-gold whitespace-nowrap">
                                     AI-Native Content Studio
                                 </span>
                             </div>
-                            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] leading-[1.02] mb-6 md:mb-8 max-w-[720px] tracking-[-0.025em]">
+
+                            <h1 className="font-serif text-4xl xs:text-5xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.05] md:leading-[1.05] mb-5 sm:mb-6 md:mb-7 lg:mb-8 tracking-[-0.025em]">
                                 Words that <TypingHeadline />
                             </h1>
-                            <p className="text-base sm:text-lg md:text-xl text-verbena-cream/70 max-w-xl mb-10 md:mb-12 leading-[1.5]">
+
+                            <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-cream/70 max-w-xl mb-8 sm:mb-10 md:mb-10 lg:mb-12 leading-[1.6]">
                                 We write blogs, social media, and emails for businesses that want measurable growth. AI speed, human craft.
                             </p>
+
                             <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4">
                                 <Link
                                     href="/register"
-                                    className="btn-premium bg-verbena-gold text-verbena-cream px-6 md:px-8 py-3.5 md:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-center text-sm md:text-base font-medium"
+                                    className="btn-premium bg-verbena-gold text-verbena-cream px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-center text-sm md:text-base font-medium"
                                 >
                                     Book a Free Content Audit
                                 </Link>
                                 <Link
                                     href="/services"
-                                    className="border border-verbena-cream/20 text-verbena-cream px-6 md:px-8 py-3.5 md:py-4 rounded-md hover:border-verbena-cream/50 hover:bg-verbena-cream/5 transition-all duration-300 text-center text-sm md:text-base"
+                                    className="border border-verbena-cream/20 text-verbena-cream px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:border-verbena-cream/50 hover:bg-verbena-cream/5 transition-all duration-300 text-center text-sm md:text-base"
                                 >
                                     View Services
                                 </Link>
                             </div>
                         </div>
 
-                        <div className="lg:col-span-5 flex justify-center lg:justify-end lg:pr-4 xl:pr-8">
+                        {/* Visual */}
+                        <div className="md:col-span-5 flex justify-center md:justify-end md:pr-2 lg:pr-4 xl:pr-8 min-w-0">
                             <HeroVisual />
                         </div>
                     </div>
 
-                    <div className="mt-12 md:mt-16 pt-8 md:pt-10 border-t border-verbena-cream/10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-verbena-cream/40">
+                    <div className="mt-10 sm:mt-12 md:mt-12 lg:mt-16 pt-6 sm:pt-8 md:pt-8 lg:pt-10 border-t border-verbena-cream/10 flex flex-wrap items-center gap-x-5 sm:gap-x-6 md:gap-x-8 gap-y-3 sm:gap-y-4">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-cream/40">
                             Powered by
                         </span>
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 sm:gap-y-3">
                             {['GPT-4o', 'Claude', 'Gemini', 'Custom Models'].map((tool, i) => (
                                 <div
                                     key={i}
-                                    className="font-serif text-sm md:text-base text-verbena-cream/50 hover:text-verbena-cream/80 transition-colors duration-300"
+                                    className="font-serif text-xs sm:text-sm md:text-base text-verbena-cream/50 hover:text-verbena-cream/80 transition-colors duration-300"
                                 >
                                     {tool}
                                 </div>
@@ -141,37 +146,37 @@ export default function Home({
 
             {/* PRODUCT PREVIEW */}
             <section className="bg-verbena-bg relative">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-24">
-                    <div className="text-center mb-10 md:mb-14">
-                        <div className="flex items-center justify-center gap-3 mb-4">
-                            <span className="w-8 h-px bg-verbena-gold/40" />
-                            <span className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 md:pt-20 lg:pt-24">
+                    <div className="text-center mb-8 sm:mb-10 md:mb-12 lg:mb-14">
+                        <div className="flex items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                            <span className="w-6 sm:w-8 h-px bg-verbena-gold/40" />
+                            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold">
                                 Inside Verbena
                             </span>
-                            <span className="w-8 h-px bg-verbena-gold/40" />
+                            <span className="w-6 sm:w-8 h-px bg-verbena-gold/40" />
                         </div>
-                        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-verbena-text mb-4 tracking-[-0.02em]">
+                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-verbena-text mb-3 sm:mb-4 tracking-[-0.02em] px-2">
                             Your content command center.
                         </h2>
-                        <p className="text-base md:text-lg text-verbena-muted max-w-2xl mx-auto leading-[1.7]">
+                        <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-muted max-w-2xl mx-auto leading-[1.6] sm:leading-[1.7] px-2">
                             Track content, approve drafts, download reports — all in one place.
                         </p>
                     </div>
 
                     <div className="relative">
-                        <div className="absolute inset-x-8 -top-4 h-32 bg-verbena-gold/5 blur-3xl pointer-events-none" />
+                        <div className="absolute inset-x-4 sm:inset-x-8 -top-4 h-32 bg-verbena-gold/5 blur-3xl pointer-events-none" />
 
                         <div className="relative rounded-lg overflow-hidden border border-verbena-border shadow-2xl shadow-verbena-shadow-lg bg-verbena-surface">
-                            <div className="bg-verbena-cream border-b border-verbena-border px-4 py-3 flex items-center gap-3">
-                                <div className="flex items-center gap-1.5">
-                                    <div className="w-3 h-3 rounded-full bg-[#FF5F57]" />
-                                    <div className="w-3 h-3 rounded-full bg-[#FEBC2E]" />
-                                    <div className="w-3 h-3 rounded-full bg-[#28C840]" />
+                            <div className="bg-verbena-cream border-b border-verbena-border px-3 sm:px-4 py-2 sm:py-3 flex items-center gap-2 sm:gap-3">
+                                <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                                    <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FF5F57]" />
+                                    <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FEBC2E]" />
+                                    <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#28C840]" />
                                 </div>
-                                <div className="flex-1 flex justify-center">
-                                    <div className="bg-verbena-bg border border-verbena-border rounded-md px-4 py-1 text-xs text-verbena-muted font-mono flex items-center gap-2">
-                                        <Lock size={14} className="text-verbena-gold" />
-                                        app.verbena.studio/dashboard
+                                <div className="flex-1 flex justify-center min-w-0">
+                                    <div className="bg-verbena-bg border border-verbena-border rounded-md px-2 sm:px-4 py-1 text-[10px] sm:text-xs text-verbena-muted font-mono flex items-center gap-1.5 sm:gap-2 max-w-full truncate">
+                                        <Lock size={12} className="text-verbena-gold shrink-0" />
+                                        <span className="truncate">app.verbena.studio/dashboard</span>
                                     </div>
                                 </div>
                             </div>
@@ -181,20 +186,20 @@ export default function Home({
                     </div>
                 </div>
 
-                <div className="h-16 md:h-24"></div>
+                <div className="h-12 sm:h-16 md:h-20 lg:h-24"></div>
             </section>
 
             {/* FACTS BAR */}
             <section className="bg-verbena-cream border-y border-verbena-border">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
-                    <div className="flex items-center justify-center gap-4 mb-8 md:mb-12">
-                        <span className="w-12 h-px bg-verbena-gold/40" />
-                        <span className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-muted">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 md:py-16 lg:py-20">
+                    <div className="flex items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8 md:mb-10 lg:mb-12">
+                        <span className="w-8 sm:w-12 h-px bg-verbena-gold/40" />
+                        <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-muted text-center">
                             The Verbena Standard
                         </span>
-                        <span className="w-12 h-px bg-verbena-gold/40" />
+                        <span className="w-8 sm:w-12 h-px bg-verbena-gold/40" />
                     </div>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 md:gap-8">
                         {[
                             { value: '7 days', label: 'First Delivery' },
                             { value: '$400', label: 'Starting Plan' },
@@ -202,10 +207,10 @@ export default function Home({
                             { value: '2026', label: 'Founded' },
                         ].map((item, i) => (
                             <div key={i} className="text-center group">
-                                <div className="font-serif text-3xl sm:text-4xl md:text-5xl text-verbena-text mb-2 group-hover:text-verbena-gold transition-colors duration-300">
+                                <div className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-verbena-text mb-1 sm:mb-2 group-hover:text-verbena-gold transition-colors duration-300">
                                     {item.value}
                                 </div>
-                                <div className="font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] text-verbena-muted">
+                                <div className="font-mono text-[9px] sm:text-[10px] md:text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] text-verbena-muted">
                                     {item.label}
                                 </div>
                             </div>
@@ -216,19 +221,19 @@ export default function Home({
 
             {/* PROBLEM */}
             <section className="bg-verbena-surface">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                    <div className="max-w-3xl mb-12 md:mb-16">
-                        <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24">
+                    <div className="max-w-3xl mb-8 sm:mb-12 md:mb-14 lg:mb-16">
+                        <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-3 sm:mb-4">
                             The Problem
                         </div>
-                        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-verbena-text mb-4 md:mb-6 leading-tight tracking-[-0.02em]">
+                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-verbena-text mb-3 sm:mb-4 md:mb-6 leading-[1.15] tracking-[-0.02em]">
                             Most content fills space. Not converts.
                         </h2>
-                        <p className="text-base md:text-lg text-verbena-muted leading-[1.7]">
+                        <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-muted leading-[1.6] sm:leading-[1.7]">
                             Businesses waste thousands on content that doesn't move the needle. Here's why.
                         </p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-6 lg:gap-8">
                         {[
                             { title: 'Slow Output', body: 'Waiting weeks for a single blog post. By the time it publishes, the trend is gone.' },
                             { title: 'High Cost', body: 'Agencies charge $500+ per post. Freelancers vanish mid-project. Quality is a gamble.' },
@@ -236,15 +241,15 @@ export default function Home({
                         ].map((item, i) => (
                             <div
                                 key={i}
-                                className="card-premium border border-verbena-border rounded-lg p-6 md:p-8 hover:border-verbena-gold/40 hover:shadow-lg hover:shadow-verbena-shadow-lg"
+                                className="card-premium border border-verbena-border rounded-lg p-5 sm:p-6 md:p-6 lg:p-8 hover:border-verbena-gold/40 hover:shadow-lg hover:shadow-verbena-shadow-lg"
                             >
-                                <div className="font-mono text-xs text-verbena-gold mb-4 tracking-widest">
+                                <div className="font-mono text-xs text-verbena-gold mb-3 sm:mb-4 tracking-widest">
                                     0{i + 1}
                                 </div>
-                                <h3 className="font-sans font-semibold text-lg md:text-xl text-verbena-text mb-3">
+                                <h3 className="font-sans font-semibold text-base sm:text-lg md:text-lg lg:text-xl text-verbena-text mb-2 sm:mb-3">
                                     {item.title}
                                 </h3>
-                                <p className="text-sm md:text-base text-verbena-muted leading-[1.7]">{item.body}</p>
+                                <p className="text-sm md:text-sm lg:text-base text-verbena-muted leading-[1.6] sm:leading-[1.7]">{item.body}</p>
                             </div>
                         ))}
                     </div>
@@ -253,33 +258,33 @@ export default function Home({
 
             {/* SOLUTION */}
             <section className="bg-verbena-cream">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                    <div className="max-w-3xl mb-12 md:mb-16">
-                        <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24">
+                    <div className="max-w-3xl mb-8 sm:mb-12 md:mb-14 lg:mb-16">
+                        <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-3 sm:mb-4">
                             Our Solution
                         </div>
-                        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-verbena-text mb-4 md:mb-6 leading-tight tracking-[-0.02em]">
+                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-verbena-text mb-3 sm:mb-4 md:mb-6 leading-[1.15] tracking-[-0.02em]">
                             AI speed. Human craft.
                         </h2>
-                        <p className="text-base md:text-lg text-verbena-muted leading-[1.7]">
+                        <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-muted leading-[1.6] sm:leading-[1.7]">
                             We combine the best of both — AI agents do the heavy lifting, humans ensure quality.
                         </p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 md:gap-8 lg:gap-12">
                         {[
                             { step: 'Research', body: 'We study your industry, audience, and competitors. Every word is grounded in data.' },
                             { step: 'Create', body: 'AI agents draft. Human editors refine. Your brand voice, at scale.' },
                             { step: 'Deliver', body: 'Publish-ready content, delivered on schedule. Every single month.' },
                         ].map((item, i) => (
                             <div key={i}>
-                                <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4">
+                                <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-3 sm:mb-4">
                                     Step {i + 1}
                                 </div>
-                                <h3 className="font-serif text-2xl md:text-3xl text-verbena-text mb-4 tracking-[-0.02em]">
+                                <h3 className="font-serif text-xl sm:text-2xl md:text-2xl lg:text-3xl text-verbena-text mb-3 sm:mb-4 tracking-[-0.02em]">
                                     {item.step}
                                 </h3>
-                                <div className="w-12 h-px bg-verbena-gold mb-4" />
-                                <p className="text-sm md:text-base text-verbena-muted leading-[1.7]">{item.body}</p>
+                                <div className="w-10 sm:w-12 h-px bg-verbena-gold mb-3 sm:mb-4" />
+                                <p className="text-sm md:text-sm lg:text-base text-verbena-muted leading-[1.6] sm:leading-[1.7]">{item.body}</p>
                             </div>
                         ))}
                     </div>
@@ -288,19 +293,19 @@ export default function Home({
 
             {/* SERVICES */}
             <section className="bg-verbena-surface">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                    <div className="max-w-3xl mb-12 md:mb-16">
-                        <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24">
+                    <div className="max-w-3xl mb-8 sm:mb-12 md:mb-14 lg:mb-16">
+                        <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-3 sm:mb-4">
                             Services
                         </div>
-                        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-verbena-text mb-4 md:mb-6 leading-tight tracking-[-0.02em]">
+                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-verbena-text mb-3 sm:mb-4 md:mb-6 leading-[1.15] tracking-[-0.02em]">
                             Everything you need. Nothing you don't.
                         </h2>
-                        <p className="text-base md:text-lg text-verbena-muted leading-[1.7]">
+                        <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-muted leading-[1.6] sm:leading-[1.7]">
                             Three services. One studio. Zero hassle.
                         </p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-6 lg:gap-8">
                         {[
                             {
                                 title: 'Blog Posts',
@@ -323,21 +328,21 @@ export default function Home({
                         ].map((item, i) => (
                             <div
                                 key={i}
-                                className="card-premium border border-verbena-border rounded-lg p-6 md:p-8 hover:border-verbena-gold/40 hover:shadow-lg hover:shadow-verbena-shadow-lg flex flex-col"
+                                className="card-premium border border-verbena-border rounded-lg p-5 sm:p-6 md:p-6 lg:p-8 hover:border-verbena-gold/40 hover:shadow-lg hover:shadow-verbena-shadow-lg flex flex-col"
                             >
-                                <div className="font-mono text-xs uppercase tracking-[0.2em] text-verbena-gold mb-4">
+                                <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] text-verbena-gold mb-3 sm:mb-4">
                                     {item.price}
                                 </div>
-                                <h3 className="font-serif text-2xl md:text-3xl text-verbena-text mb-4 tracking-[-0.02em]">
+                                <h3 className="font-serif text-xl sm:text-2xl md:text-2xl lg:text-3xl text-verbena-text mb-3 sm:mb-4 tracking-[-0.02em]">
                                     {item.title}
                                 </h3>
-                                <p className="text-sm md:text-base text-verbena-muted mb-6 flex-grow leading-[1.7]">
+                                <p className="text-sm md:text-sm lg:text-base text-verbena-muted mb-5 sm:mb-6 flex-grow leading-[1.6] sm:leading-[1.7]">
                                     {item.body}
                                 </p>
-                                <ul className="space-y-2 mb-6">
+                                <ul className="space-y-2 mb-5 sm:mb-6">
                                     {item.features.map((f, j) => (
                                         <li key={j} className="text-xs md:text-sm text-verbena-text flex items-center gap-2">
-                                            <span className="text-verbena-gold">✓</span>
+                                            <span className="text-verbena-gold shrink-0">✓</span>
                                             {f}
                                         </li>
                                     ))}
@@ -356,33 +361,33 @@ export default function Home({
 
             {/* PROCESS */}
             <section className="bg-dark-premium grain-overlay text-verbena-cream">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
-                    <div className="max-w-3xl mb-12 md:mb-16">
-                        <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24 relative z-10">
+                    <div className="max-w-3xl mb-8 sm:mb-12 md:mb-14 lg:mb-16">
+                        <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-3 sm:mb-4">
                             Our Process
                         </div>
-                        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 md:mb-6 leading-tight tracking-[-0.02em]">
+                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 sm:mb-4 md:mb-6 leading-[1.15] tracking-[-0.02em]">
                             Live in 7 days.
                         </h2>
-                        <p className="text-base md:text-lg text-verbena-cream/70 leading-[1.7]">
+                        <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-cream/70 leading-[1.6] sm:leading-[1.7]">
                             From first call to first deliverable — under a week.
                         </p>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 md:gap-6 lg:gap-8">
                         {[
                             { day: 'Day 0', title: 'Discovery Call', body: '15-minute call. We learn your business, audience, and goals.' },
                             { day: 'Day 1-2', title: 'Strategy', body: 'Keyword research, content plan, and brand voice setup.' },
                             { day: 'Day 3-5', title: 'Creation', body: 'AI agents draft. Human editors refine. Every word matters.' },
                             { day: 'Day 6-7', title: 'Delivery', body: 'Publish-ready content in your inbox. Review and go live.' },
                         ].map((item, i) => (
-                            <div key={i} className="border-t border-verbena-cream/20 pt-6">
-                                <div className="font-mono text-xs uppercase tracking-[0.2em] text-verbena-gold mb-3">
+                            <div key={i} className="border-t border-verbena-cream/20 pt-5 sm:pt-6">
+                                <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] text-verbena-gold mb-2 sm:mb-3">
                                     {item.day}
                                 </div>
-                                <h3 className="font-serif text-xl md:text-2xl mb-3 tracking-[-0.02em]">
+                                <h3 className="font-serif text-lg sm:text-xl md:text-xl lg:text-2xl mb-2 sm:mb-3 tracking-[-0.02em]">
                                     {item.title}
                                 </h3>
-                                <p className="text-xs md:text-sm text-verbena-cream/60 leading-[1.7]">
+                                <p className="text-xs md:text-sm text-verbena-cream/60 leading-[1.6] sm:leading-[1.7]">
                                     {item.body}
                                 </p>
                             </div>
@@ -394,20 +399,20 @@ export default function Home({
             {/* TESTIMONIALS */}
             {testimonials.length > 0 && (
                 <section className="bg-verbena-cream">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                        <div className="max-w-3xl mb-12 md:mb-16">
-                            <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24">
+                        <div className="max-w-3xl mb-8 sm:mb-12 md:mb-14 lg:mb-16">
+                            <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-3 sm:mb-4">
                                 What Clients Say
                             </div>
-                            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-verbena-text mb-4 md:mb-6 leading-tight tracking-[-0.02em]">
+                            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-verbena-text mb-3 sm:mb-4 md:mb-6 leading-[1.15] tracking-[-0.02em]">
                                 Trusted by growing businesses.
                             </h2>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                             {testimonials.map((t) => (
-                                <div key={t.id} className="bg-verbena-surface border border-verbena-border rounded-lg p-6 md:p-7 flex flex-col">
+                                <div key={t.id} className="bg-verbena-surface border border-verbena-border rounded-lg p-5 sm:p-6 md:p-6 lg:p-7 flex flex-col">
                                     {t.rating && (
-                                        <div className="flex gap-0.5 mb-4">
+                                        <div className="flex gap-0.5 mb-3 sm:mb-4">
                                             {[1, 2, 3, 4, 5].map((n) => (
                                                 <Star
                                                     key={n}
@@ -417,12 +422,12 @@ export default function Home({
                                             ))}
                                         </div>
                                     )}
-                                    <p className="text-verbena-text mb-6 leading-[1.7] flex-1">
+                                    <p className="text-sm sm:text-base text-verbena-text mb-4 sm:mb-6 leading-[1.6] sm:leading-[1.7] flex-1">
                                         "{t.content}"
                                     </p>
-                                    <div className="pt-4 border-t border-verbena-border">
+                                    <div className="pt-3 sm:pt-4 border-t border-verbena-border">
                                         <div className="font-medium text-verbena-text text-sm">{t.author_name}</div>
-                                        <div className="text-xs text-verbena-muted">
+                                        <div className="text-xs text-verbena-muted break-words">
                                             {[t.author_role, t.company_name].filter(Boolean).join(' · ')}
                                         </div>
                                     </div>
@@ -436,42 +441,42 @@ export default function Home({
             {/* FEATURED CASE STUDIES */}
             {featuredCaseStudies.length > 0 && (
                 <section className="bg-verbena-surface">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                        <div className="max-w-3xl mb-12 md:mb-16">
-                            <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24">
+                        <div className="max-w-3xl mb-8 sm:mb-12 md:mb-14 lg:mb-16">
+                            <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-3 sm:mb-4">
                                 Case Studies
                             </div>
-                            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-verbena-text mb-4 md:mb-6 leading-tight tracking-[-0.02em]">
+                            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-verbena-text mb-3 sm:mb-4 md:mb-6 leading-[1.15] tracking-[-0.02em]">
                                 Real outcomes, real growth.
                             </h2>
-                            <p className="text-base md:text-lg text-verbena-muted leading-[1.7]">
+                            <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-muted leading-[1.6] sm:leading-[1.7]">
                                 Explore how businesses like yours are scaling with Verbena.
                             </p>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
                             {featuredCaseStudies.map((cs) => (
                                 <Link
                                     key={cs.id}
                                     href={`/case-studies/${cs.slug}`}
-                                    className="group bg-verbena-cream border border-verbena-border rounded-lg p-6 md:p-7 hover:border-verbena-gold transition flex flex-col"
+                                    className="group bg-verbena-cream border border-verbena-border rounded-lg p-5 sm:p-6 md:p-6 lg:p-7 hover:border-verbena-gold transition flex flex-col"
                                 >
                                     {cs.industry && (
-                                        <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-3">
+                                        <div className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-verbena-gold mb-2 sm:mb-3">
                                             {cs.industry}
                                         </div>
                                     )}
-                                    <h3 className="font-serif text-xl md:text-2xl text-verbena-text mb-3 group-hover:text-verbena-gold-dark transition leading-tight tracking-[-0.02em]">
+                                    <h3 className="font-serif text-lg sm:text-xl md:text-xl lg:text-2xl text-verbena-text mb-2 sm:mb-3 group-hover:text-verbena-gold-dark transition leading-tight tracking-[-0.02em]">
                                         {cs.title}
                                     </h3>
                                     {cs.excerpt && (
-                                        <p className="text-sm text-verbena-muted mb-5 leading-[1.7] flex-1">{cs.excerpt}</p>
+                                        <p className="text-xs sm:text-sm text-verbena-muted mb-4 sm:mb-5 leading-[1.6] sm:leading-[1.7] flex-1">{cs.excerpt}</p>
                                     )}
                                     {cs.results && cs.results.length > 0 && (
-                                        <div className="flex gap-4 mb-4">
+                                        <div className="flex flex-wrap gap-3 sm:gap-4 mb-3 sm:mb-4">
                                             {cs.results.slice(0, 2).map((r, i) => (
                                                 <div key={i}>
-                                                    <div className="font-serif text-2xl text-verbena-gold">{r.value}</div>
-                                                    <div className="text-xs text-verbena-muted">{r.label}</div>
+                                                    <div className="font-serif text-xl sm:text-2xl text-verbena-gold">{r.value}</div>
+                                                    <div className="text-[10px] sm:text-xs text-verbena-muted">{r.label}</div>
                                                 </div>
                                             ))}
                                         </div>
@@ -482,7 +487,7 @@ export default function Home({
                                 </Link>
                             ))}
                         </div>
-                        <div className="mt-10 text-center">
+                        <div className="mt-8 sm:mt-10 text-center">
                             <Link href="/case-studies" className="inline-flex items-center gap-2 text-sm text-verbena-gold hover:text-verbena-gold-dark transition font-medium">
                                 View all case studies →
                             </Link>
@@ -493,19 +498,19 @@ export default function Home({
 
             {/* PRICING */}
             <section className="bg-verbena-cream">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                    <div className="max-w-3xl mb-12 md:mb-16">
-                        <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24">
+                    <div className="max-w-3xl mb-8 sm:mb-12 md:mb-14 lg:mb-16">
+                        <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-3 sm:mb-4">
                             Pricing
                         </div>
-                        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-verbena-text mb-4 md:mb-6 leading-tight tracking-[-0.02em]">
+                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-verbena-text mb-3 sm:mb-4 md:mb-6 leading-[1.15] tracking-[-0.02em]">
                             Simple. Transparent. Fair.
                         </h2>
-                        <p className="text-base md:text-lg text-verbena-muted leading-[1.7]">
+                        <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-muted leading-[1.6] sm:leading-[1.7]">
                             No hidden fees. No long-term contracts. Cancel anytime.
                         </p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 md:gap-6 lg:gap-8">
                         {[
                             {
                                 name: 'Starter',
@@ -531,42 +536,42 @@ export default function Home({
                         ].map((tier, i) => (
                             <div
                                 key={i}
-                                className={`rounded-lg p-6 md:p-8 flex flex-col transition-all duration-500 ${
+                                className={`rounded-lg p-5 sm:p-6 md:p-6 lg:p-8 flex flex-col transition-all duration-500 ${
                                     tier.popular
                                         ? 'bg-dark-premium grain-overlay text-verbena-cream border-2 border-verbena-gold relative md:scale-[1.02] md:z-10 shadow-2xl shadow-verbena-gold/10'
                                         : 'bg-verbena-surface border border-verbena-border hover:border-verbena-gold/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-verbena-shadow-lg'
                                 }`}
                             >
                                 {tier.popular && (
-                                    <div className="absolute -top-3 left-6 md:left-8 bg-verbena-gold text-verbena-dark font-mono text-xs uppercase tracking-[0.15em] px-3 py-1 rounded font-semibold">
+                                    <div className="absolute -top-3 left-5 sm:left-6 md:left-6 lg:left-8 bg-verbena-gold text-verbena-dark font-mono text-[10px] sm:text-xs uppercase tracking-[0.15em] px-3 py-1 rounded font-semibold">
                                         Most Popular
                                     </div>
                                 )}
-                                <div className="font-serif text-xl md:text-2xl mb-2 tracking-[-0.02em]">
+                                <div className="font-serif text-lg sm:text-xl md:text-xl lg:text-2xl mb-2 tracking-[-0.02em]">
                                     {tier.name}
                                 </div>
-                                <div className="flex items-baseline gap-1 mb-3">
-                                    <span className="font-serif text-4xl md:text-5xl tracking-[-0.02em]">
+                                <div className="flex items-baseline gap-1 mb-2 sm:mb-3">
+                                    <span className="font-serif text-3xl sm:text-4xl md:text-4xl lg:text-5xl tracking-[-0.02em]">
                                         {tier.price}
                                     </span>
-                                    <span className={tier.popular ? 'text-verbena-cream/60 text-sm' : 'text-verbena-muted text-sm'}>
+                                    <span className={tier.popular ? 'text-verbena-cream/60 text-xs sm:text-sm' : 'text-verbena-muted text-xs sm:text-sm'}>
                                         /month
                                     </span>
                                 </div>
-                                <p className={`text-xs md:text-sm mb-6 ${tier.popular ? 'text-verbena-cream/70' : 'text-verbena-muted'} leading-[1.7]`}>
+                                <p className={`text-xs sm:text-sm mb-5 sm:mb-6 ${tier.popular ? 'text-verbena-cream/70' : 'text-verbena-muted'} leading-[1.6] sm:leading-[1.7]`}>
                                     {tier.tagline}
                                 </p>
-                                <ul className="space-y-3 mb-8 flex-grow">
+                                <ul className="space-y-2.5 sm:space-y-3 mb-6 sm:mb-8 flex-grow">
                                     {tier.features.map((f, j) => (
-                                        <li key={j} className="text-xs md:text-sm flex items-start gap-2">
-                                            <span className="text-verbena-gold">✓</span>
+                                        <li key={j} className="text-xs sm:text-sm flex items-start gap-2">
+                                            <span className="text-verbena-gold shrink-0">✓</span>
                                             <span>{f}</span>
                                         </li>
                                     ))}
                                 </ul>
                                 <Link
                                     href="/register"
-                                    className={`btn-premium text-center px-6 py-3 rounded-md transition-all duration-300 text-sm font-medium ${
+                                    className={`btn-premium text-center px-5 sm:px-6 py-3 rounded-md transition-all duration-300 text-xs sm:text-sm font-medium ${
                                         tier.popular
                                             ? 'bg-verbena-gold text-verbena-dark hover:bg-verbena-gold-dark hover:shadow-xl hover:shadow-verbena-gold/20'
                                             : 'bg-verbena-text text-verbena-cream hover:bg-verbena-dark'
@@ -582,26 +587,26 @@ export default function Home({
 
             {/* FOUNDING CLIENT PROGRAM */}
             <section className="bg-verbena-surface">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24">
                     <div className="max-w-4xl mx-auto">
-                        <div className="text-center mb-12 md:mb-16">
-                            <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4">
+                        <div className="text-center mb-8 sm:mb-12 md:mb-14 lg:mb-16">
+                            <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-3 sm:mb-4">
                                 Founding Client Program
                             </div>
-                            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-verbena-text mb-4 md:mb-6 leading-tight tracking-[-0.02em]">
+                            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-verbena-text mb-3 sm:mb-4 md:mb-6 leading-[1.15] tracking-[-0.02em]">
                                 We're looking for our first 10 clients.
                             </h2>
-                            <p className="text-base md:text-lg text-verbena-muted max-w-2xl mx-auto leading-[1.7]">
+                            <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-muted max-w-2xl mx-auto leading-[1.6] sm:leading-[1.7]">
                                 Verbena is launching. We're offering founders an exclusive program to grow with us.
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                            <div className="bg-verbena-cream border border-verbena-border rounded-lg p-6 md:p-8">
-                                <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-5">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
+                            <div className="bg-verbena-cream border border-verbena-border rounded-lg p-5 sm:p-6 md:p-6 lg:p-8">
+                                <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-4 sm:mb-5">
                                     What You Get
                                 </div>
-                                <ul className="space-y-3">
+                                <ul className="space-y-2.5 sm:space-y-3">
                                     {[
                                         '50% off for the first 3 months',
                                         'Direct access to the founder',
@@ -609,28 +614,28 @@ export default function Home({
                                         'Lifetime 20% discount after founding period',
                                         'Priority support',
                                     ].map((item, i) => (
-                                        <li key={i} className="flex items-start gap-3 text-sm md:text-base text-verbena-text">
-                                            <span className="text-verbena-gold flex-shrink-0 mt-0.5">✓</span>
-                                            <span className="leading-[1.7]">{item}</span>
+                                        <li key={i} className="flex items-start gap-2.5 sm:gap-3 text-sm md:text-base text-verbena-text">
+                                            <span className="text-verbena-gold shrink-0 mt-0.5">✓</span>
+                                            <span className="leading-[1.6] sm:leading-[1.7]">{item}</span>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
 
-                            <div className="bg-dark-premium grain-overlay text-verbena-cream rounded-lg p-6 md:p-8">
-                                <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-5">
+                            <div className="bg-dark-premium grain-overlay text-verbena-cream rounded-lg p-5 sm:p-6 md:p-6 lg:p-8">
+                                <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-4 sm:mb-5">
                                     What We Ask
                                 </div>
-                                <ul className="space-y-3">
+                                <ul className="space-y-2.5 sm:space-y-3">
                                     {[
                                         'Honest feedback on content quality',
                                         'A testimonial once you see results',
                                         'Patience as we build',
                                         'Open communication',
                                     ].map((item, i) => (
-                                        <li key={i} className="flex items-start gap-3 text-sm md:text-base text-verbena-cream/90">
-                                            <span className="text-verbena-gold flex-shrink-0 mt-0.5">→</span>
-                                            <span className="leading-[1.7]">{item}</span>
+                                        <li key={i} className="flex items-start gap-2.5 sm:gap-3 text-sm md:text-base text-verbena-cream/90">
+                                            <span className="text-verbena-gold shrink-0 mt-0.5">→</span>
+                                            <span className="leading-[1.6] sm:leading-[1.7]">{item}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -638,15 +643,15 @@ export default function Home({
                         </div>
 
                         <div className="text-center">
-                            <div className="inline-block border border-verbena-gold/30 bg-verbena-cream rounded-full px-5 py-2 mb-6">
-                                <span className="font-mono text-xs uppercase tracking-[0.2em] text-verbena-gold">
+                            <div className="inline-block border border-verbena-gold/30 bg-verbena-cream rounded-full px-4 sm:px-5 py-2 mb-5 sm:mb-6">
+                                <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] text-verbena-gold">
                                     Only 10 spots available
                                 </span>
                             </div>
                             <div>
                                 <Link
                                     href="/register"
-                                    className="btn-premium inline-block bg-verbena-gold text-verbena-dark px-6 md:px-8 py-3.5 md:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-sm md:text-base font-medium"
+                                    className="btn-premium inline-block bg-verbena-gold text-verbena-dark px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-sm md:text-base font-medium"
                                 >
                                     Apply for Founding Access →
                                 </Link>
@@ -658,26 +663,26 @@ export default function Home({
 
             {/* FINAL CTA */}
             <section className="bg-dark-premium grain-overlay text-verbena-cream">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 text-center relative z-10">
-                    <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-6">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-24 lg:py-32 text-center relative z-10">
+                    <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-gold mb-4 sm:mb-6">
                         Ready to Start?
                     </div>
-                    <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl lg:text-7xl mb-6 md:mb-8 leading-tight tracking-[-0.025em]">
+                    <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-5 sm:mb-6 md:mb-8 leading-[1.1] sm:leading-tight tracking-[-0.025em]">
                         Let's grow together.
                     </h2>
-                    <p className="text-base md:text-xl text-verbena-cream/70 mb-10 md:mb-12 max-w-2xl mx-auto leading-[1.7]">
+                    <p className="text-sm sm:text-base md:text-lg lg:text-xl text-verbena-cream/70 mb-8 sm:mb-10 md:mb-12 max-w-2xl mx-auto leading-[1.6] sm:leading-[1.7]">
                         Book a free 30-minute content audit. No pitch, no pressure. Just a clear plan for your content.
                     </p>
                     <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
                         <Link
                             href="/register"
-                            className="btn-premium bg-verbena-gold text-verbena-dark px-6 md:px-8 py-3.5 md:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-sm md:text-base font-medium"
+                            className="btn-premium bg-verbena-gold text-verbena-dark px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-sm md:text-base font-medium"
                         >
                             Book Free Audit
                         </Link>
                         <Link
                             href="/contact"
-                            className="border border-verbena-cream/20 text-verbena-cream px-6 md:px-8 py-3.5 md:py-4 rounded-md hover:border-verbena-cream/50 hover:bg-verbena-cream/5 transition-all duration-300 text-sm md:text-base"
+                            className="border border-verbena-cream/20 text-verbena-cream px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:border-verbena-cream/50 hover:bg-verbena-cream/5 transition-all duration-300 text-sm md:text-base"
                         >
                             Contact Us
                         </Link>

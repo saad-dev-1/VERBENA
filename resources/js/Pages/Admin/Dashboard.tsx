@@ -64,7 +64,6 @@ export default function AdminDashboard({
         return `${diffD}d ago`;
     };
 
-    // Primary stat cards
     const primaryStats = [
         {
             label: 'MRR',
@@ -100,7 +99,6 @@ export default function AdminDashboard({
         },
     ];
 
-    // Secondary stat cards
     const secondaryStats = [
         { label: 'Total Clients', value: stats.total_clients, subtext: `${stats.active_clients} active` },
         { label: 'Total Content', value: stats.total_content, subtext: `${stats.published_content} published` },
@@ -108,92 +106,91 @@ export default function AdminDashboard({
         { label: 'Unread Messages', value: stats.unread_messages, subtext: 'Contact inquiries' },
     ];
 
-    // Calculate max for chart scaling
     const maxRevenue = Math.max(...revenueByMonth.map((m) => m.revenue || 0), 1);
 
     return (
-        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-verbena-text">Admin Dashboard</h1>}>
+        <AdminLayout header={<h1 className="font-serif text-base sm:text-xl md:text-2xl text-verbena-text truncate">Admin Dashboard</h1>}>
             <Head title="Admin Dashboard — Verbena" />
 
-            {/* Header */}
-            <div className="flex flex-wrap gap-2">
-    <a
-        href="https://analytics.google.com/analytics/web/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-md hover:bg-blue-700 transition text-sm font-medium"
-    >
-        <BarChart3 size={16} />
-        Google Analytics
-        <ExternalLink size={12} />
-    </a>
-    <a
-        href="/admin/clients/report"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 bg-red-600 text-white px-5 py-2.5 rounded-md hover:bg-red-700 transition text-sm font-medium"
-    >
-        <FileText size={16} />
-        PDF Report
-    </a>
-    <a
-        href="/admin/clients/export"
-        className="inline-flex items-center gap-2 border border-verbena-border text-verbena-text px-5 py-2.5 rounded-md hover:border-verbena-text transition text-sm font-medium"
-    >
-        <Download size={16} />
-        CSV
-    </a>
-</div>
+            {/* Header buttons */}
+            <div className="flex flex-wrap gap-2 mb-5 sm:mb-6">
+                <a
+                    href="https://analytics.google.com/analytics/web/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-blue-600 text-white px-3 sm:px-5 py-2.5 rounded-md hover:bg-blue-700 transition text-xs sm:text-sm font-medium"
+                >
+                    <BarChart3 size={16} />
+                    Google Analytics
+                    <ExternalLink size={12} />
+                </a>
+                <a
+                    href="/admin/clients/report"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-red-600 text-white px-3 sm:px-5 py-2.5 rounded-md hover:bg-red-700 transition text-xs sm:text-sm font-medium"
+                >
+                    <FileText size={16} />
+                    PDF Report
+                </a>
+                <a
+                    href="/admin/clients/export"
+                    className="inline-flex items-center gap-2 border border-verbena-border text-verbena-text px-3 sm:px-5 py-2.5 rounded-md hover:border-verbena-text transition text-xs sm:text-sm font-medium"
+                >
+                    <Download size={16} />
+                    CSV
+                </a>
+            </div>
 
-            {/* Primary Stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
+            {/* Primary Stats — FIXED: Better mobile layout */}
+            <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-5 sm:mb-6 md:mb-8">
                 {primaryStats.map((stat, i) => {
                     const Icon = stat.icon;
                     return (
-                        <div key={i} className="bg-white border border-verbena-border rounded-lg p-5 md:p-6">
-                            <div className="flex items-start justify-between mb-3">
-                                <div className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-verbena-muted">
+                        <div key={i} className="bg-white border border-verbena-border rounded-lg p-4 sm:p-5 md:p-6 min-w-0">
+                            <div className="flex items-start justify-between gap-2 mb-2 sm:mb-3 min-w-0">
+                                <div className="font-mono text-[10px] md:text-xs uppercase tracking-wider sm:tracking-widest text-verbena-muted truncate">
                                     {stat.label}
                                 </div>
-                                <div className={`w-8 h-8 rounded-md flex items-center justify-center ${stat.bg} ${stat.color}`}>
-                                    <Icon size={16} strokeWidth={2} />
+                                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-md flex items-center justify-center shrink-0 ${stat.bg} ${stat.color}`}>
+                                    <Icon size={14} strokeWidth={2} />
                                 </div>
                             </div>
-                            <div className="font-serif text-2xl sm:text-3xl md:text-4xl text-verbena-text mb-1">
+                            <div className="font-serif text-xl xs:text-2xl sm:text-3xl md:text-4xl text-verbena-text mb-1 break-words">
                                 {stat.value}
                             </div>
-                            <div className="text-xs text-verbena-muted">{stat.subtext}</div>
+                            <div className="text-[10px] sm:text-xs text-verbena-muted leading-snug">{stat.subtext}</div>
                         </div>
                     );
                 })}
             </div>
 
             {/* Secondary Stats */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-5 sm:mb-6 md:mb-8">
                 {secondaryStats.map((stat, i) => (
-                    <div key={i} className="bg-white border border-verbena-border rounded-lg p-4 md:p-5">
-                        <div className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-verbena-muted mb-2">
+                    <div key={i} className="bg-white border border-verbena-border rounded-lg p-3 sm:p-4 md:p-5 min-w-0">
+                        <div className="font-mono text-[10px] md:text-xs uppercase tracking-wider sm:tracking-widest text-verbena-muted mb-2 truncate">
                             {stat.label}
                         </div>
-                        <div className="font-serif text-2xl md:text-3xl text-verbena-text mb-1">
+                        <div className="font-serif text-xl sm:text-2xl md:text-3xl text-verbena-text mb-1 break-words">
                             {stat.value}
                         </div>
-                        <div className="text-xs text-verbena-muted">{stat.subtext}</div>
+                        <div className="text-[10px] sm:text-xs text-verbena-muted leading-snug">{stat.subtext}</div>
                     </div>
                 ))}
             </div>
 
             {/* Revenue Chart */}
-            <div className="bg-white border border-verbena-border rounded-lg p-5 md:p-8 mb-6 md:mb-8">
-                <div className="flex items-center justify-between mb-6 md:mb-8">
-                    <div>
-                        <h3 className="font-serif text-xl md:text-2xl text-verbena-text mb-1">
+            <div className="bg-white border border-verbena-border rounded-lg p-4 sm:p-5 md:p-8 mb-5 sm:mb-6 md:mb-8">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 sm:mb-6 md:mb-8">
+                    <div className="min-w-0">
+                        <h3 className="font-serif text-lg sm:text-xl md:text-2xl text-verbena-text mb-1">
                             Revenue Growth
                         </h3>
                         <p className="text-xs md:text-sm text-verbena-muted">Last 6 months</p>
                     </div>
-                    <div className="text-right">
-                        <div className="font-serif text-2xl md:text-3xl text-verbena-text">
+                    <div className="sm:text-right shrink-0">
+                        <div className="font-serif text-xl sm:text-2xl md:text-3xl text-verbena-text break-words">
                             ${stats.total_revenue.toLocaleString()}
                         </div>
                         <div className="font-mono text-xs text-green-600 uppercase tracking-wider">
@@ -202,21 +199,20 @@ export default function AdminDashboard({
                     </div>
                 </div>
 
-                <div className="flex items-end justify-between gap-2 md:gap-4 h-40 md:h-52">
+                <div className="flex items-end justify-between gap-1.5 sm:gap-2 md:gap-4 h-32 sm:h-40 md:h-52">
                     {revenueByMonth.map((data, i) => {
                         const revenue = data.revenue || 0;
                         const heightPct = maxRevenue > 0 ? Math.max((revenue / maxRevenue) * 100, 3) : 3;
-
                         return (
-                            <div key={i} className="flex-1 flex flex-col items-center gap-2 md:gap-3">
-                                <div className="text-xs text-verbena-muted font-mono">
+                            <div key={i} className="flex-1 flex flex-col items-center gap-1.5 sm:gap-2 md:gap-3 min-w-0">
+                                <div className="text-[9px] sm:text-xs text-verbena-muted font-mono truncate">
                                     ${revenue.toLocaleString()}
                                 </div>
                                 <div
                                     className="w-full bg-gradient-to-t from-verbena-gold to-verbena-gold-light rounded-t transition-all duration-500 hover:opacity-80"
                                     style={{ height: `${heightPct}%` }}
                                 />
-                                <div className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-verbena-muted">
+                                <div className="font-mono text-[9px] sm:text-[10px] md:text-xs uppercase tracking-wider sm:tracking-widest text-verbena-muted">
                                     {data.month}
                                 </div>
                             </div>
@@ -226,35 +222,35 @@ export default function AdminDashboard({
             </div>
 
             {/* Two Column Layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-5 sm:mb-6 md:mb-8">
                 {/* Top Clients */}
                 <div className="bg-white border border-verbena-border rounded-lg overflow-hidden">
-                    <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between">
-                        <div>
-                            <h3 className="font-serif text-lg md:text-xl text-verbena-text">Top Clients</h3>
-                            <p className="text-xs text-verbena-muted">By lifetime revenue</p>
+                    <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                            <h3 className="font-serif text-base sm:text-lg md:text-xl text-verbena-text truncate">Top Clients</h3>
+                            <p className="text-[10px] sm:text-xs text-verbena-muted">By lifetime revenue</p>
                         </div>
-                        <Link href="/admin/clients" className="text-xs md:text-sm text-red-600 hover:text-red-700 transition">
+                        <Link href="/admin/clients" className="text-xs md:text-sm text-red-600 hover:text-red-700 transition shrink-0 p-2 -m-2">
                             View all →
                         </Link>
                     </div>
                     <div className="divide-y divide-verbena-border">
                         {topClients.length > 0 ? topClients.map((client) => (
-                            <div key={client.id} className="p-4 md:p-5 hover:bg-verbena-cream/30 transition">
-                                <div className="flex items-center justify-between gap-3">
+                            <div key={client.id} className="p-3 sm:p-4 md:p-5 hover:bg-verbena-cream/30 transition">
+                                <div className="flex items-center justify-between gap-2 sm:gap-3 min-w-0">
                                     <div className="flex-1 min-w-0">
                                         <div className="font-medium text-verbena-text text-sm md:text-base truncate">
                                             {client.company_name}
                                         </div>
-                                        <div className="text-xs text-verbena-muted truncate">
+                                        <div className="text-[10px] sm:text-xs text-verbena-muted truncate">
                                             {client.user_email}
                                         </div>
                                     </div>
-                                    <div className="text-right flex-shrink-0">
-                                        <div className="font-serif text-base md:text-lg text-verbena-text">
+                                    <div className="text-right shrink-0">
+                                        <div className="font-serif text-sm sm:text-base md:text-lg text-verbena-text">
                                             ${client.total_paid.toLocaleString()}
                                         </div>
-                                        <div className="text-xs text-verbena-muted capitalize">
+                                        <div className="text-[10px] sm:text-xs text-verbena-muted capitalize">
                                             {client.plan || '—'}
                                         </div>
                                     </div>
@@ -270,26 +266,26 @@ export default function AdminDashboard({
 
                 {/* Recent Invoices */}
                 <div className="bg-white border border-verbena-border rounded-lg overflow-hidden">
-                    <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between">
-                        <div>
-                            <h3 className="font-serif text-lg md:text-xl text-verbena-text">Recent Payments</h3>
-                            <p className="text-xs text-verbena-muted">Latest paid invoices</p>
+                    <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                            <h3 className="font-serif text-base sm:text-lg md:text-xl text-verbena-text truncate">Recent Payments</h3>
+                            <p className="text-[10px] sm:text-xs text-verbena-muted">Latest paid invoices</p>
                         </div>
                     </div>
                     <div className="divide-y divide-verbena-border">
                         {recentInvoices.length > 0 ? recentInvoices.map((inv) => (
-                            <div key={inv.id} className="p-4 md:p-5 hover:bg-verbena-cream/30 transition">
-                                <div className="flex items-center justify-between gap-3">
+                            <div key={inv.id} className="p-3 sm:p-4 md:p-5 hover:bg-verbena-cream/30 transition">
+                                <div className="flex items-center justify-between gap-2 sm:gap-3 min-w-0">
                                     <div className="flex-1 min-w-0">
-                                        <div className="font-mono text-xs text-verbena-text truncate">
+                                        <div className="font-mono text-[10px] sm:text-xs text-verbena-text truncate">
                                             {inv.invoice_number}
                                         </div>
-                                        <div className="text-xs text-verbena-muted truncate">
+                                        <div className="text-[10px] sm:text-xs text-verbena-muted truncate">
                                             {inv.client?.company_name} · {formatDate(inv.paid_at)}
                                         </div>
                                     </div>
-                                    <div className="text-right flex-shrink-0">
-                                        <div className="font-serif text-base md:text-lg text-green-600">
+                                    <div className="text-right shrink-0">
+                                        <div className="font-serif text-sm sm:text-base md:text-lg text-green-600">
                                             +${inv.amount.toLocaleString()}
                                         </div>
                                     </div>
@@ -306,28 +302,28 @@ export default function AdminDashboard({
 
             {/* Recent Content */}
             <div className="bg-white border border-verbena-border rounded-lg overflow-hidden">
-                <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between">
-                    <div>
-                        <h3 className="font-serif text-lg md:text-xl text-verbena-text">Recent Content</h3>
-                        <p className="text-xs text-verbena-muted">Latest pieces across all clients</p>
+                <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                        <h3 className="font-serif text-base sm:text-lg md:text-xl text-verbena-text truncate">Recent Content</h3>
+                        <p className="text-[10px] sm:text-xs text-verbena-muted">Latest pieces across all clients</p>
                     </div>
-                    <Link href="/admin/content" className="text-xs md:text-sm text-red-600 hover:text-red-700 transition">
+                    <Link href="/admin/content" className="text-xs md:text-sm text-red-600 hover:text-red-700 transition shrink-0 p-2 -m-2">
                         View all →
                     </Link>
                 </div>
                 <div className="divide-y divide-verbena-border">
                     {recentContent.length > 0 ? recentContent.map((item) => (
-                        <div key={item.id} className="p-4 md:p-5 hover:bg-verbena-cream/30 transition">
-                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div key={item.id} className="p-3 sm:p-4 md:p-5 hover:bg-verbena-cream/30 transition">
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 min-w-0">
                                 <div className="flex-1 min-w-0">
                                     <div className="font-medium text-verbena-text text-sm md:text-base truncate">
                                         {item.title}
                                     </div>
-                                    <div className="text-xs text-verbena-muted">
+                                    <div className="text-[10px] sm:text-xs text-verbena-muted truncate">
                                         {item.client?.company_name} · {item.type} · {formatDate(item.created_at)}
                                     </div>
                                 </div>
-                                <span className={`text-xs px-2 py-1 rounded font-medium whitespace-nowrap self-start ${
+                                <span className={`text-[10px] sm:text-xs px-2 py-1 rounded font-medium whitespace-nowrap self-start ${
                                     item.status === 'published' ? 'text-green-600 bg-green-50' :
                                     item.status === 'review' ? 'text-amber-600 bg-amber-50' :
                                     item.status === 'approved' ? 'text-blue-600 bg-blue-50' :

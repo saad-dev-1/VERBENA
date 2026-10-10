@@ -413,7 +413,7 @@ export default function Settings({ client, notificationPreferences }: Props) {
                                         <label className="flex flex-col items-center justify-center gap-2 p-8 border-2 border-dashed border-verbena-border rounded-md hover:border-verbena-gold cursor-pointer transition bg-verbena-bg">
                                             <Upload size={24} className="text-verbena-muted" />
                                             <div className="text-sm text-verbena-text font-medium">
-                                                {logoForm.data.logo ? logoForm.data.logo.name : 'Click to upload logo'}
+                                                {logoForm.data.logo ? logoForm.data.logo.name : 'Upload your logo'}
                                             </div>
                                             <div className="text-xs text-verbena-muted">PNG · JPG · SVG · WebP</div>
                                             <input
@@ -478,7 +478,7 @@ export default function Settings({ client, notificationPreferences }: Props) {
                                         <label className="flex flex-col items-center justify-center gap-2 p-8 border-2 border-dashed border-verbena-border rounded-md hover:border-verbena-gold cursor-pointer transition bg-verbena-bg">
                                             <FileText size={24} className="text-verbena-muted" />
                                             <div className="text-sm text-verbena-text font-medium">
-                                                {styleGuideForm.data.style_guide ? styleGuideForm.data.style_guide.name : 'Click to upload style guide'}
+                                                {styleGuideForm.data.style_guide ? styleGuideForm.data.style_guide.name : 'Upload style guide'}
                                             </div>
                                             <div className="text-xs text-verbena-muted">PDF · DOC · DOCX · TXT</div>
                                             <input

@@ -16,20 +16,18 @@ export default function PublicLayout({ children }: PropsWithChildren) {
     ];
 
     return (
-        <div className="min-h-screen bg-verbena-bg">
+        <div className="min-h-screen bg-verbena-bg overflow-x-hidden">
             <ToastContainer />
             <FlashHandler />
 
-            {/* ============================================
-                PREMIUM NAVBAR
-               ============================================ */}
+            {/* NAVBAR */}
             <nav className="fixed top-0 left-0 right-0 z-50 bg-verbena-bg/80 backdrop-blur-lg border-b border-verbena-border/60">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="h-16 md:h-20 flex items-center justify-between gap-6">
+                    <div className="h-16 md:h-20 flex items-center justify-between gap-3 sm:gap-6">
                         {/* Logo */}
                         <Link
                             href="/"
-                            className="font-serif text-xl sm:text-2xl text-verbena-text hover:text-verbena-gold transition-colors duration-300 flex items-baseline gap-1"
+                            className="font-serif text-xl sm:text-2xl text-verbena-text hover:text-verbena-gold transition-colors duration-300 flex items-baseline gap-1 shrink-0"
                         >
                             Verbena
                             <span className="w-1.5 h-1.5 rounded-full bg-verbena-gold inline-block" />
@@ -50,7 +48,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         </div>
 
                         {/* Desktop auth */}
-                        <div className="hidden md:flex items-center gap-3">
+                        <div className="hidden md:flex items-center gap-3 shrink-0">
                             {auth?.user ? (
                                 <Link
                                     href="/dashboard"
@@ -76,13 +74,14 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                             )}
                         </div>
 
+                        {/* Mobile toggle */}
                         <button
-    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-    className="md:hidden w-10 h-10 flex items-center justify-center text-verbena-text hover:bg-verbena-cream rounded-md transition-colors duration-300"
-    aria-label="Toggle menu"
->
-    {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-</button>
+                            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                            className="md:hidden w-10 h-10 flex items-center justify-center text-verbena-text hover:bg-verbena-cream rounded-md transition-colors duration-300 shrink-0"
+                            aria-label="Toggle menu"
+                        >
+                            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+                        </button>
                     </div>
                 </div>
 
@@ -133,39 +132,33 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                 )}
             </nav>
 
-            {/* ============================================
-                MAIN CONTENT
-               ============================================ */}
+            {/* MAIN */}
             <main className="pt-16 md:pt-20">{children}</main>
 
-            {/* ============================================
-                PREMIUM FOOTER
-               ============================================ */}
+            {/* FOOTER */}
             <footer className="bg-dark-premium grain-overlay text-verbena-cream relative overflow-hidden">
-                {/* Gold radial accent — subtle */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-verbena-gold/[0.04] rounded-full blur-[120px] pointer-events-none" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] sm:w-[500px] h-[200px] bg-verbena-gold/[0.04] rounded-full blur-[120px] pointer-events-none" />
 
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-24 relative z-10">
                     {/* Top section */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-16 mb-16">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 mb-12 sm:mb-16">
                         {/* Brand */}
-                        <div className="lg:col-span-5">
+                        <div className="sm:col-span-2 lg:col-span-5">
                             <Link
                                 href="/"
-                                className="font-serif text-3xl md:text-4xl mb-6 inline-flex items-baseline gap-1.5 hover:text-verbena-gold transition-colors duration-300"
+                                className="font-serif text-2xl sm:text-3xl md:text-4xl mb-4 sm:mb-6 inline-flex items-baseline gap-1.5 hover:text-verbena-gold transition-colors duration-300"
                             >
                                 Verbena
                                 <span className="w-1.5 h-1.5 rounded-full bg-verbena-gold inline-block" />
                             </Link>
-                            <p className="text-verbena-cream/60 text-sm md:text-base leading-relaxed max-w-md mb-8">
+                            <p className="text-verbena-cream/60 text-sm md:text-base leading-relaxed max-w-md mb-6 sm:mb-8">
                                 Words that work. AI-native content studio for businesses that want measurable growth.
                             </p>
 
-                            {/* Contact info */}
                             <div className="space-y-2">
                                 <a
                                     href="mailto:sa1717595@gmail.com"
-                                    className="text-verbena-cream/70 hover:text-verbena-gold transition-colors duration-300 text-sm inline-block"
+                                    className="text-verbena-cream/70 hover:text-verbena-gold transition-colors duration-300 text-sm inline-block break-all"
                                 >
                                     sa1717595@gmail.com
                                 </a>
@@ -177,26 +170,17 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                         {/* Company links */}
                         <div className="lg:col-span-2">
-                            <div className="font-mono text-xs uppercase tracking-[0.2em] text-verbena-gold mb-5">
+                            <div className="font-mono text-xs uppercase tracking-[0.2em] text-verbena-gold mb-4 sm:mb-5">
                                 Company
                             </div>
                             <div className="flex flex-col gap-3 text-sm">
-                                <Link
-                                    href="/about"
-                                    className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block"
-                                >
+                                <Link href="/about" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
                                     About
                                 </Link>
-                                <Link
-                                    href="/blog"
-                                    className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block"
-                                >
+                                <Link href="/blog" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
                                     Blog
                                 </Link>
-                                <Link
-                                    href="/contact"
-                                    className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block"
-                                >
+                                <Link href="/contact" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
                                     Contact
                                 </Link>
                             </div>
@@ -204,37 +188,28 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                         {/* Product links */}
                         <div className="lg:col-span-2">
-                            <div className="font-mono text-xs uppercase tracking-[0.2em] text-verbena-gold mb-5">
+                            <div className="font-mono text-xs uppercase tracking-[0.2em] text-verbena-gold mb-4 sm:mb-5">
                                 Product
                             </div>
                             <div className="flex flex-col gap-3 text-sm">
-                                <Link
-                                    href="/services"
-                                    className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block"
-                                >
+                                <Link href="/services" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
                                     Services
                                 </Link>
-                                <Link
-                                    href="/pricing"
-                                    className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block"
-                                >
+                                <Link href="/pricing" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
                                     Pricing
                                 </Link>
-                                <Link
-                                    href="/register"
-                                    className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block"
-                                >
+                                <Link href="/register" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
                                     Get Started
                                 </Link>
                             </div>
                         </div>
 
-                        {/* CTA Block */}
-                        <div className="lg:col-span-3">
-                            <div className="font-mono text-xs uppercase tracking-[0.2em] text-verbena-gold mb-5">
+                        {/* CTA */}
+                        <div className="sm:col-span-2 lg:col-span-3">
+                            <div className="font-mono text-xs uppercase tracking-[0.2em] text-verbena-gold mb-4 sm:mb-5">
                                 Start Today
                             </div>
-                            <p className="text-verbena-cream/60 text-sm mb-5 leading-relaxed">
+                            <p className="text-verbena-cream/60 text-sm mb-4 sm:mb-5 leading-relaxed">
                                 Book a free 30-minute content audit. No pitch, no pressure.
                             </p>
                             <Link
@@ -247,26 +222,18 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                     </div>
 
                     {/* Bottom section */}
-                    <div className="pt-8 border-t border-verbena-cream/10 flex flex-col md:flex-row justify-between gap-4 text-xs">
-                        <div className="text-verbena-cream/50">
+                    <div className="pt-6 sm:pt-8 border-t border-verbena-cream/10 flex flex-col md:flex-row justify-between gap-4 text-xs">
+                        <div className="text-verbena-cream/50 order-2 md:order-1">
                             © {new Date().getFullYear()} Verbena. All rights reserved.
                         </div>
-                        <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6">
-                                                    <div className="flex flex-wrap gap-x-6 gap-y-2">
-                            <Link href="/terms" className="text-verbena-cream/50 hover:text-verbena-gold transition-colors duration-300">
-                                Terms
-                            </Link>
-                            <Link href="/privacy" className="text-verbena-cream/50 hover:text-verbena-gold transition-colors duration-300">
-                                Privacy
-                            </Link>
-                            <Link href="/refund" className="text-verbena-cream/50 hover:text-verbena-gold transition-colors duration-300">
-                                Refunds
-                            </Link>
-                            <Link href="/cookies" className="text-verbena-cream/50 hover:text-verbena-gold transition-colors duration-300">
-                                Cookies
-                            </Link>
-                        </div>
-                            <div className="font-mono text-verbena-cream/40 tracking-widest uppercase">
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 order-1 md:order-2">
+                            <div className="flex flex-wrap gap-x-4 gap-y-2">
+                                <Link href="/terms" className="text-verbena-cream/50 hover:text-verbena-gold transition-colors duration-300">Terms</Link>
+                                <Link href="/privacy" className="text-verbena-cream/50 hover:text-verbena-gold transition-colors duration-300">Privacy</Link>
+                                <Link href="/refund" className="text-verbena-cream/50 hover:text-verbena-gold transition-colors duration-300">Refunds</Link>
+                                <Link href="/cookies" className="text-verbena-cream/50 hover:text-verbena-gold transition-colors duration-300">Cookies</Link>
+                            </div>
+                            <div className="font-mono text-verbena-cream/40 tracking-wider uppercase text-[10px] sm:text-xs">
                                 Built in Pakistan · Serving the World
                             </div>
                         </div>

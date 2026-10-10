@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\Cache;
 
 class AdminController extends Controller
 {
@@ -709,7 +710,7 @@ class AdminController extends Controller
         ]);
     }
 
-    public function approveTestimonial($id)
+        public function approveTestimonial($id)
     {
         $t = Testimonial::findOrFail($id);
 
@@ -723,10 +724,12 @@ class AdminController extends Controller
             'reviewed_at' => now(),
         ]);
 
+        Cache::forget('home.testimonials');
+
         return back()->with('success', 'Testimonial approved.');
     }
 
-    public function rejectTestimonial(Request $request, $id)
+        public function rejectTestimonial(Request $request, $id)
     {
         $validated = $request->validate([
             'reason' => 'required|string|max:500',
@@ -745,10 +748,21 @@ class AdminController extends Controller
             'rejection_reason' => $validated['reason'],
         ]);
 
+        Cache::forget('home.testimonials');
+
         return back()->with('success', 'Testimonial rejected.');
     }
 
-    public function toggleTestimonialFeatured($id)
+        public function deleteTestimonial($id)
+    {
+        Testimonial::findOrFail($id)->delete();
+
+        Cache::forget('home.testimonials');
+
+        return back()->with('success', 'Testimonial deleted.');
+    }
+
+        public function toggleTestimonialFeatured($id)
     {
         $t = Testimonial::findOrFail($id);
 
@@ -758,13 +772,9 @@ class AdminController extends Controller
 
         $t->update(['is_featured' => !$t->is_featured]);
 
-        return back()->with('success', $t->is_featured ? 'Featured on homepage.' : 'Removed from homepage.');
-    }
+        Cache::forget('home.testimonials');
 
-    public function deleteTestimonial($id)
-    {
-        Testimonial::findOrFail($id)->delete();
-        return back()->with('success', 'Testimonial deleted.');
+        return back()->with('success', $t->is_featured ? 'Featured on homepage.' : 'Removed from homepage.');
     }
 
     // ============================================
@@ -811,7 +821,7 @@ class AdminController extends Controller
         ]);
     }
 
-    public function storeCaseStudy(Request $request)
+        public function storeCaseStudy(Request $request)
     {
         $validated = $this->validateCaseStudy($request);
 
@@ -820,10 +830,13 @@ class AdminController extends Controller
 
         CaseStudy::create($validated);
 
+        Cache::forget('home.case_studies');
+        Cache::forget('case_studies.list');
+
         return redirect('/admin/case-studies')->with('success', 'Case study created.');
     }
 
-    public function updateCaseStudy(Request $request, $id)
+        public function updateCaseStudy(Request $request, $id)
     {
         $cs = CaseStudy::findOrFail($id);
         $validated = $this->validateCaseStudy($request, $id);
@@ -832,18 +845,32 @@ class AdminController extends Controller
             $validated['published_at'] = $cs->published_at ?? now();
         }
 
+        $slugBefore = $cs->slug;
         $cs->update($validated);
+
+        Cache::forget('home.case_studies');
+        Cache::forget('case_studies.list');
+        Cache::forget("case_study.{$slugBefore}");
+        Cache::forget("case_study.{$cs->slug}");
 
         return redirect('/admin/case-studies')->with('success', 'Case study updated.');
     }
 
-    public function deleteCaseStudy($id)
+        public function deleteCaseStudy($id)
     {
-        CaseStudy::findOrFail($id)->delete();
+        $cs = CaseStudy::findOrFail($id);
+        $slug = $cs->slug;
+
+        $cs->delete();
+
+        Cache::forget('home.case_studies');
+        Cache::forget('case_studies.list');
+        Cache::forget("case_study.{$slug}");
+
         return back()->with('success', 'Case study deleted.');
     }
 
-    public function toggleCaseStudyPublished($id)
+        public function toggleCaseStudyPublished($id)
     {
         $cs = CaseStudy::findOrFail($id);
 
@@ -858,13 +885,21 @@ class AdminController extends Controller
             $msg = 'Published.';
         }
 
+        Cache::forget('home.case_studies');
+        Cache::forget('case_studies.list');
+        Cache::forget("case_study.{$cs->slug}");
+
         return back()->with('success', $msg);
     }
 
-    public function toggleCaseStudyFeatured($id)
+        public function toggleCaseStudyFeatured($id)
     {
         $cs = CaseStudy::findOrFail($id);
         $cs->update(['is_featured' => !$cs->is_featured]);
+
+        Cache::forget('home.case_studies');
+        Cache::forget('case_studies.list');
+
         return back()->with('success', 'Featured status updated.');
     }
 

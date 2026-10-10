@@ -3,7 +3,7 @@ import laravel from 'laravel-vite-plugin';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
     plugins: [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.tsx'],
@@ -13,16 +13,27 @@ export default defineConfig({
         tailwindcss(),
     ],
     build: {
-        // Chunk size optimization
         chunkSizeWarningLimit: 1000,
+        cssCodeSplit: true,
+        sourcemap: false,
+        minify: 'esbuild',
+        target: 'es2020',
+        reportCompressedSize: false,
         rollupOptions: {
-            output: {
-                manualChunks: {
-                    'react-vendor': ['react', 'react-dom'],
-                    'inertia-vendor': ['@inertiajs/react'],
-                    'ui-vendor': ['lucide-react'],
+            output: isSsrBuild
+                ? {}  // SSR — no manual chunks (React is external)
+                : {
+                    manualChunks: {
+                        'react-vendor': ['react', 'react-dom'],
+                        'inertia-vendor': ['@inertiajs/react'],
+                        'ui-vendor': ['lucide-react'],
+                    },
                 },
-            },
         },
     },
-});
+    server: {
+        hmr: {
+            overlay: false,
+        },
+    },
+}));
