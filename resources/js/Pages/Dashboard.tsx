@@ -354,7 +354,7 @@ function TestimonialCTA({ existing }: { existing: Props['testimonial'] extends i
                 </div>
                 <button
                     onClick={() => setShow(true)}
-                    className="bg-verbena-gold text-verbena-dark px-5 sm:px-6 py-3 rounded hover:bg-verbena-gold-dark transition text-sm font-medium whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 bg-verbena-gold text-verbena-dark px-5 sm:px-6 py-3 rounded hover:bg-verbena-gold-dark transition text-sm font-medium whitespace-nowrap shrink-0"
                 >
                     Share Testimonial
                 </button>

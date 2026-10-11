@@ -26,7 +26,7 @@ export default function AdminBlogIndex({ posts }: Props) {
                     <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-verbena-text mb-2">Marketing blog</h2>
                     <p className="text-sm md:text-base text-verbena-muted">{posts.length} posts · {posts.filter(p => p.status === 'published').length} published</p>
                 </div>
-                <Link href="/admin/blog/create" className="bg-red-600 text-white px-5 md:px-6 py-2.5 md:py-3 rounded hover:bg-red-700 transition text-xs md:text-sm text-center">+ New Post</Link>
+                <Link href="/admin/blog/create" className="inline-flex items-center justify-center gap-1.5 bg-red-600 text-white px-5 md:px-6 py-2.5 md:py-3 rounded hover:bg-red-700 transition text-xs md:text-sm text-center">+ New Post</Link>
             </div>
 
             {posts.length > 0 ? (

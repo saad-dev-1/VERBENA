@@ -499,3 +499,21 @@ a:focus:not(:focus-visible) {
         size: A4;
     }
 }
+
+/* ============================================
+   Minimum Readable Text on Mobile
+   ============================================ */
+@media (max-width: 768px) {
+    .text-\[7px\] {
+        font-size: 10px !important;
+        line-height: 1.4 !important;
+    }
+    .text-\[8px\] {
+        font-size: 10px !important;
+        line-height: 1.4 !important;
+    }
+    .text-\[9px\] {
+        font-size: 10px !important;
+        line-height: 1.4 !important;
+    }
+}

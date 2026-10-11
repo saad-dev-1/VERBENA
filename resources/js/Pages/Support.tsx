@@ -70,7 +70,7 @@ export default function Support({ tickets }: Props) {
                 </div>
                 <Link
                     href="/support/create"
-                    className="bg-verbena-gold text-verbena-dark px-5 md:px-6 py-2.5 md:py-3 rounded hover:bg-verbena-gold-dark transition text-xs md:text-sm text-center"
+                    className="inline-flex items-center justify-center gap-1.5 bg-verbena-gold text-verbena-dark px-5 md:px-6 py-2.5 md:py-3 rounded hover:bg-verbena-gold-dark transition text-xs md:text-sm text-center"
                 >
                     + New Ticket
                 </Link>

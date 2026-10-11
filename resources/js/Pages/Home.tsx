@@ -78,7 +78,7 @@ export default function Home({
     return (
         <PublicLayout>
             <SEO
-                title="AI-Native Content Studio for Modern Businesses"
+                title="Content Studio — Est. 2026 for Modern Businesses"
                 description="Verbena writes blogs, social media, and emails for businesses that want measurable growth. AI speed. Human craft."
                 keywords="AI content studio, content marketing, blog writing, SaaS content"
             />
@@ -92,7 +92,7 @@ export default function Home({
                             <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6 md:mb-8">
                                 <span className="w-6 sm:w-8 h-px bg-verbena-gold shrink-0" />
                                 <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.25em] text-verbena-gold whitespace-nowrap">
-                                    AI-Native Content Studio
+                                    Content Studio — Est. 2026
                                 </span>
                             </div>
 
@@ -101,7 +101,7 @@ export default function Home({
                             </h1>
 
                             <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-cream/70 max-w-xl mb-8 sm:mb-10 md:mb-10 lg:mb-12 leading-[1.6]">
-                                We write blogs, social media, and emails for businesses that want measurable growth. AI speed, human craft.
+                                We build content engines for SaaS founders. Blogs, social, and email — written to rank, engineered to convert, reviewed by humans who care.
                             </p>
 
                             <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4">
@@ -109,13 +109,13 @@ export default function Home({
                                     href="/register"
                                     className="btn-premium bg-verbena-gold text-verbena-cream px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-center text-sm md:text-base font-medium"
                                 >
-                                    Book a Free Content Audit
+                                    Start a Free Content Audit
                                 </Link>
                                 <Link
                                     href="/services"
                                     className="border border-verbena-cream/20 text-verbena-cream px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:border-verbena-cream/50 hover:bg-verbena-cream/5 transition-all duration-300 text-center text-sm md:text-base"
                                 >
-                                    View Services
+                                    See What We Build
                                 </Link>
                             </div>
                         </div>
@@ -156,7 +156,7 @@ export default function Home({
                             <span className="w-6 sm:w-8 h-px bg-verbena-gold/40" />
                         </div>
                         <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-verbena-text mb-3 sm:mb-4 tracking-[-0.02em] px-2">
-                            Your content command center.
+                            Everything you need to ship content.
                         </h2>
                         <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-muted max-w-2xl mx-auto leading-[1.6] sm:leading-[1.7] px-2">
                             Track content, approve drafts, download reports — all in one place.
@@ -236,7 +236,7 @@ export default function Home({
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-6 lg:gap-8">
                         {[
                             { title: 'Slow Output', body: 'Waiting weeks for a single blog post. By the time it publishes, the trend is gone.' },
-                            { title: 'High Cost', body: 'Agencies charge $500+ per post. Freelancers vanish mid-project. Quality is a gamble.' },
+                            { title: 'High Cost', body: 'Agencies charge $500+ per piece. Freelancers disappear mid-project. Quality is a coin flip.' },
                             { title: 'Low ROI', body: 'Content gets published and forgotten. No ranking, no traffic, no leads. Just noise.' },
                         ].map((item, i) => (
                             <div
@@ -594,7 +594,7 @@ export default function Home({
                                 Founding Client Program
                             </div>
                             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-verbena-text mb-3 sm:mb-4 md:mb-6 leading-[1.15] tracking-[-0.02em]">
-                                We're looking for our first 10 clients.
+                                We're building with our first 10 clients.
                             </h2>
                             <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-muted max-w-2xl mx-auto leading-[1.6] sm:leading-[1.7]">
                                 Verbena is launching. We're offering founders an exclusive program to grow with us.
