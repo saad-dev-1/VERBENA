@@ -33,24 +33,24 @@ export default function CaseStudies({ caseStudies }: Props) {
     };
 
     return (
-        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-verbena-text">Case Studies</h1>}>
+        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-gray-900">Case Studies</h1>}>
             <Head title="Case Studies — Admin" />
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-                <p className="text-sm text-verbena-muted">
+                <p className="text-sm text-gray-500">
                     {caseStudies.length} case {caseStudies.length === 1 ? 'study' : 'studies'}
                 </p>
                 <Link
                     href="/admin/case-studies/create"
-                    className="inline-flex items-center justify-center gap-1.5 bg-verbena-gold text-verbena-dark px-5 py-2.5 rounded text-sm hover:bg-verbena-gold-dark transition"
+                    className="inline-flex items-center justify-center gap-1.5 bg-gray-900 text-white px-5 py-2.5 rounded text-sm hover:bg-gray-800 transition"
                 >
                     <Plus size={16} /> New Case Study
                 </Link>
             </div>
 
-            <div className="bg-verbena-surface border border-verbena-border rounded-lg overflow-hidden">
+            <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
                 {caseStudies.length === 0 ? (
-                    <div className="p-12 text-center text-verbena-muted text-sm">
+                    <div className="p-12 text-center text-gray-500 text-sm">
                         No case studies yet. Create your first one.
                     </div>
                 ) : (
@@ -60,14 +60,14 @@ export default function CaseStudies({ caseStudies }: Props) {
                                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-2 mb-2 flex-wrap">
-                                            <span className="font-medium text-verbena-text">{cs.title}</span>
+                                            <span className="font-medium text-gray-900">{cs.title}</span>
                                             {cs.is_featured && (
-                                                <span className="text-xs px-2 py-0.5 rounded bg-verbena-gold text-verbena-dark inline-flex items-center gap-1">
+                                                <span className="text-xs px-2 py-0.5 rounded bg-red-600 text-white inline-flex items-center gap-1">
                                                     <Star size={10} /> Featured
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="flex items-center gap-2 md:gap-3 text-xs text-verbena-muted flex-wrap">
+                                        <div className="flex items-center gap-2 md:gap-3 text-xs text-gray-500 flex-wrap">
                                             {cs.industry && <span>{cs.industry}</span>}
                                             {cs.client_name && (
                                                 <>
@@ -79,7 +79,7 @@ export default function CaseStudies({ caseStudies }: Props) {
                                             <span className={`px-2 py-0.5 rounded font-medium ${
                                                 cs.status === 'published'
                                                     ? 'text-green-600 bg-green-50'
-                                                    : 'text-verbena-muted bg-verbena-cream'
+                                                    : 'text-gray-500 bg-gray-50'
                                             }`}>
                                                 {cs.status === 'published' ? 'Published' : 'Draft'}
                                             </span>
@@ -90,7 +90,7 @@ export default function CaseStudies({ caseStudies }: Props) {
                                         <button
                                             onClick={() => handleTogglePublish(cs.id)}
                                             title={cs.status === 'published' ? 'Unpublish' : 'Publish'}
-                                            className="w-9 h-9 flex items-center justify-center rounded border border-verbena-border text-verbena-muted hover:border-verbena-text hover:text-verbena-text transition"
+                                            className="w-9 h-9 flex items-center justify-center rounded border border-gray-200 text-gray-500 hover:border-gray-400 hover:text-gray-900 transition"
                                         >
                                             {cs.status === 'published' ? <EyeOff size={14} /> : <Eye size={14} />}
                                         </button>
@@ -99,8 +99,8 @@ export default function CaseStudies({ caseStudies }: Props) {
                                             title={cs.is_featured ? 'Unfeature' : 'Feature'}
                                             className={`w-9 h-9 flex items-center justify-center rounded border transition ${
                                                 cs.is_featured
-                                                    ? 'border-verbena-gold bg-verbena-gold text-verbena-dark'
-                                                    : 'border-verbena-border text-verbena-muted hover:border-verbena-gold'
+                                                    ? 'border-red-500 bg-gray-900 text-white'
+                                                    : 'border-gray-200 text-gray-500 hover:border-red-400'
                                             }`}
                                         >
                                             <Star size={14} className={cs.is_featured ? 'fill-current' : ''} />
@@ -110,7 +110,7 @@ export default function CaseStudies({ caseStudies }: Props) {
                                                 href={`/case-studies/${cs.slug}`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="w-9 h-9 flex items-center justify-center rounded border border-verbena-border text-verbena-muted hover:border-verbena-gold hover:text-verbena-gold transition"
+                                                className="w-9 h-9 flex items-center justify-center rounded border border-gray-200 text-gray-500 hover:border-red-400 hover:text-red-600 transition"
                                                 title="View public page"
                                             >
                                                 <Eye size={14} />
@@ -118,7 +118,7 @@ export default function CaseStudies({ caseStudies }: Props) {
                                         )}
                                         <Link
                                             href={`/admin/case-studies/${cs.id}/edit`}
-                                            className="w-9 h-9 flex items-center justify-center rounded border border-verbena-border text-verbena-muted hover:border-verbena-text hover:text-verbena-text transition"
+                                            className="w-9 h-9 flex items-center justify-center rounded border border-gray-200 text-gray-500 hover:border-gray-400 hover:text-gray-900 transition"
                                             title="Edit"
                                         >
                                             <Edit2 size={14} />

@@ -52,36 +52,36 @@ export default function Referrals({ referrals, stats, filters }: Props) {
 
     const statusBadge = (status: string) => {
         const colors: Record<string, string> = {
-            pending: 'text-amber-600 bg-amber-50',
+            pending: 'text-gray-600 bg-gray-50',
             active: 'text-green-600 bg-green-50',
-            expired: 'text-verbena-muted bg-verbena-cream',
+            expired: 'text-gray-500 bg-gray-50',
             cancelled: 'text-red-600 bg-red-50',
         };
-        return colors[status] || 'text-verbena-muted bg-verbena-cream';
+        return colors[status] || 'text-gray-500 bg-gray-50';
     };
 
     const formatDate = (d: string | null) => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
 
     return (
-        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-verbena-text">Referrals</h1>}>
+        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-gray-900">Referrals</h1>}>
             <Head title="Referrals — Admin" />
 
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
-                <div className="bg-verbena-surface border border-verbena-border rounded-lg p-4">
-                    <div className="font-mono text-xs uppercase tracking-widest text-verbena-muted mb-2">Total Referrals</div>
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                    <div className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-2">Total Referrals</div>
                     <div className="font-serif text-2xl md:text-3xl">{stats.total}</div>
                 </div>
-                <div className="bg-verbena-surface border border-verbena-border rounded-lg p-4">
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
                     <div className="font-mono text-xs uppercase tracking-widest text-green-600 mb-2">Active</div>
                     <div className="font-serif text-2xl md:text-3xl">{stats.active}</div>
                 </div>
-                <div className="bg-verbena-dark text-verbena-cream rounded-lg p-4">
-                    <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-2">Pending Payouts</div>
+                <div className="bg-gray-900 text-white rounded-lg p-4">
+                    <div className="font-mono text-xs uppercase tracking-widest text-red-500 mb-2">Pending Payouts</div>
                     <div className="font-serif text-2xl md:text-3xl">${stats.pending_payouts.toFixed(0)}</div>
                 </div>
-                <div className="bg-verbena-surface border border-verbena-border rounded-lg p-4">
-                    <div className="font-mono text-xs uppercase tracking-widest text-verbena-muted mb-2">Total Paid Out</div>
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                    <div className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-2">Total Paid Out</div>
                     <div className="font-serif text-2xl md:text-3xl">${stats.total_paid.toFixed(0)}</div>
                 </div>
             </div>
@@ -94,8 +94,8 @@ export default function Referrals({ referrals, stats, filters }: Props) {
                         onClick={() => applyFilter(s)}
                         className={`px-3 py-2 rounded text-xs md:text-sm capitalize transition ${
                             filters.status === s
-                                ? 'bg-verbena-dark text-verbena-cream'
-                                : 'bg-verbena-surface border border-verbena-border text-verbena-muted hover:border-verbena-text'
+                                ? 'bg-gray-900 text-white'
+                                : 'bg-white border border-gray-200 text-gray-500 hover:border-gray-400'
                         }`}
                     >
                         {s}
@@ -104,9 +104,9 @@ export default function Referrals({ referrals, stats, filters }: Props) {
             </div>
 
             {/* Table */}
-            <div className="bg-verbena-surface border border-verbena-border rounded-lg overflow-hidden">
+            <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
                 {referrals.data.length === 0 ? (
-                    <div className="p-12 text-center text-verbena-muted text-sm">No referrals found.</div>
+                    <div className="p-12 text-center text-gray-500 text-sm">No referrals found.</div>
                 ) : (
                     <div className="divide-y divide-verbena-border">
                         {referrals.data.map((r) => (
@@ -114,15 +114,15 @@ export default function Referrals({ referrals, stats, filters }: Props) {
                                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-2 mb-1 flex-wrap">
-                                            <span className="font-mono text-xs px-2 py-0.5 bg-verbena-cream rounded">{r.code}</span>
+                                            <span className="font-mono text-xs px-2 py-0.5 bg-gray-50 rounded">{r.code}</span>
                                             <span className={`text-xs px-2 py-0.5 rounded font-medium ${statusBadge(r.status)}`}>{r.status}</span>
                                         </div>
-                                        <div className="text-sm text-verbena-text mb-1">
+                                        <div className="text-sm text-gray-900 mb-1">
                                             <strong>{r.referrer?.company_name ?? '—'}</strong>
-                                            <span className="text-verbena-muted"> → </span>
+                                            <span className="text-gray-500"> → </span>
                                             <strong>{r.referred?.company_name ?? r.referred_email ?? '—'}</strong>
                                         </div>
-                                        <div className="text-xs text-verbena-muted flex flex-wrap gap-3">
+                                        <div className="text-xs text-gray-500 flex flex-wrap gap-3">
                                             <span>{r.commission_rate}% × {r.commission_months} months</span>
                                             <span>Earned: ${parseFloat(r.total_earned).toFixed(2)}</span>
                                             <span>Paid: ${parseFloat(r.total_paid).toFixed(2)}</span>
@@ -134,14 +134,14 @@ export default function Referrals({ referrals, stats, filters }: Props) {
                                         {r.status === 'active' && parseFloat(r.total_earned) > parseFloat(r.total_paid) && (
                                             <button
                                                 onClick={() => setPayoutModal(r)}
-                                                className="inline-flex items-center gap-1.5 bg-verbena-gold text-verbena-dark px-3 py-2 rounded text-xs hover:bg-verbena-gold-dark transition"
+                                                className="inline-flex items-center gap-1.5 bg-gray-900 text-white px-3 py-2 rounded text-xs hover:bg-gray-800 transition"
                                             >
                                                 <DollarSign size={12} /> Pay Out
                                             </button>
                                         )}
                                         <button
                                             onClick={() => handleToggle(r.id)}
-                                            className="inline-flex items-center gap-1.5 border border-verbena-border text-verbena-muted px-3 py-2 rounded text-xs hover:border-verbena-text transition"
+                                            className="inline-flex items-center gap-1.5 border border-gray-200 text-gray-500 px-3 py-2 rounded text-xs hover:border-gray-400 transition"
                                         >
                                             {r.status === 'cancelled' ? <CheckCircle2 size={12} /> : <Ban size={12} />}
                                             {r.status === 'cancelled' ? 'Reactivate' : 'Cancel'}
@@ -154,19 +154,19 @@ export default function Referrals({ referrals, stats, filters }: Props) {
                 )}
 
                 {referrals.last_page > 1 && (
-                    <div className="p-4 border-t border-verbena-border flex flex-wrap gap-1">
+                    <div className="p-4 border-t border-gray-200 flex flex-wrap gap-1">
                         {referrals.links.map((link, idx) =>
                             link.url ? (
                                 <Link
                                     key={idx}
                                     href={link.url}
                                     className={`px-3 py-1.5 text-xs rounded border transition ${
-                                        link.active ? 'bg-verbena-dark text-verbena-cream border-verbena-dark' : 'bg-verbena-surface border-verbena-border text-verbena-muted hover:border-verbena-text'
+                                        link.active ? 'bg-gray-900 text-white border-red-400' : 'bg-white border-gray-200 text-gray-500 hover:border-gray-400'
                                     }`}
                                     dangerouslySetInnerHTML={{ __html: link.label }}
                                 />
                             ) : (
-                                <span key={idx} className="px-3 py-1.5 text-xs rounded border border-verbena-border text-verbena-muted/50" dangerouslySetInnerHTML={{ __html: link.label }} />
+                                <span key={idx} className="px-3 py-1.5 text-xs rounded border border-gray-200 text-gray-500/50" dangerouslySetInnerHTML={{ __html: link.label }} />
                             )
                         )}
                     </div>
@@ -199,19 +199,19 @@ function PayoutModal({ referral, onClose }: { referral: Referral; onClose: () =>
 
     return (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 md:p-4">
-            <div className="bg-verbena-surface rounded-lg max-w-md w-full">
-                <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between">
-                    <h3 className="font-serif text-lg md:text-xl text-verbena-text">Pay Out Commission</h3>
-                    <button onClick={onClose} className="text-verbena-muted hover:text-verbena-text w-8 h-8 flex items-center justify-center">
+            <div className="bg-white rounded-lg max-w-md w-full">
+                <div className="p-4 md:p-6 border-b border-gray-200 flex items-center justify-between">
+                    <h3 className="font-serif text-lg md:text-xl text-gray-900">Pay Out Commission</h3>
+                    <button onClick={onClose} className="text-gray-500 hover:text-gray-900 w-8 h-8 flex items-center justify-center">
                         <X size={20} />
                     </button>
                 </div>
                 <form onSubmit={handleSubmit} className="p-4 md:p-6 space-y-4">
-                    <div className="text-sm text-verbena-muted">
+                    <div className="text-sm text-gray-500">
                         Paying <strong>{referral.referrer?.company_name}</strong>. Pending balance: <strong>${pending.toFixed(2)}</strong>
                     </div>
                     <div>
-                        <label className="font-mono text-xs uppercase tracking-widest text-verbena-muted block mb-2">Amount ($)</label>
+                        <label className="font-mono text-xs uppercase tracking-widest text-gray-500 block mb-2">Amount ($)</label>
                         <input
                             type="number"
                             step="0.01"
@@ -220,28 +220,28 @@ function PayoutModal({ referral, onClose }: { referral: Referral; onClose: () =>
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}
                             required
-                            className="w-full border border-verbena-border rounded px-3 py-2 bg-verbena-bg font-mono text-sm focus:border-verbena-gold focus:outline-none"
+                            className="w-full border border-gray-200 rounded px-3 py-2 bg-gray-50 font-mono text-sm focus:border-red-500 focus:outline-none"
                         />
                     </div>
                     <div>
-                        <label className="font-mono text-xs uppercase tracking-widest text-verbena-muted block mb-2">Payment Reference (optional)</label>
+                        <label className="font-mono text-xs uppercase tracking-widest text-gray-500 block mb-2">Payment Reference (optional)</label>
                         <input
                             type="text"
                             value={reference}
                             onChange={(e) => setReference(e.target.value)}
                             placeholder="e.g., Bank TXN, Payoneer ID..."
-                            className="w-full border border-verbena-border rounded px-3 py-2 bg-verbena-bg text-sm focus:border-verbena-gold focus:outline-none"
+                            className="w-full border border-gray-200 rounded px-3 py-2 bg-gray-50 text-sm focus:border-red-500 focus:outline-none"
                         />
                     </div>
                     <div className="flex gap-2">
                         <button
                             type="submit"
                             disabled={processing || !amount || parseFloat(amount) <= 0 || parseFloat(amount) > pending}
-                            className="flex-1 bg-verbena-gold text-verbena-dark px-4 py-2 rounded text-sm font-medium hover:bg-verbena-gold-dark transition disabled:opacity-50"
+                            className="flex-1 bg-gray-900 text-white px-4 py-2 rounded text-sm font-medium hover:bg-gray-800 transition disabled:opacity-50"
                         >
                             {processing ? 'Recording...' : 'Record Payout'}
                         </button>
-                        <button type="button" onClick={onClose} className="px-4 py-2 rounded text-sm border border-verbena-border hover:border-verbena-text transition">
+                        <button type="button" onClick={onClose} className="px-4 py-2 rounded text-sm border border-gray-200 hover:border-gray-400 transition">
                             Cancel
                         </button>
                     </div>

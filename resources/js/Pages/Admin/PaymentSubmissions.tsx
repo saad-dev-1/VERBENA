@@ -57,25 +57,25 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
     };
 
     return (
-        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-verbena-text">Payment Submissions</h1>}>
+        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-gray-900">Payment Submissions</h1>}>
             <Head title="Payment Submissions — Admin" />
 
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
-                <div className="bg-verbena-surface border border-verbena-border rounded-lg p-4">
-                    <div className="font-mono text-xs uppercase tracking-widest text-amber-600 mb-2">Pending</div>
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                    <div className="font-mono text-xs uppercase tracking-widest text-gray-600 mb-2">Pending</div>
                     <div className="font-serif text-2xl md:text-3xl">{stats.pending}</div>
                 </div>
-                <div className="bg-verbena-surface border border-verbena-border rounded-lg p-4">
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
                     <div className="font-mono text-xs uppercase tracking-widest text-green-600 mb-2">Approved</div>
                     <div className="font-serif text-2xl md:text-3xl">{stats.approved}</div>
                 </div>
-                <div className="bg-verbena-surface border border-verbena-border rounded-lg p-4">
-                    <div className="font-mono text-xs uppercase tracking-widest text-red-600 mb-2">Rejected</div>
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                    <div className="font-mono text-xs uppercase tracking-widest text-red-500 mb-2">Rejected</div>
                     <div className="font-serif text-2xl md:text-3xl">{stats.rejected}</div>
                 </div>
-                <div className="bg-verbena-dark text-verbena-cream rounded-lg p-4">
-                    <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-2">Pending $</div>
+                <div className="bg-gray-900 text-white rounded-lg p-4">
+                    <div className="font-mono text-xs uppercase tracking-widest text-red-500 mb-2">Pending $</div>
                     <div className="font-serif text-2xl md:text-3xl">${stats.pending_amount.toFixed(0)}</div>
                 </div>
             </div>
@@ -89,8 +89,8 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
                             onClick={() => applyFilter(s)}
                             className={`px-3 py-2 rounded text-xs md:text-sm capitalize transition ${
                                 filters.status === s
-                                    ? 'bg-verbena-dark text-verbena-cream'
-                                    : 'bg-verbena-surface border border-verbena-border text-verbena-muted hover:border-verbena-text'
+                                    ? 'bg-gray-900 text-white'
+                                    : 'bg-white border border-gray-200 text-gray-500 hover:border-gray-400'
                             }`}
                         >
                             {s}
@@ -103,18 +103,18 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search by company, invoice, reference..."
-                        className="flex-1 border border-verbena-border rounded px-3 py-2 bg-verbena-surface text-verbena-text text-sm focus:border-verbena-gold focus:outline-none transition"
+                        className="flex-1 border border-gray-200 rounded px-3 py-2 bg-white text-gray-900 text-sm focus:border-red-500 focus:outline-none transition"
                     />
-                    <button type="submit" className="bg-verbena-gold text-verbena-dark px-4 py-2 rounded text-sm hover:bg-verbena-gold-dark transition">
+                    <button type="submit" className="bg-gray-900 text-white px-4 py-2 rounded text-sm hover:bg-gray-800 transition">
                         Search
                     </button>
                 </form>
             </div>
 
             {/* Table */}
-            <div className="bg-verbena-surface border border-verbena-border rounded-lg overflow-hidden">
+            <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
                 {submissions.data.length === 0 ? (
-                    <div className="p-12 text-center text-verbena-muted text-sm">
+                    <div className="p-12 text-center text-gray-500 text-sm">
                         No submissions found.
                     </div>
                 ) : (
@@ -124,45 +124,45 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
                                 <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-2 mb-2 flex-wrap">
-                                            <span className="font-medium text-verbena-text">{s.client?.company_name ?? 'Unknown'}</span>
-                                            <span className="text-verbena-muted text-xs">·</span>
-                                            <span className="font-mono text-xs text-verbena-text">{s.invoice?.invoice_number ?? 'N/A'}</span>
-                                            <span className="text-verbena-muted text-xs">·</span>
-                                            <span className="text-xs text-verbena-muted">{methods[s.method] ?? s.method}</span>
+                                            <span className="font-medium text-gray-900">{s.client?.company_name ?? 'Unknown'}</span>
+                                            <span className="text-gray-500 text-xs">·</span>
+                                            <span className="font-mono text-xs text-gray-900">{s.invoice?.invoice_number ?? 'N/A'}</span>
+                                            <span className="text-gray-500 text-xs">·</span>
+                                            <span className="text-xs text-gray-500">{methods[s.method] ?? s.method}</span>
                                         </div>
 
                                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs mb-2">
                                             <div>
-                                                <div className="text-verbena-muted">Amount</div>
-                                                <div className="font-mono text-verbena-text">${parseFloat(s.amount).toFixed(2)}</div>
+                                                <div className="text-gray-500">Amount</div>
+                                                <div className="font-mono text-gray-900">${parseFloat(s.amount).toFixed(2)}</div>
                                             </div>
                                             <div>
-                                                <div className="text-verbena-muted">Reference</div>
-                                                <div className="font-mono text-verbena-text truncate">{s.reference_number || '—'}</div>
+                                                <div className="text-gray-500">Reference</div>
+                                                <div className="font-mono text-gray-900 truncate">{s.reference_number || '—'}</div>
                                             </div>
                                             <div>
-                                                <div className="text-verbena-muted">Submitted</div>
-                                                <div className="text-verbena-text">{new Date(s.created_at).toLocaleDateString()}</div>
+                                                <div className="text-gray-500">Submitted</div>
+                                                <div className="text-gray-900">{new Date(s.created_at).toLocaleDateString()}</div>
                                             </div>
                                             <div>
-                                                <div className="text-verbena-muted">Proof</div>
+                                                <div className="text-gray-500">Proof</div>
                                                 {s.proof_path ? (
                                                     <a
                                                         href={`/storage/${s.proof_path}`}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="text-verbena-gold hover:text-verbena-gold-dark inline-flex items-center gap-1"
+                                                        className="text-red-600 hover:text-red-700 inline-flex items-center gap-1"
                                                     >
                                                         View <ExternalLink size={10} />
                                                     </a>
                                                 ) : (
-                                                    <span className="text-verbena-muted">—</span>
+                                                    <span className="text-gray-500">—</span>
                                                 )}
                                             </div>
                                         </div>
 
                                         {s.client_notes && (
-                                            <div className="text-xs text-verbena-muted mt-2 p-2 bg-verbena-bg rounded">
+                                            <div className="text-xs text-gray-500 mt-2 p-2 bg-gray-50 rounded">
                                                 <span className="font-medium">Client notes:</span> {s.client_notes}
                                             </div>
                                         )}
@@ -185,7 +185,7 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
                                             <>
                                                 <button
                                                     onClick={() => handleApprove(s.id)}
-                                                    className="inline-flex items-center justify-center gap-1.5 bg-verbena-gold text-verbena-dark px-4 py-2 rounded text-xs hover:bg-verbena-gold-dark transition"
+                                                    className="inline-flex items-center justify-center gap-1.5 bg-gray-900 text-white px-4 py-2 rounded text-xs hover:bg-gray-800 transition"
                                                 >
                                                     <Check size={14} /> Approve
                                                 </button>
@@ -216,7 +216,7 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
 
                 {/* Pagination */}
                 {submissions.last_page > 1 && (
-                    <div className="p-4 border-t border-verbena-border flex flex-wrap gap-1">
+                    <div className="p-4 border-t border-gray-200 flex flex-wrap gap-1">
                         {submissions.links.map((link, idx) => (
                             link.url ? (
                                 <Link
@@ -224,15 +224,15 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
                                     href={link.url}
                                     className={`px-3 py-1.5 text-xs rounded border transition ${
                                         link.active
-                                            ? 'bg-verbena-dark text-verbena-cream border-verbena-dark'
-                                            : 'bg-verbena-surface border-verbena-border text-verbena-muted hover:border-verbena-text'
+                                            ? 'bg-gray-900 text-white border-red-400'
+                                            : 'bg-white border-gray-200 text-gray-500 hover:border-gray-400'
                                     }`}
                                     dangerouslySetInnerHTML={{ __html: link.label }}
                                 />
                             ) : (
                                 <span
                                     key={idx}
-                                    className="px-3 py-1.5 text-xs rounded border border-verbena-border text-verbena-muted/50"
+                                    className="px-3 py-1.5 text-xs rounded border border-gray-200 text-gray-500/50"
                                     dangerouslySetInnerHTML={{ __html: link.label }}
                                 />
                             )
@@ -269,37 +269,37 @@ function RejectModal({ submission, onClose }: { submission: Submission; onClose:
 
     return (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 md:p-4">
-            <div className="bg-verbena-surface rounded-lg max-w-md w-full">
-                <div className="p-4 md:p-6 border-b border-verbena-border flex items-center justify-between">
-                    <h3 className="font-serif text-lg md:text-xl text-verbena-text">Reject Submission</h3>
-                    <button onClick={onClose} className="text-verbena-muted hover:text-verbena-text transition w-8 h-8 flex items-center justify-center">
+            <div className="bg-white rounded-lg max-w-md w-full">
+                <div className="p-4 md:p-6 border-b border-gray-200 flex items-center justify-between">
+                    <h3 className="font-serif text-lg md:text-xl text-gray-900">Reject Submission</h3>
+                    <button onClick={onClose} className="text-gray-500 hover:text-gray-900 transition w-8 h-8 flex items-center justify-center">
                         <X size={20} />
                     </button>
                 </div>
                 <form onSubmit={handleSubmit} className="p-4 md:p-6 space-y-4">
-                    <div className="text-sm text-verbena-muted">
+                    <div className="text-sm text-gray-500">
                         Rejecting payment from <strong>{submission.client?.company_name}</strong> for invoice <strong>{submission.invoice?.invoice_number}</strong>.
                     </div>
                     <div>
-                        <label className="font-mono text-xs uppercase tracking-widest text-verbena-muted block mb-2">Reason (will be emailed)</label>
+                        <label className="font-mono text-xs uppercase tracking-widest text-gray-500 block mb-2">Reason (will be emailed)</label>
                         <textarea
                             rows={4}
                             value={reason}
                             onChange={(e) => setReason(e.target.value)}
                             required
                             placeholder="e.g., Reference number does not match our records..."
-                            className="w-full border border-verbena-border rounded-md px-3 py-2 bg-verbena-bg text-verbena-text text-sm focus:border-verbena-gold focus:outline-none transition resize-none"
+                            className="w-full border border-gray-200 rounded-md px-3 py-2 bg-gray-50 text-gray-900 text-sm focus:border-red-500 focus:outline-none transition resize-none"
                         />
                     </div>
                     <div className="flex gap-2">
                         <button
                             type="submit"
                             disabled={processing || !reason.trim()}
-                            className="flex-1 bg-red-600 text-white px-4 py-2 rounded text-sm hover:bg-red-700 transition disabled:opacity-50"
+                            className="flex-1 bg-gray-900 text-white px-4 py-2 rounded text-sm hover:bg-gray-800 transition disabled:opacity-50"
                         >
                             {processing ? 'Rejecting...' : 'Reject & Notify'}
                         </button>
-                        <button type="button" onClick={onClose} className="px-4 py-2 rounded text-sm border border-verbena-border hover:border-verbena-text transition">
+                        <button type="button" onClick={onClose} className="px-4 py-2 rounded text-sm border border-gray-200 hover:border-gray-400 transition">
                             Cancel
                         </button>
                     </div>

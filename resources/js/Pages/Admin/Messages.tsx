@@ -79,18 +79,18 @@ export default function AdminMessages({ messages, stats }: Props) {
     };
 
     return (
-        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-verbena-text">Messages</h1>}>
+        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-gray-900">Messages</h1>}>
             <Head title="Messages — Admin" />
 
             {/* Header */}
             <div className="mb-6 md:mb-8">
-                <div className="font-mono text-xs uppercase tracking-[0.25em] text-red-600 mb-2">
+                <div className="font-mono text-xs uppercase tracking-[0.25em] text-red-500 mb-2">
                     Contact Messages
                 </div>
-                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-verbena-text mb-2">
+                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-gray-900 mb-2">
                     Client inquiries.
                 </h2>
-                <p className="text-sm md:text-base text-verbena-muted">
+                <p className="text-sm md:text-base text-gray-500">
                     {stats.total} total · {stats.unread} unread · {stats.unreplied} awaiting reply
                 </p>
             </div>
@@ -108,8 +108,8 @@ export default function AdminMessages({ messages, stats }: Props) {
                         onClick={() => setFilter(f.key as any)}
                         className={`px-3 md:px-4 py-2 rounded text-xs md:text-sm transition ${
                             filter === f.key
-                                ? 'bg-verbena-dark text-verbena-cream'
-                                : 'bg-white border border-verbena-border text-verbena-muted hover:border-verbena-text'
+                                ? 'bg-gray-900 text-white'
+                                : 'bg-white border border-gray-200 text-gray-500 hover:border-gray-400'
                         }`}
                     >
                         {f.label}
@@ -124,23 +124,23 @@ export default function AdminMessages({ messages, stats }: Props) {
                         <div
                             key={msg.id}
                             className={`bg-white border rounded-lg overflow-hidden transition-all duration-300 ${
-                                !msg.is_read ? 'border-red-300 shadow-sm' : 'border-verbena-border'
+                                !msg.is_read ? 'border-red-300 shadow-sm' : 'border-gray-200'
                             }`}
                         >
                             {/* Header Row */}
                             <button
                                 onClick={() => handleToggle(msg)}
-                                className="w-full p-4 md:p-5 flex items-start justify-between gap-4 hover:bg-verbena-cream/30 transition text-left"
+                                className="w-full p-4 md:p-5 flex items-start justify-between gap-4 hover:bg-gray-50 transition text-left"
                             >
                                 <div className="flex items-start gap-3 md:gap-4 flex-1 min-w-0">
                                     <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${
-                                        !msg.is_read ? 'bg-red-100 text-red-600' : 'bg-verbena-cream text-verbena-muted'
+                                        !msg.is_read ? 'bg-red-100 text-red-600' : 'bg-gray-50 text-gray-500'
                                     }`}>
                                         {!msg.is_read ? <Mail size={16} /> : <MailOpen size={16} />}
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-2 mb-1 flex-wrap">
-                                            <span className="font-medium text-verbena-text text-sm md:text-base">
+                                            <span className="font-medium text-gray-900 text-sm md:text-base">
                                                 {msg.name}
                                             </span>
                                             {!msg.is_read && (
@@ -155,37 +155,37 @@ export default function AdminMessages({ messages, stats }: Props) {
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="text-xs text-verbena-muted truncate mb-1">
+                                        <div className="text-xs text-gray-500 truncate mb-1">
                                             {msg.email}
                                         </div>
-                                        <div className={`text-sm text-verbena-muted ${expanded === msg.id ? '' : 'truncate'}`}>
+                                        <div className={`text-sm text-gray-500 ${expanded === msg.id ? '' : 'truncate'}`}>
                                             {msg.message}
                                         </div>
                                     </div>
                                 </div>
                                 <div className="flex flex-col items-end gap-2 flex-shrink-0">
-                                    <div className="text-xs text-verbena-muted whitespace-nowrap">
+                                    <div className="text-xs text-gray-500 whitespace-nowrap">
                                         {formatDate(msg.created_at)}
                                     </div>
-                                    {expanded === msg.id ? <ChevronUp size={16} className="text-verbena-muted" /> : <ChevronDown size={16} className="text-verbena-muted" />}
+                                    {expanded === msg.id ? <ChevronUp size={16} className="text-gray-500" /> : <ChevronDown size={16} className="text-gray-500" />}
                                 </div>
                             </button>
 
                             {/* Expanded Content */}
                             {expanded === msg.id && (
-                                <div className="border-t border-verbena-border bg-verbena-cream/30 p-4 md:p-5">
+                                <div className="border-t border-gray-200 bg-gray-50 p-4 md:p-5">
                                     <div className="mb-4">
-                                        <div className="font-mono text-[10px] uppercase tracking-widest text-verbena-muted mb-2">
+                                        <div className="font-mono text-[10px] uppercase tracking-widest text-gray-500 mb-2">
                                             Full Message
                                         </div>
-                                        <p className="text-sm text-verbena-text whitespace-pre-wrap leading-relaxed">
+                                        <p className="text-sm text-gray-900 whitespace-pre-wrap leading-relaxed">
                                             {msg.message}
                                         </p>
                                     </div>
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
                                         <div>
-                                            <div className="font-mono text-[10px] uppercase tracking-widest text-verbena-muted mb-1">
+                                            <div className="font-mono text-[10px] uppercase tracking-widest text-gray-500 mb-1">
                                                 Email
                                             </div>
                                             <a
@@ -197,20 +197,20 @@ export default function AdminMessages({ messages, stats }: Props) {
                                         </div>
                                         {msg.ip_address && (
                                             <div>
-                                                <div className="font-mono text-[10px] uppercase tracking-widest text-verbena-muted mb-1">
+                                                <div className="font-mono text-[10px] uppercase tracking-widest text-gray-500 mb-1">
                                                     IP Address
                                                 </div>
-                                                <div className="text-xs text-verbena-muted font-mono">
+                                                <div className="text-xs text-gray-500 font-mono">
                                                     {msg.ip_address}
                                                 </div>
                                             </div>
                                         )}
                                     </div>
 
-                                    <div className="flex flex-wrap gap-2 pt-4 border-t border-verbena-border">
+                                    <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-200">
                                         <a
                                             href={`mailto:${msg.email}?subject=Re: Your inquiry to Verbena`}
-                                            className="inline-flex items-center gap-1.5 bg-verbena-gold text-verbena-dark px-4 py-2 rounded text-xs font-medium hover:bg-verbena-gold-dark transition"
+                                            className="inline-flex items-center gap-1.5 bg-gray-900 text-white px-4 py-2 rounded text-xs font-medium hover:bg-gray-800 transition"
                                         >
                                             <Mail size={14} />
                                             Reply via Email
@@ -240,12 +240,12 @@ export default function AdminMessages({ messages, stats }: Props) {
                     ))}
                 </div>
             ) : (
-                <div className="bg-white border border-verbena-border rounded-lg p-12 text-center">
-                    <Mail size={40} className="text-verbena-muted mx-auto mb-4" strokeWidth={1.5} />
-                    <div className="font-serif text-xl text-verbena-text mb-2">
+                <div className="bg-white border border-gray-200 rounded-lg p-12 text-center">
+                    <Mail size={40} className="text-gray-500 mx-auto mb-4" strokeWidth={1.5} />
+                    <div className="font-serif text-xl text-gray-900 mb-2">
                         No messages found
                     </div>
-                    <p className="text-sm text-verbena-muted">
+                    <p className="text-sm text-gray-500">
                         {filter === 'unread' ? 'All messages have been read.' :
                          filter === 'unreplied' ? 'All messages have been replied to.' :
                          'Contact form submissions will appear here.'}

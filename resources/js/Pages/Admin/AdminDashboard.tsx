@@ -40,17 +40,17 @@ export default function AdminDashboard({ stats, recentClients, recentContent }: 
     };
 
     return (
-        <AdminLayout header={<h1 className="font-serif text-2xl text-verbena-text">Admin Dashboard</h1>}>
+        <AdminLayout header={<h1 className="font-serif text-2xl text-gray-900">Admin Dashboard</h1>}>
             <Head title="Admin Dashboard — Verbena" />
 
             <div className="mb-8">
-                <div className="font-mono text-xs uppercase tracking-widest text-red-600 mb-2">
+                <div className="font-mono text-xs uppercase tracking-widest text-red-500 mb-2">
                     Overview
                 </div>
-                <h2 className="font-serif text-4xl text-verbena-text mb-2">
+                <h2 className="font-serif text-4xl text-gray-900 mb-2">
                     Business at a glance.
                 </h2>
-                <p className="text-verbena-muted">
+                <p className="text-gray-500">
                     Real-time stats across all clients and content.
                 </p>
             </div>
@@ -58,15 +58,15 @@ export default function AdminDashboard({ stats, recentClients, recentContent }: 
             {/* Stats Grid */}
             <div className="grid md:grid-cols-3 gap-4 mb-8">
                 {statCards.map((stat, i) => (
-                    <div key={i} className="bg-white border border-verbena-border rounded-lg p-6 hover:border-red-300 transition">
-                        <div className="font-mono text-xs uppercase tracking-widest text-verbena-muted mb-3">
+                    <div key={i} className="bg-white border border-gray-200 rounded-lg p-6 hover:border-red-300 transition">
+                        <div className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-3">
                             {stat.label}
                         </div>
-                        <div className="font-serif text-4xl text-verbena-text mb-2">
+                        <div className="font-serif text-4xl text-gray-900 mb-2">
                             {stat.value}
                         </div>
                         <div className={`text-xs ${
-                            stat.trend === 'up' ? 'text-green-600' : 'text-verbena-muted'
+                            stat.trend === 'up' ? 'text-green-600' : 'text-gray-500'
                         }`}>
                             {stat.change}
                         </div>
@@ -77,32 +77,32 @@ export default function AdminDashboard({ stats, recentClients, recentContent }: 
             {/* Two Column Layout */}
             <div className="grid md:grid-cols-2 gap-6">
                 {/* Recent Clients */}
-                <div className="bg-white border border-verbena-border rounded-lg">
-                    <div className="p-6 border-b border-verbena-border flex items-center justify-between">
-                        <h3 className="font-serif text-2xl text-verbena-text">Recent Clients</h3>
+                <div className="bg-white border border-gray-200 rounded-lg">
+                    <div className="p-6 border-b border-gray-200 flex items-center justify-between">
+                        <h3 className="font-serif text-2xl text-gray-900">Recent Clients</h3>
                         <Link href="/admin/clients" className="text-sm text-red-600 hover:text-red-700 transition">
                             View all →
                         </Link>
                     </div>
                     <div className="divide-y divide-verbena-border">
                         {recentClients.length > 0 ? recentClients.map((client) => (
-                            <div key={client.id} className="p-5 hover:bg-verbena-cream/30 transition">
+                            <div key={client.id} className="p-5 hover:bg-gray-50 transition">
                                 <div className="flex items-start justify-between gap-4">
                                     <div className="flex-1 min-w-0">
-                                        <div className="font-medium text-verbena-text mb-1 truncate">
+                                        <div className="font-medium text-gray-900 mb-1 truncate">
                                             {client.company_name}
                                         </div>
-                                        <div className="text-xs text-verbena-muted truncate">
+                                        <div className="text-xs text-gray-500 truncate">
                                             {client.user?.email}
                                         </div>
                                     </div>
-                                    <div className="text-xs text-verbena-muted whitespace-nowrap">
+                                    <div className="text-xs text-gray-500 whitespace-nowrap">
                                         {formatDate(client.created_at)}
                                     </div>
                                 </div>
                             </div>
                         )) : (
-                            <div className="p-6 text-verbena-muted text-sm text-center">
+                            <div className="p-6 text-gray-500 text-sm text-center">
                                 No clients yet.
                             </div>
                         )}
@@ -110,37 +110,37 @@ export default function AdminDashboard({ stats, recentClients, recentContent }: 
                 </div>
 
                 {/* Recent Content */}
-                <div className="bg-white border border-verbena-border rounded-lg">
-                    <div className="p-6 border-b border-verbena-border flex items-center justify-between">
-                        <h3 className="font-serif text-2xl text-verbena-text">Recent Content</h3>
+                <div className="bg-white border border-gray-200 rounded-lg">
+                    <div className="p-6 border-b border-gray-200 flex items-center justify-between">
+                        <h3 className="font-serif text-2xl text-gray-900">Recent Content</h3>
                         <Link href="/admin/content" className="text-sm text-red-600 hover:text-red-700 transition">
                             View all →
                         </Link>
                     </div>
                     <div className="divide-y divide-verbena-border">
                         {recentContent.length > 0 ? recentContent.map((item) => (
-                            <div key={item.id} className="p-5 hover:bg-verbena-cream/30 transition">
+                            <div key={item.id} className="p-5 hover:bg-gray-50 transition">
                                 <div className="flex items-start justify-between gap-4">
                                     <div className="flex-1 min-w-0">
-                                        <div className="font-medium text-verbena-text mb-1 truncate">
+                                        <div className="font-medium text-gray-900 mb-1 truncate">
                                             {item.title}
                                         </div>
-                                        <div className="text-xs text-verbena-muted">
+                                        <div className="text-xs text-gray-500">
                                             {item.client?.company_name} · {item.type}
                                         </div>
                                     </div>
                                     <span className={`text-xs px-2 py-1 rounded font-medium whitespace-nowrap ${
                                         item.status === 'published' ? 'text-green-600 bg-green-50' :
-                                        item.status === 'review' ? 'text-amber-600 bg-amber-50' :
+                                        item.status === 'review' ? 'text-gray-600 bg-gray-50' :
                                         item.status === 'approved' ? 'text-blue-600 bg-blue-50' :
-                                        'text-verbena-muted bg-verbena-cream'
+                                        'text-gray-500 bg-gray-50'
                                     }`}>
                                         {item.status}
                                     </span>
                                 </div>
                             </div>
                         )) : (
-                            <div className="p-6 text-verbena-muted text-sm text-center">
+                            <div className="p-6 text-gray-500 text-sm text-center">
                                 No content yet.
                             </div>
                         )}

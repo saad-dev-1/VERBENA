@@ -17,65 +17,65 @@ export default function AdminBlogIndex({ posts }: Props) {
     };
 
     return (
-        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-verbena-text">Blog Posts</h1>}>
+        <AdminLayout header={<h1 className="font-serif text-xl sm:text-2xl text-gray-900">Blog Posts</h1>}>
             <Head title="Blog — Admin" />
 
             <div className="mb-6 md:mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                 <div>
-                    <div className="font-mono text-xs uppercase tracking-widest text-red-600 mb-2">Blog CMS</div>
-                    <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-verbena-text mb-2">Marketing blog</h2>
-                    <p className="text-sm md:text-base text-verbena-muted">{posts.length} posts · {posts.filter(p => p.status === 'published').length} published</p>
+                    <div className="font-mono text-xs uppercase tracking-widest text-red-500 mb-2">Blog CMS</div>
+                    <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-gray-900 mb-2">Marketing blog</h2>
+                    <p className="text-sm md:text-base text-gray-500">{posts.length} posts · {posts.filter(p => p.status === 'published').length} published</p>
                 </div>
-                <Link href="/admin/blog/create" className="inline-flex items-center justify-center gap-1.5 bg-red-600 text-white px-5 md:px-6 py-2.5 md:py-3 rounded hover:bg-red-700 transition text-xs md:text-sm text-center">+ New Post</Link>
+                <Link href="/admin/blog/create" className="inline-flex items-center justify-center gap-1.5 bg-gray-900 text-white px-5 md:px-6 py-2.5 md:py-3 rounded hover:bg-gray-800 transition text-xs md:text-sm text-center">+ New Post</Link>
             </div>
 
             {posts.length > 0 ? (
                 <>
                     <div className="lg:hidden space-y-3">
                         {posts.map((post) => (
-                            <div key={post.id} className="bg-white border border-verbena-border rounded-lg p-4">
-                                <div className="font-medium text-verbena-text mb-2">{post.title}</div>
+                            <div key={post.id} className="bg-white border border-gray-200 rounded-lg p-4">
+                                <div className="font-medium text-gray-900 mb-2">{post.title}</div>
                                 <div className="flex flex-wrap items-center gap-2 text-xs mb-3">
-                                    <span className="font-mono uppercase tracking-widest text-verbena-gold">{post.category}</span>
-                                    <span className={`px-2 py-0.5 rounded font-medium ${post.status === 'published' ? 'text-green-600 bg-green-50' : 'text-verbena-muted bg-verbena-cream'}`}>{post.status}</span>
+                                    <span className="font-mono uppercase tracking-widest text-red-500">{post.category}</span>
+                                    <span className={`px-2 py-0.5 rounded font-medium ${post.status === 'published' ? 'text-green-600 bg-green-50' : 'text-gray-500 bg-gray-50'}`}>{post.status}</span>
                                 </div>
-                                <div className="text-xs text-verbena-muted mb-3">Published: {formatDate(post.published_at)}</div>
-                                <div className="flex gap-2 pt-3 border-t border-verbena-border">
-                                    <button onClick={() => handleToggle(post)} className={`flex-1 text-xs px-3 py-2 rounded border ${post.status === 'published' ? 'text-amber-600 border-amber-300' : 'text-green-600 border-green-300'}`}>
+                                <div className="text-xs text-gray-500 mb-3">Published: {formatDate(post.published_at)}</div>
+                                <div className="flex gap-2 pt-3 border-t border-gray-200">
+                                    <button onClick={() => handleToggle(post)} className={`flex-1 text-xs px-3 py-2 rounded border ${post.status === 'published' ? 'text-gray-600 border-gray-300' : 'text-green-600 border-green-300'}`}>
                                         {post.status === 'published' ? 'Unpublish' : 'Publish'}
                                     </button>
-                                    <Link href={`/admin/blog/${post.id}/edit`} className="flex-1 text-xs text-center px-3 py-2 rounded border border-verbena-border text-verbena-gold">Edit</Link>
+                                    <Link href={`/admin/blog/${post.id}/edit`} className="flex-1 text-xs text-center px-3 py-2 rounded border border-gray-200 text-red-600">Edit</Link>
                                     <button onClick={() => handleDelete(post)} className="flex-1 text-xs px-3 py-2 rounded border border-red-300 text-red-600">Delete</button>
                                 </div>
                             </div>
                         ))}
                     </div>
 
-                    <div className="hidden lg:block bg-white border border-verbena-border rounded-lg overflow-hidden">
+                    <div className="hidden lg:block bg-white border border-gray-200 rounded-lg overflow-hidden">
                         <div className="overflow-x-auto">
                             <table className="w-full">
-                                <thead className="bg-verbena-cream border-b border-verbena-border">
+                                <thead className="bg-gray-50 border-b border-gray-200">
                                     <tr>
-                                        <th className="text-left px-6 py-3 font-mono text-xs uppercase tracking-widest text-verbena-muted">Title</th>
-                                        <th className="text-left px-6 py-3 font-mono text-xs uppercase tracking-widest text-verbena-muted">Category</th>
-                                        <th className="text-left px-6 py-3 font-mono text-xs uppercase tracking-widest text-verbena-muted">Status</th>
-                                        <th className="text-left px-6 py-3 font-mono text-xs uppercase tracking-widest text-verbena-muted">Published</th>
-                                        <th className="text-right px-6 py-3 font-mono text-xs uppercase tracking-widest text-verbena-muted">Actions</th>
+                                        <th className="text-left px-6 py-3 font-mono text-xs uppercase tracking-widest text-gray-500">Title</th>
+                                        <th className="text-left px-6 py-3 font-mono text-xs uppercase tracking-widest text-gray-500">Category</th>
+                                        <th className="text-left px-6 py-3 font-mono text-xs uppercase tracking-widest text-gray-500">Status</th>
+                                        <th className="text-left px-6 py-3 font-mono text-xs uppercase tracking-widest text-gray-500">Published</th>
+                                        <th className="text-right px-6 py-3 font-mono text-xs uppercase tracking-widest text-gray-500">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-verbena-border">
                                     {posts.map((post) => (
-                                        <tr key={post.id} className="hover:bg-verbena-cream/30 transition">
+                                        <tr key={post.id} className="hover:bg-gray-50 transition">
                                             <td className="px-6 py-4">
-                                                <div className="font-medium text-verbena-text truncate max-w-md">{post.title}</div>
-                                                <div className="text-xs text-verbena-muted font-mono">{post.slug}</div>
+                                                <div className="font-medium text-gray-900 truncate max-w-md">{post.title}</div>
+                                                <div className="text-xs text-gray-500 font-mono">{post.slug}</div>
                                             </td>
-                                            <td className="px-6 py-4"><span className="text-xs font-mono uppercase tracking-widest text-verbena-gold">{post.category}</span></td>
-                                            <td className="px-6 py-4"><span className={`text-xs px-2 py-1 rounded font-medium ${post.status === 'published' ? 'text-green-600 bg-green-50' : 'text-verbena-muted bg-verbena-cream'}`}>{post.status}</span></td>
-                                            <td className="px-6 py-4 text-sm text-verbena-muted">{formatDate(post.published_at)}</td>
+                                            <td className="px-6 py-4"><span className="text-xs font-mono uppercase tracking-widest text-red-500">{post.category}</span></td>
+                                            <td className="px-6 py-4"><span className={`text-xs px-2 py-1 rounded font-medium ${post.status === 'published' ? 'text-green-600 bg-green-50' : 'text-gray-500 bg-gray-50'}`}>{post.status}</span></td>
+                                            <td className="px-6 py-4 text-sm text-gray-500">{formatDate(post.published_at)}</td>
                                             <td className="px-6 py-4 text-right space-x-2 whitespace-nowrap">
-                                                <button onClick={() => handleToggle(post)} className={`text-xs transition ${post.status === 'published' ? 'text-amber-600 hover:text-amber-700' : 'text-green-600 hover:text-green-700'}`}>{post.status === 'published' ? 'Unpublish' : 'Publish'}</button>
-                                                <Link href={`/admin/blog/${post.id}/edit`} className="text-xs text-verbena-gold hover:text-verbena-gold-dark transition">Edit</Link>
+                                                <button onClick={() => handleToggle(post)} className={`text-xs transition ${post.status === 'published' ? 'text-gray-600 hover:text-gray-700' : 'text-green-600 hover:text-green-700'}`}>{post.status === 'published' ? 'Unpublish' : 'Publish'}</button>
+                                                <Link href={`/admin/blog/${post.id}/edit`} className="text-xs text-red-600 hover:text-red-700 transition">Edit</Link>
                                                 <button onClick={() => handleDelete(post)} className="text-xs text-red-600 hover:text-red-700 transition">Delete</button>
                                             </td>
                                         </tr>
@@ -86,7 +86,7 @@ export default function AdminBlogIndex({ posts }: Props) {
                     </div>
                 </>
             ) : (
-                <div className="p-12 text-center text-verbena-muted bg-white border border-verbena-border rounded-lg">No posts yet.</div>
+                <div className="p-12 text-center text-gray-500 bg-white border border-gray-200 rounded-lg">No posts yet.</div>
             )}
         </AdminLayout>
     );
