@@ -114,7 +114,7 @@ export default function CaseStudyShow({ caseStudy }: Props) {
                         href="/contact"
                         className="inline-block bg-verbena-gold text-verbena-dark px-6 py-3 rounded hover:bg-verbena-gold-dark transition text-sm font-medium"
                     >
-                        Get Started
+                        Talk to us
                     </Link>
                 </div>
             </article>
