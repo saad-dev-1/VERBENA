@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import SEO from '@/Components/SEO';
 import PageHero, { Accent } from '@/Components/PageHero';
-import CoverArt from '@/Components/CoverArt';
+import Cover from '@/Components/Cover';
 
 interface CaseStudy {
     id: number;
@@ -49,7 +49,7 @@ export default function CaseStudies({ caseStudies }: Props) {
                                 href={`/case-studies/${cs.slug}`}
                                 className="group bg-verbena-surface border border-verbena-border rounded-lg overflow-hidden hover:border-verbena-gold/60 hover:shadow-lg hover:shadow-verbena-shadow-lg transition-all duration-300 flex flex-col"
                             >
-                                <CoverArt seed={cs.slug} label={cs.client?.company_name} className="aspect-[16/7] border-b border-verbena-border" />
+                                <Cover kind="case-study" slug={cs.slug} label={cs.client?.company_name} className="aspect-[16/10] border-b border-verbena-border" />
                                 <div className="p-6 md:p-8 flex flex-col flex-grow">
                                 {cs.industry && (
                                     <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-3">

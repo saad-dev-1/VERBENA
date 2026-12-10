@@ -3,6 +3,8 @@ import { Link } from '@inertiajs/react';
 import SEO from '@/Components/SEO';
 import PageHero, { Accent } from '@/Components/PageHero';
 import { useStartLink } from '@/hooks/useStartLink';
+import { CreditLine } from '@/Components/Cover';
+import { allPhotos } from '@/lib/photos';
 
 export default function About() {
     const start = useStartLink();
@@ -82,6 +84,25 @@ export default function About() {
                             </div>
                         ))}
                     </div>
+                </div>
+            </section>
+
+            {/* Image credits */}
+            <section id="credits" className="bg-verbena-surface border-t border-verbena-border scroll-mt-24">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+                    <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-3">
+                        Image credits
+                    </div>
+                    <p className="text-sm text-verbena-muted mb-6">
+                        Photos on our blog and case studies come from Pexels. Thank you to the photographers.
+                    </p>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2">
+                        {allPhotos().map((photo) => (
+                            <li key={photo.src}>
+                                <CreditLine photo={photo} />
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </section>
 

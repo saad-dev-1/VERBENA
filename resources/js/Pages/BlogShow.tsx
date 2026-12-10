@@ -2,7 +2,7 @@ import SEO from '@/Components/SEO';
 import MarkdownBody from '@/Components/MarkdownBody';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Link } from '@inertiajs/react';
-import CoverArt from '@/Components/CoverArt';
+import Cover, { PhotoCredit, ogImage } from '@/Components/Cover';
 import { useStartLink } from '@/hooks/useStartLink';
 
 interface Post {
@@ -39,6 +39,7 @@ export default function BlogShow({ post }: Props) {
                 description={post.excerpt || post.body.substring(0, 160)}
                 keywords={post.category}
                 type="article"
+                image={ogImage('blog', post.slug)}
             />
 
             <section className="bg-dark-premium grain-overlay text-verbena-cream">
@@ -66,7 +67,8 @@ export default function BlogShow({ post }: Props) {
 
             <article className="bg-verbena-bg">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20 relative z-10">
-                    <CoverArt seed={post.slug} className="aspect-[21/9] rounded-lg shadow-xl shadow-verbena-shadow-lg" />
+                    <Cover kind="blog" slug={post.slug} eager className="aspect-[16/9] sm:aspect-[21/9] rounded-lg shadow-xl shadow-verbena-shadow-lg" />
+                    <PhotoCredit kind="blog" slug={post.slug} className="mt-3 text-right" />
                 </div>
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
                     {post.excerpt && (

@@ -186,6 +186,9 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 <Link href="/contact" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
                                     Contact
                                 </Link>
+                                <Link href="/about#credits" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
+                                    Image Credits
+                                </Link>
                             </div>
                         </div>
 

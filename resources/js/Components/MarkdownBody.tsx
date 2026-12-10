@@ -2,7 +2,7 @@ import { Fragment, ReactNode } from 'react';
 
 /**
  * Renders the small Markdown subset the AI writer and the blog use:
- * ## / ### headings, lists, --- rules, ``` code blocks and **bold**.
+ * ## / ### headings, lists, --- rules, ``` code blocks, **bold** and *italic*.
  *
  * Everything is built as React elements, never as an HTML string, so
  * any HTML or script inside the text is shown as plain text.
@@ -29,11 +29,13 @@ const styles: Record<Size, { h2: string; h3: string; hr: string; ul: string; li:
     },
 };
 
-/** Turns **bold** runs into <strong> elements; the rest stays plain text. */
+/** Turns **bold** and *italic* runs into elements; the rest stays plain text. */
 export function inline(text: string): ReactNode {
-    return text.split(/\*\*(.+?)\*\*/g).map((piece, i) =>
-        i % 2 === 1 ? <strong key={i}>{piece}</strong> : <Fragment key={i}>{piece}</Fragment>,
-    );
+    return text.split(/(\*\*.+?\*\*|\*[^*\s](?:[^*]*?[^*\s])?\*)/g).map((piece, i) => {
+        if (i % 2 === 1 && piece.startsWith('**')) return <strong key={i}>{piece.slice(2, -2)}</strong>;
+        if (i % 2 === 1) return <em key={i}>{piece.slice(1, -1)}</em>;
+        return <Fragment key={i}>{piece}</Fragment>;
+    });
 }
 
 function splitCode(body: string): { type: 'text' | 'code'; content: string }[] {
@@ -82,13 +84,21 @@ export default function MarkdownBody({ body, size = 'lg' }: { body: string; size
                         if (text === '---') return <hr key={key} className={s.hr} />;
 
                         if (/^\d+\.\s/m.test(text) || /^[-*]\s/m.test(text)) {
+                            // Lines before the first list item (e.g. "Two forces:") stay a paragraph.
+                            const lines = text.split('\n');
+                            const first = lines.findIndex((line) => /^\s*(\d+\.|[-*])\s/.test(line));
+                            const intro = lines.slice(0, first).join(' ').trim();
                             return (
-                                <ul key={key} className={s.ul}>
-                                    {text.split('\n').map((line, j) => {
-                                        const cleaned = line.replace(/^\d+\.\s*/, '').replace(/^[-*]\s*/, '').trim();
+                                <Fragment key={key}>
+                                {intro && <p className={s.p}>{inline(intro)}</p>}
+                                <ul className={s.ul}>
+                                    {lines.slice(first).map((line, j) => {
+                                        // \s+ (not \s*) so a line that starts with **bold** keeps its asterisks.
+                                        const cleaned = line.trim().replace(/^\d+\.\s+/, '').replace(/^[-*]\s+/, '').trim();
                                         return cleaned ? <li key={j} className={s.li}>{inline(cleaned)}</li> : null;
                                     })}
                                 </ul>
+                                </Fragment>
                             );
                         }
 

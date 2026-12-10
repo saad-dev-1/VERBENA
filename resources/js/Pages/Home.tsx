@@ -5,7 +5,7 @@ import SEO from '@/Components/SEO';
 import HeroVisual from '@/Components/HeroVisual';
 import { Lock, Star } from 'lucide-react';
 import { useStartLink } from '@/hooks/useStartLink';
-import CoverArt from '@/Components/CoverArt';
+import Cover from '@/Components/Cover';
 
 function TypingHeadline() {
     const words = ['work.', 'convert.', 'rank.', 'sell.'];
@@ -471,7 +471,7 @@ export default function Home({
                                     href={`/case-studies/${cs.slug}`}
                                     className="group bg-verbena-cream border border-verbena-border rounded-lg overflow-hidden hover:border-verbena-gold/60 hover:shadow-lg hover:shadow-verbena-shadow-lg transition-all duration-300 flex flex-col"
                                 >
-                                    <CoverArt seed={cs.slug} className="aspect-[16/8] border-b border-verbena-border" />
+                                    <Cover kind="case-study" slug={cs.slug} className="aspect-[16/10] border-b border-verbena-border" />
                                     <div className="p-5 sm:p-6 lg:p-7 flex flex-col flex-grow">
                                     {cs.industry && (
                                         <div className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-verbena-gold mb-2 sm:mb-3">

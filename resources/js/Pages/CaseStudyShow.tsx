@@ -2,7 +2,7 @@ import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import SEO from '@/Components/SEO';
-import CoverArt from '@/Components/CoverArt';
+import Cover, { PhotoCredit, ogImage } from '@/Components/Cover';
 
 interface CaseStudy {
     id: number;
@@ -60,6 +60,8 @@ export default function CaseStudyShow({ caseStudy }: Props) {
             <SEO
                 title={`${caseStudy.title} — Verbena Case Study`}
                 description={caseStudy.excerpt ?? undefined}
+                image={ogImage('case-study', caseStudy.slug)}
+                type="article"
             />
 
             <article className="max-w-3xl mx-auto px-6 py-16 md:py-24">
@@ -86,7 +88,9 @@ export default function CaseStudyShow({ caseStudy }: Props) {
                     </p>
                 )}
 
-                <CoverArt seed={caseStudy.slug} label={caseStudy.client?.company_name} className="aspect-[21/9] rounded-lg mb-8" />
+                <Cover kind="case-study" slug={caseStudy.slug} label={caseStudy.client?.company_name} eager className="aspect-[16/9] sm:aspect-[21/9] rounded-lg" />
+                <PhotoCredit kind="case-study" slug={caseStudy.slug} className="mt-3 text-right" />
+                <div className="mb-8" />
 
                 <div className="text-xs text-verbena-muted mb-10 pb-10 border-b border-verbena-border">
                     {caseStudy.client?.company_name && `${caseStudy.client.company_name} · `}

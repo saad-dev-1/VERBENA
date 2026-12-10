@@ -2,7 +2,7 @@ import SEO from '@/Components/SEO';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Link } from '@inertiajs/react';
 import PageHero, { Accent } from '@/Components/PageHero';
-import CoverArt from '@/Components/CoverArt';
+import Cover from '@/Components/Cover';
 
 interface Post {
     id: number;
@@ -52,7 +52,7 @@ export default function Blog({ posts }: Props) {
                                     href={`/blog/${post.slug}`}
                                     className="bg-verbena-surface border border-verbena-border rounded-lg overflow-hidden hover:border-verbena-gold/60 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-verbena-shadow-lg transition-all duration-300 flex flex-col group"
                                 >
-                                    <CoverArt seed={post.slug} className="aspect-[16/9] border-b border-verbena-border" />
+                                    <Cover kind="blog" slug={post.slug} className="aspect-[16/10] border-b border-verbena-border" />
                                     <div className="p-6 md:p-7 flex flex-col flex-grow">
                                     <div className="flex items-center gap-3 md:gap-4 mb-3 md:mb-4 text-xs font-mono uppercase tracking-widest flex-wrap">
                                         <span className="text-verbena-gold">{post.category}</span>
