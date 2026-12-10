@@ -128,7 +128,7 @@
         <!-- Footer -->
         <div class="footer">
             <div>Thank you for your business.</div>
-            <div>Questions? Contact us at <strong>sa1717595@gmail.com</strong></div>
+            <div>Questions? Contact us at <strong>{{ config('verbena.contact_email') }}</strong></div>
             <div class="powered">Verbena · Built in Pakistan. Serving the world.</div>
         </div>
     </div>

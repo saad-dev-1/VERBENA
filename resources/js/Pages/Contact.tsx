@@ -1,4 +1,5 @@
 import PublicLayout from '@/Layouts/PublicLayout';
+import { useContactEmail } from '@/hooks/useContactEmail';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { trackContactSubmit } from '@/lib/analytics';
 import SEO from '@/Components/SEO';
@@ -11,6 +12,7 @@ interface FormFields {
 }
 
 export default function Contact() {
+    const email = useContactEmail();
     const { flash } = usePage().props as any;
     const { data, setData, post, processing, errors, reset } = useForm<FormFields>({
         name: '',
@@ -74,8 +76,8 @@ export default function Contact() {
                                     <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-1">
                                         Email
                                     </div>
-                                    <a href="mailto:sa1717595@gmail.com" className="text-sm md:text-base text-verbena-text hover:text-verbena-gold transition break-all">
-                                        sa1717595@gmail.com
+                                    <a href={`mailto:${email}`} className="text-sm md:text-base text-verbena-text hover:text-verbena-gold transition break-all">
+                                        {email}
                                     </a>
                                 </div>
                                 <div>

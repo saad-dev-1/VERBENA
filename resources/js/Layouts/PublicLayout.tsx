@@ -1,4 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
+import { useContactEmail } from '@/hooks/useContactEmail';
 import { PropsWithChildren, useState } from 'react';
 import ToastContainer from '@/Components/ToastContainer';
 import FlashHandler from '@/Components/FlashHandler';
@@ -6,6 +7,7 @@ import { Menu, X } from 'lucide-react';
 import { useStartLink } from '@/hooks/useStartLink';
 
 export default function PublicLayout({ children }: PropsWithChildren) {
+    const email = useContactEmail();
     const { auth, demo } = usePage().props as any;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const start = useStartLink();
@@ -158,10 +160,10 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                             <div className="space-y-2">
                                 <a
-                                    href="mailto:sa1717595@gmail.com"
+                                    href={`mailto:${email}`}
                                     className="text-verbena-cream/70 hover:text-verbena-gold transition-colors duration-300 text-sm inline-block break-all"
                                 >
-                                    sa1717595@gmail.com
+                                    {email}
                                 </a>
                                 <div className="text-verbena-cream/40 text-xs font-mono tracking-widest uppercase">
                                     Karachi, Pakistan

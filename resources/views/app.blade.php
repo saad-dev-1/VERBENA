@@ -14,14 +14,20 @@
         <!-- Google Analytics 4 -->
         @php $ga4Id = config('services.ga4.id'); @endphp
         @if($ga4Id)
-            <script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga4Id }}"></script>
             <script>
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '{{ $ga4Id }}', {
-                    page_path: window.location.pathname,
-                });
+                // Analytics only loads when the browser does not send Do Not Track (see the Cookie Policy).
+                if (navigator.doNotTrack !== '1' && window.doNotTrack !== '1') {
+                    var ga = document.createElement('script');
+                    ga.async = true;
+                    ga.src = 'https://www.googletagmanager.com/gtag/js?id={{ $ga4Id }}';
+                    document.head.appendChild(ga);
+                    window.dataLayer = window.dataLayer || [];
+                    window.gtag = function () { dataLayer.push(arguments); };
+                    gtag('js', new Date());
+                    gtag('config', '{{ $ga4Id }}', {
+                        page_path: window.location.pathname,
+                    });
+                }
             </script>
         @endif
 

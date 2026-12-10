@@ -1,8 +1,10 @@
 import LegalLayout from '@/Components/LegalLayout';
+import { useContactEmail } from '@/hooks/useContactEmail';
 
 export default function Cookies() {
+    const email = useContactEmail();
     return (
-        <LegalLayout title="Cookie Policy" lastUpdated="October 9, 2026">
+        <LegalLayout title="Cookie Policy" lastUpdated="December 11, 2026">
             <div className="legal-meta">
                 This Cookie Policy explains how Verbena uses cookies and similar technologies to keep the Service secure and improve your experience.
             </div>
@@ -22,16 +24,12 @@ export default function Cookies() {
                 <li><strong>Remember me:</strong> Keeps you logged in for longer periods</li>
             </ul>
 
-            <h3>Functional Cookies</h3>
-            <p>These remember your preferences:</p>
-            <ul>
-                <li>Dashboard view preferences</li>
-                <li>Brand voice settings cache</li>
-                <li>Onboarding progress</li>
-            </ul>
+            <p>
+                Your preferences, brand settings and onboarding progress are stored in your account on our servers, not in cookies.
+            </p>
 
             <h3>Analytics Cookies</h3>
-            <p>These help us understand usage patterns (Google Analytics 4):</p>
+            <p>If analytics is enabled, Google Analytics 4 helps us understand usage patterns. It is not loaded at all when your browser sends a Do Not Track signal.</p>
             <ul>
                 <li>Pages visited</li>
                 <li>Time spent on the Service</li>
@@ -40,12 +38,7 @@ export default function Cookies() {
             </ul>
 
             <h2>3. Third-Party Cookies</h2>
-            <p>These services may set cookies when you use Verbena:</p>
-            <ul>
-                <li><strong>Google Analytics:</strong> Usage analytics</li>
-                <li><strong>Stripe:</strong> Payment processing (if enabled)</li>
-                <li><strong>Cloudflare:</strong> Security and performance</li>
-            </ul>
+            <p>The only third-party service that may set cookies is <strong>Google Analytics</strong> (usage analytics), when enabled. Fonts are loaded from Google Fonts, which does not set cookies.</p>
 
             <h2>4. Managing Cookies</h2>
             <p>You can control cookies through your browser settings:</p>
@@ -61,7 +54,7 @@ export default function Cookies() {
 
             <h2>5. Do Not Track</h2>
             <p>
-                We honor "Do Not Track" browser signals for analytics cookies.
+                We honor "Do Not Track": when your browser sends it, the analytics script is never loaded.
             </p>
 
             <h2>6. Cookie Retention</h2>
@@ -78,7 +71,7 @@ export default function Cookies() {
 
             <h2>8. Contact</h2>
             <p>
-                Cookie questions? Email <a href="mailto:sa1717595@gmail.com">sa1717595@gmail.com</a>.
+                Cookie questions? Email <a href={`mailto:${email}`}>{email}</a>.
             </p>
         </LegalLayout>
     );

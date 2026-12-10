@@ -2,6 +2,10 @@
 
 return [
 
+    // Public contact address shown in the footer, contact page, legal pages,
+    // invoices and reports.
+    'contact_email' => env('VERBENA_CONTACT_EMAIL', 'hello@example.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Payment Receiving Details

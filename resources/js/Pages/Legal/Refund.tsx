@@ -1,8 +1,10 @@
 import LegalLayout from '@/Components/LegalLayout';
+import { useContactEmail } from '@/hooks/useContactEmail';
 
 export default function Refund() {
+    const email = useContactEmail();
     return (
-        <LegalLayout title="Refund Policy" lastUpdated="October 9, 2026">
+        <LegalLayout title="Refund Policy" lastUpdated="December 11, 2026">
             <div className="legal-meta">
                 We want you to be confident when choosing Verbena. This policy outlines how refunds work for our subscription plans.
             </div>
@@ -50,7 +52,7 @@ export default function Refund() {
 
             <h2>6. How to Request a Refund</h2>
             <p>
-                Email <a href="mailto:sa1717595@gmail.com">sa1717595@gmail.com</a> with:
+                Email <a href={`mailto:${email}`}>{email}</a> with:
             </p>
             <ul>
                 <li>Your account email</li>
@@ -63,7 +65,7 @@ export default function Refund() {
 
             <h2>7. Processing Time</h2>
             <p>
-                Approved refunds are processed within 5-10 business days. The exact timing depends on your payment provider.
+                Approved refunds are sent within 5-10 business days to the account or wallet you paid from. The exact timing depends on your bank.
             </p>
 
             <h2>8. Disputes</h2>
@@ -73,7 +75,7 @@ export default function Refund() {
 
             <h2>9. Contact</h2>
             <p>
-                Refund questions? Email <a href="mailto:sa1717595@gmail.com">sa1717595@gmail.com</a>.
+                Refund questions? Email <a href={`mailto:${email}`}>{email}</a>.
             </p>
         </LegalLayout>
     );

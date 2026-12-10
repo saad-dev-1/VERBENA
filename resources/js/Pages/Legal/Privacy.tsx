@@ -1,8 +1,10 @@
 import LegalLayout from '@/Components/LegalLayout';
+import { useContactEmail } from '@/hooks/useContactEmail';
 
 export default function Privacy() {
+    const email = useContactEmail();
     return (
-        <LegalLayout title="Privacy Policy" lastUpdated="October 9, 2026">
+        <LegalLayout title="Privacy Policy" lastUpdated="December 11, 2026">
             <div className="legal-meta">
                 This Privacy Policy explains how Verbena collects, uses, and protects your information. We take your privacy seriously and will never sell your data.
             </div>
@@ -15,7 +17,7 @@ export default function Privacy() {
                 <li>Brand voice information (tone, keywords, descriptions)</li>
                 <li>Logo, style guides, and brand colors you upload</li>
                 <li>Content requests and feedback you provide</li>
-                <li>Payment information (processed securely by our payment provider)</li>
+                <li>Payment details you submit: the method, transaction reference and any receipt you upload. We never ask for or store card numbers.</li>
             </ul>
 
             <h3>Information collected automatically:</h3>
@@ -39,16 +41,16 @@ export default function Privacy() {
 
             <h2>3. AI and Your Content</h2>
             <p>
-                <strong>Your content is never used to train public AI models.</strong> Content you generate through Verbena belongs to you and is never shared with third parties or used to improve third-party AI services.
+                <strong>We do not use your content to train AI models.</strong> Content you generate through Verbena belongs to you.
             </p>
             <p>
-                We use enterprise-tier AI APIs with strict data retention policies. Content is processed securely and immediately discarded from third-party systems after generation.
+                Drafts are written with Google's Gemini API. We send it only what a draft needs: your brief, brand voice and, if you uploaded one, your style guide. Google's handling of that data is covered by its Gemini API terms.
             </p>
 
             <h2>4. Information Sharing</h2>
             <p>We do <strong>not</strong> sell your personal information. We share data only with:</p>
             <ul>
-                <li><strong>Service providers:</strong> AI providers, payment processors, email services</li>
+                <li><strong>Service providers:</strong> our AI provider (Google Gemini), hosting (Vercel) and database (Neon), and our email service</li>
                 <li><strong>Legal requirements:</strong> When required by law or to protect rights</li>
                 <li><strong>Business transfers:</strong> In case of merger or acquisition (with notice)</li>
             </ul>
@@ -60,9 +62,9 @@ export default function Privacy() {
             <ul>
                 <li>Encryption in transit (HTTPS/TLS)</li>
                 <li>Encrypted passwords (one-way hashing)</li>
-                <li>Regular security audits</li>
-                <li>Access controls and audit logs</li>
-                <li>Secure data centers (Cloudflare, AWS infrastructure)</li>
+                <li>Uploaded receipts, style guides and attachments kept private and served only to signed-in users allowed to see them</li>
+                <li>Role-based access: team members only see what their role allows</li>
+                <li>Managed hosting on Vercel with a Neon Postgres database</li>
             </ul>
 
             <h2>6. Data Retention</h2>
@@ -86,7 +88,7 @@ export default function Privacy() {
                 <li>Object to certain processing activities</li>
             </ul>
             <p>
-                To exercise these rights, email <a href="mailto:sa1717595@gmail.com">sa1717595@gmail.com</a>.
+                To exercise these rights, email <a href={`mailto:${email}`}>{email}</a>.
             </p>
 
             <h2>8. Cookies</h2>
@@ -111,7 +113,7 @@ export default function Privacy() {
 
             <h2>12. Contact</h2>
             <p>
-                Privacy questions? Email us at <a href="mailto:sa1717595@gmail.com">sa1717595@gmail.com</a>.
+                Privacy questions? Email us at <a href={`mailto:${email}`}>{email}</a>.
             </p>
         </LegalLayout>
     );

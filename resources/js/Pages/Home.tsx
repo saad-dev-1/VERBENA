@@ -3,7 +3,6 @@ import { Link } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import SEO from '@/Components/SEO';
 import HeroVisual from '@/Components/HeroVisual';
-import DashboardMockup from '@/Components/DashboardMockup';
 import { Lock, Star } from 'lucide-react';
 import { useStartLink } from '@/hooks/useStartLink';
 import CoverArt from '@/Components/CoverArt';
@@ -181,12 +180,19 @@ export default function Home({
                                 <div className="flex-1 flex justify-center min-w-0">
                                     <div className="bg-verbena-bg border border-verbena-border rounded-md px-2 sm:px-4 py-1 text-[10px] sm:text-xs text-verbena-muted font-mono flex items-center gap-1.5 sm:gap-2 max-w-full truncate">
                                         <Lock size={12} className="text-verbena-gold shrink-0" />
-                                        <span className="truncate">app.verbena.studio/dashboard</span>
+                                        <span className="truncate">verbena-three.vercel.app/dashboard</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <DashboardMockup />
+                            <img
+                                src="/images/product/dashboard.jpg"
+                                alt="The Verbena client dashboard: delivered and pending content, recent pieces, the current plan and this month's usage"
+                                width={2160}
+                                height={1350}
+                                loading="lazy"
+                                className="block w-full h-auto"
+                            />
                         </div>
                     </div>
                 </div>

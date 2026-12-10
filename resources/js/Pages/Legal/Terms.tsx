@@ -1,8 +1,10 @@
 import LegalLayout from '@/Components/LegalLayout';
+import { useContactEmail } from '@/hooks/useContactEmail';
 
 export default function Terms() {
+    const email = useContactEmail();
     return (
-        <LegalLayout title="Terms of Service" lastUpdated="October 9, 2026">
+        <LegalLayout title="Terms of Service" lastUpdated="December 11, 2026">
             <div className="legal-meta">
                 These Terms govern your use of Verbena (the "Service"), operated by Verbena ("we", "us", "our"). By creating an account, you agree to these Terms.
             </div>
@@ -24,10 +26,12 @@ export default function Terms() {
 
             <h2>3. Accounts and Billing</h2>
             <p>
-                You are responsible for maintaining the confidentiality of your account credentials and for all activity under your account. Subscription fees are billed monthly in advance and are non-refundable except as described in our Refund Policy.
+                You are responsible for maintaining the confidentiality of your account credentials and for all activity under your account. Subscription fees are invoiced monthly in advance and are non-refundable except as described in our Refund Policy.
             </p>
             <ul>
-                <li>Plans start at $400/month and are billed on the same day each month</li>
+                <li>Plans start at $400/month and are invoiced on the same day each month</li>
+                <li>You pay by bank transfer or a supported wallet and submit the transaction reference from your Billing page; a plan or upgrade starts once we confirm the payment</li>
+                <li>Each plan includes a set number of blog posts, social posts and emails per month; unused pieces do not carry over</li>
                 <li>You may cancel anytime; access continues until the end of your current billing period</li>
                 <li>We reserve the right to change pricing with 30 days' notice</li>
             </ul>
@@ -84,7 +88,7 @@ export default function Terms() {
 
             <h2>12. Contact</h2>
             <p>
-                Questions about these Terms? Email us at <a href="mailto:sa1717595@gmail.com">sa1717595@gmail.com</a>.
+                Questions about these Terms? Email us at <a href={`mailto:${email}`}>{email}</a>.
             </p>
         </LegalLayout>
     );
