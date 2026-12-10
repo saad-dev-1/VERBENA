@@ -2,7 +2,11 @@
 
 **Words that work.**
 
-A content studio for founders who are done pretending they'll "get to content next week."
+A content studio for founders who are done pretending they'll "get to content next week." Clients describe what they need, the AI drafts it in their brand voice, and they review, approve and publish from one dashboard. The same app runs the studio's website, billing, support desk and admin panel.
+
+**Live demo:** https://verbena-three.vercel.app/login. Choose **Try the client demo** or **Try the admin demo**; no sign-up is needed.
+
+![Client dashboard](docs/screenshots/dashboard.jpg)
 
 ---
 
@@ -10,143 +14,136 @@ A content studio for founders who are done pretending they'll "get to content ne
 
 Most SaaS teams don't have a content problem. They have a shipping problem.
 
-You know content matters. You've read the threads. You've bookmarked the playbooks. And yet — the blog hasn't been updated in four months, the LinkedIn account is a ghost town, and the "newsletter" is still just a Mailchimp account collecting dust.
+The blog hasn't been updated in four months and the LinkedIn account is a ghost town. Writing well takes time founders don't have, hiring takes money and luck, and agencies charge $3,000/month for content that reads like it was written by someone who has never used the product.
 
-It's not laziness. It's friction. Writing well takes time you don't have. Hiring takes money and luck. Agencies charge $3,000/month for content that reads like it was written by someone who's never used your product.
-
-Verbena exists to remove that friction.
+Verbena exists to remove that friction. AI handles the volume, and people handle the judgment.
 
 ---
 
-## What It Does
+## What's in It
 
-Verbena is a content studio that runs on AI speed and editorial discipline.
+**For clients**
+- **AI drafts:** blog posts, social posts and emails written by Google Gemini. Each draft uses the client's tone, keywords, words to avoid and uploaded style guide (PDF or text).
+- **Review flow:** draft → in review → approved → published. Clients can also request changes.
+- **Public links:** a published piece gets a shareable page at `/p/{slug}`, which is listed in the sitemap.
+- **Plan limits:** each plan allows a fixed number of pieces per month. The limit is enforced and shown on the dashboard, the create page and Billing.
+- **Billing:** invoices, payment by bank transfer, JazzCash, Easypaisa, Payoneer or Wise, and payment proof upload. An admin confirms each payment.
+- **Team:** invite admins, editors and viewers, each role with its own permissions.
+- **Also included:** monthly reports, a support desk with attachments and satisfaction ratings, and referrals (20% commission for the first three months of each referred client).
 
-You describe what you need. Our system drafts, refines, and delivers publish-ready content. You review, approve, publish. That's it.
+**For the studio (admin panel)**
+- **Dashboard:** revenue, content and client numbers.
+- **Clients:** CSV export, a PDF report, and the option to sign in as a client to help them.
+- **Daily work:** a content queue with bulk actions, support tickets with internal notes, and contact messages.
+- **Payments:** approve or reject payment proofs. Approving pays the invoice, applies a paid upgrade and records any referral commission.
+- **Website content:** blog, case studies and testimonials.
 
-Three services, one pipeline:
+| | |
+|---|---|
+| ![Content detail](docs/screenshots/content-detail.jpg) | ![New request](docs/screenshots/create.jpg) |
+| ![Billing](docs/screenshots/billing.jpg) | ![Admin dashboard](docs/screenshots/admin-dashboard.jpg) |
+| ![Payment review](docs/screenshots/admin-payments.jpg) | ![Pricing page](docs/screenshots/pricing.jpg) |
 
-**Blog Posts** — Long-form articles engineered to rank. Written for humans first, optimized for search engines second. From $50/post.
-
-**Social Media** — Consistent daily posts across LinkedIn, X, and Instagram. Built from your blog content, tuned to each platform's rhythm. From $300/month.
-
-**Email Newsletters** — Newsletters people actually open. Nurture your list, drive repeat revenue. From $200/month.
-
-Everything ships from one dashboard. One voice. One standard.
-
----
-
-## The Process
-
-From first call to first deliverable in under a week.
-
-**Day 0 — Discovery.** A 15-minute call. We learn your business, market, and goals. No lengthy onboarding, no 40-page briefs.
-
-**Day 1–2 — Strategy.** Keyword research, content plan, and brand voice calibration. We build the system before we write a single word.
-
-**Day 3–5 — Production.** AI agents draft at speed. Human editors refine for taste, accuracy, and voice. Every piece is reviewed before it ships.
-
-**Day 6–7 — Delivery.** Publish-ready content arrives in your inbox. Review it, request changes, or ship it as-is.
-
-The rhythm holds every month. No chasing, no delays, no waiting on freelancers who've gone silent.
-
----
-
-## Why It Works
-
-AI is very good at generating words. It's not very good at knowing which words matter.
-
-That's the whole thesis. We don't sell "AI content" — we sell the output of a system where AI handles the volume and humans handle the judgment. The result is content that reads like someone cared about it, because someone did.
-
-Three things make the difference:
-
-**Voice matters more than volume.** Every client's content runs through their brand voice — tone, keywords, words to avoid, sample writing. The AI doesn't guess; it's been calibrated.
-
-**Consistency compounds.** Eight posts a month for twelve months outperforms thirty posts in a burst and silence. We hold the cadence.
-
-**Review is non-negotiable.** Every piece passes through human editing. Factual claims get checked. Tonal slips get caught. The AI is a drafting engine, not a publisher.
-
----
-
-## The Stack
-
-Built with the tools we'd want to use ourselves.
-
-- **Backend** — Laravel 13, PHP 8.3, MySQL (SQLite for local development)
-- **Frontend** — React 19, Inertia.js v2, TypeScript, Tailwind CSS v4
-- **AI** — Google Gemini API with multi-model fallback
-- **Infrastructure** — Queue-based generation, scheduled tasks, automated backups
-- **Payments** — Manual approval flow (Payoneer, Wise, bank transfer) — no card processing
-- **Analytics** — Google Analytics 4 with custom event tracking
-- **Email** — SMTP via Gmail (production will move to a proper provider once the domain is verified)
-
-The stack is boring on purpose. We'd rather spend time on the content engine than on infrastructure decisions.
-
----
-
-## The Dashboard
-
-Clients get access to a full content portal.
-
-**Dashboard** — Real-time stats, plan usage, recent content, onboarding checklist.
-
-**Content Library** — Every piece with status, type, word count, and approval flow. Filter, search, approve, request changes.
-
-**Reports** — Monthly performance. Views, published count, content mix, growth trend.
-
-**Billing** — Subscription management, invoice history, payment proof submission.
-
-**Team** — Invite admins, editors, and viewers with role-based permissions.
-
-**Referrals** — Every client gets a referral code. 20% commission for the first three months of each referred client's subscription.
-
-**Support** — Direct ticket system with attachments and satisfaction ratings.
-
-The admin panel runs everything — clients, content moderation, tickets, payments, testimonials, case studies, referrals, blog CMS, and revenue metrics.
+<p align="center"><img src="docs/screenshots/mobile-home.jpg" width="300" alt="Mobile home page"></p>
 
 ---
 
 ## Architecture Notes
 
-If you're here because you want to build something similar, a few things worth knowing:
+If you want to build something similar, a few things are worth knowing.
 
-**AI generation runs asynchronously.** Every content request dispatches a queued job. The client sees a live progress bar, but the actual generation happens in the background. This keeps the request thread fast and makes retries cheap.
+**AI generation runs on a queue.** Every request dispatches `GenerateContentJob`, which retries with back-off. `AIContentService` sends the key in a header and tries each model in `GEMINI_MODELS` in order, moving on when one is busy. The client's style guide goes to the model as a document.
 
-**The dashboard is Inertia, not a SPA.** Every page is a server-rendered React component via Inertia. No separate API layer, no client-side routing complexity. The trade-off: no native mobile app, but full auth and data come for free.
+**Plan limits are real.** Each plan's price and monthly allowance live in `config/verbena.php`. `PlanUsage` counts what a client has used, and generation stops at the limit. An upgrade raises an invoice for the price difference, and the plan switches when an admin approves the payment. Downgrades apply at once.
 
-**Public-facing pages are cached aggressively.** Homepage testimonials, case studies, and blog listings cache for 10 minutes and invalidate on admin action. The database load on the homepage went from 4–6 queries per request to zero.
+**Payments are deliberately simple.** There is no card processing: clients submit proof (screenshot and reference number), and an admin approves it. It works from Pakistan and needs no foreign entity.
 
-**Payments are deliberately simple.** No Stripe, no card processing. Clients submit payment proof (screenshot + reference number), admin approves manually. It's not glamorous, but it works from Pakistan and requires no foreign entity.
+**Client files are private.** Payment proofs, style guides and ticket attachments are kept on the private disk. They are served through `/files/...` routes that check who is asking.
 
-**Everything is designed for one-person operation.** The admin panel assumes a single operator. There's no multi-admin conflict handling, no activity logs beyond what's needed, no enterprise-grade permissions. This is intentional — adding complexity for scale we don't have yet is premature.
+**Drafts are rendered safely.** AI and blog Markdown becomes React elements, never raw HTML, so a draft cannot run script on its public page.
+
+**It is Inertia, not a separate SPA.** Every page is a React component rendered through Inertia, so there is no separate API layer. Public pages cache testimonials and case studies for 10 minutes.
+
+**It is built for one operator.** The admin panel assumes a single person runs the studio.
+
+---
+
+## The Stack
+
+- **Backend:** Laravel 13, PHP 8.3, with MySQL, Postgres or SQLite
+- **Frontend:** React 18, Inertia.js 2, TypeScript, Tailwind CSS 4
+- **AI:** Google Gemini with multi-model fallback
+- **Infrastructure:** queued generation, scheduled renewals and invoices, automated backups (spatie/laravel-backup)
+- **Email:** Resend or any SMTP provider
+- **Analytics:** Google Analytics 4 with custom events
+- **Tests:** 54 feature tests covering billing, plan limits, private files, the AI service, the demo and every page
 
 ---
 
 ## Local Development
 
-Prerequisites: PHP 8.3, Node 20+, Composer, and either SQLite or MySQL.
+You need PHP 8.3+, Node 20+, Composer, and either SQLite or MySQL.
 
 ```bash
-# Clone
 git clone https://github.com/saad-dev-1/verbena.git
 cd verbena
 
-# Install dependencies
 composer install
 npm install
 
-# Configure environment
 cp .env.example .env
 php artisan key:generate
+php artisan migrate --seed
+```
 
-# Configure .env with your Gemini API key, Gmail SMTP credentials,
-# and any other service credentials
+Add your Gemini key (`GEMINI_API_KEY`, free from [Google AI Studio](https://aistudio.google.com/apikey)) and mail settings to `.env`. Then run these four processes:
 
-# Run migrations
-php artisan migrate
-
-# Start four terminals
-php artisan serve          # Backend
-npm run dev                # Frontend (Vite)
+```bash
+php artisan serve          # backend
+npm run dev                # frontend (Vite)
 php artisan queue:work     # AI generation
-php artisan schedule:work  # Subscription renewals, backups
+php artisan schedule:work  # subscription renewals, invoices, backups
+```
+
+To make your account an admin:
+
+```bash
+php artisan tinker --execute "App\Models\User::where('email', 'you@example.com')->update(['is_admin' => true]);"
+```
+
+Run the tests with `php artisan test`.
+
+### Configuration
+
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Google Gemini key used for drafts |
+| `GEMINI_MODELS`, `GEMINI_TIMEOUT` | Models to try in order, and seconds to wait for each |
+| `QUEUE_CONNECTION` | `database` with a running worker, or `sync` to write drafts during the request |
+| `MAIL_MAILER`, `RESEND_API_KEY` | Email delivery (`log` writes emails to the log) |
+| `VERBENA_BANK_*`, `VERBENA_JAZZCASH_*`, … | Payment details shown to clients (see `config/verbena.php`) |
+| `DEMO_ENABLED` | Shows the one-click demo accounts |
+| `REGISTRATION_ENABLED` | Set to `false` to close public sign-up |
+| `UPLOADS_ENABLED` | File uploads; off by default on Vercel, where files do not persist |
+
+---
+
+## The Live Demo
+
+The demo runs on Vercel (PHP through the `vercel-php` runtime) with a free Neon Postgres database.
+
+- **Sample data:** the studio, its clients, content, invoices and tickets are made up. They are rebuilt every day by `App\Services\DemoStore`.
+- **Read-only:** demo accounts cannot change anything, except that the client demo can ask the AI for new drafts, within its plan limit.
+- **Settings:** sign-up is closed and uploads are off. The queue runs in `sync` mode, so a draft is written during the request.
+
+To deploy your own copy, follow these steps:
+1. Import the repository in Vercel and add a Neon database.
+2. Set the variables above. `DB_URL` must be Neon's **unpooled** connection string.
+3. Also set `QUEUE_CONNECTION=sync`, `SESSION_DRIVER=database` and `CACHE_STORE=database`.
+4. Run `php artisan migrate --force` against the database.
+
+---
+
+## License
+
+MIT

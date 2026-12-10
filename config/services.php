@@ -26,7 +26,7 @@ return [
         'key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-3.8-flash'),
         // Tried in order; the next one is used when a model is busy or missing.
-        'models' => array_filter(explode(',', env('GEMINI_MODELS', 'gemini-3.8-flash,gemini-3.5-flash,gemini-3.8-flash-lite'))),
+        'models' => array_filter(explode(',', env('GEMINI_MODELS', 'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite'))),
         // Seconds to wait for one model before moving to the next.
         'timeout' => (int) env('GEMINI_TIMEOUT', 60),
     ],

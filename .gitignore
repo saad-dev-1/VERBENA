@@ -33,5 +33,10 @@ Thumbs.db
 # Local backup artifacts
 /storage/app/Laravel
 /storage/app/backup-temp
-/storage/app/private_ide_helper_models.php
+/storage/app/private
+_ide_helper_models.php
 .phpstorm.meta.php
+
+.vercel
+.env*
+!.env.example

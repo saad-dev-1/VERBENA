@@ -59,7 +59,7 @@ return [
                 'enabled' => true,
                 'instructions' => 'Send payment via Payoneer to the email below. Then submit the Payoneer transaction ID.',
                 'details' => [
-                    'Payoneer Email' => env('VERBENA_PAYONEER_EMAIL', 'payments@verbena.studio'),
+                    'Payoneer Email' => env('VERBENA_PAYONEER_EMAIL', 'payments@example.com'),
                 ],
             ],
 
@@ -69,7 +69,7 @@ return [
                 'instructions' => 'Send payment via Wise using the details below. Then submit the Wise transaction reference.',
                 'details' => [
                     'Account Holder' => env('VERBENA_WISE_HOLDER', 'Verbena Studio'),
-                    'Email' => env('VERBENA_WISE_EMAIL', 'payments@verbena.studio'),
+                    'Email' => env('VERBENA_WISE_EMAIL', 'payments@example.com'),
                 ],
             ],
 
