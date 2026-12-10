@@ -126,6 +126,20 @@ img, video {
     color: #F5F1EA;
 }
 
+/* Gold text: the bright brand gold is only ~2.9:1 on white, too faint for
+   small labels. On light backgrounds use a deeper bronze (~4.9:1); inside
+   dark sections keep the bright gold. Unlayered, so it beats the utility. */
+.text-verbena-gold {
+    color: #8E6C3A;
+}
+
+.bg-dark-premium .text-verbena-gold,
+.bg-verbena-dark .text-verbena-gold,
+.bg-verbena-dark-deep .text-verbena-gold,
+.text-verbena-cream .text-verbena-gold {
+    color: var(--color-verbena-gold);
+}
+
 /* ============================================
    COMPONENTS
    ============================================ */

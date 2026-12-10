@@ -118,7 +118,7 @@ export default function AdminDashboard({
                     href="https://analytics.google.com/analytics/web/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-blue-600 text-white px-3 sm:px-5 py-2.5 rounded-md hover:bg-blue-700 transition text-xs sm:text-sm font-medium"
+                    className="inline-flex items-center gap-2 bg-white border border-gray-200 text-gray-800 px-3 sm:px-5 py-2.5 rounded-md hover:border-gray-400 transition text-xs sm:text-sm font-medium shrink-0"
                 >
                     <BarChart3 size={16} />
                     Google Analytics
@@ -199,19 +199,21 @@ export default function AdminDashboard({
                     </div>
                 </div>
 
-                <div className="flex items-end justify-between gap-1.5 sm:gap-2 md:gap-4 h-32 sm:h-40 md:h-52">
+                <div className="flex justify-between gap-1.5 sm:gap-2 md:gap-4 h-40 sm:h-48 md:h-56">
                     {revenueByMonth.map((data, i) => {
                         const revenue = data.revenue || 0;
                         const heightPct = maxRevenue > 0 ? Math.max((revenue / maxRevenue) * 100, 3) : 3;
                         return (
-                            <div key={i} className="flex-1 flex flex-col items-center gap-1.5 sm:gap-2 md:gap-3 min-w-0">
-                                <div className="text-[9px] sm:text-xs text-gray-500 font-mono truncate">
-                                    ${revenue.toLocaleString()}
+                            <div key={i} className="flex-1 h-full flex flex-col items-center gap-1.5 sm:gap-2 md:gap-3 min-w-0">
+                                <div className="flex-1 w-full flex flex-col justify-end items-center gap-1.5 sm:gap-2">
+                                    <div className="text-[9px] sm:text-xs text-gray-500 font-mono truncate max-w-full">
+                                        ${revenue.toLocaleString()}
+                                    </div>
+                                    <div
+                                        className="w-full max-w-[64px] bg-gradient-to-t from-verbena-gold-dark to-verbena-gold rounded-t transition-all duration-500 hover:opacity-80"
+                                        style={{ height: `${heightPct * 0.85}%` }}
+                                    />
                                 </div>
-                                <div
-                                    className="w-full bg-gradient-to-t from-blue-500 to-blue-400 rounded-t transition-all duration-500 hover:opacity-80"
-                                    style={{ height: `${heightPct}%` }}
-                                />
                                 <div className="font-mono text-[9px] sm:text-[10px] md:text-xs uppercase tracking-wider sm:tracking-widest text-gray-500">
                                     {data.month}
                                 </div>

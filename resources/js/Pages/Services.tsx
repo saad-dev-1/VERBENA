@@ -1,8 +1,11 @@
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Link } from '@inertiajs/react';
 import SEO from '@/Components/SEO';
+import PageHero, { Accent, DraftStack } from '@/Components/PageHero';
+import { useStartLink } from '@/hooks/useStartLink';
 
 export default function Services() {
+    const start = useStartLink();
     const services = [
         {
             number: '01',
@@ -17,37 +20,37 @@ export default function Services() {
                 'Meta descriptions',
                 'Publish-ready formatting',
             ],
-            pricing: 'From $50 per post',
+            pricing: '2–8 posts a month, by plan',
         },
         {
             number: '02',
             title: 'Social Media',
             tagline: 'Consistent, on-brand posts for every platform.',
-            description: 'We turn your blog content into 10x social media posts. LinkedIn, Instagram, Twitter — every platform gets content tailored to its audience and format.',
+            description: 'We turn each blog post into a run of social posts. LinkedIn, Instagram, X — every platform gets content shaped for its audience and format.',
             features: [
-                '20-40 posts per month',
-                'Platform-optimized formats',
-                'Content calendar',
-                'Scheduling included',
+                '10–40 posts per month',
+                'Platform-native formats',
+                'Monthly content calendar',
+                'Hooks and hashtags included',
                 'Brand voice matching',
-                'Performance tracking',
+                'Approve or request changes in one click',
             ],
-            pricing: 'From $300 per month',
+            pricing: '10–40 posts a month, by plan',
         },
         {
             number: '03',
             title: 'Email Newsletters',
             tagline: 'Emails that nurture and convert.',
-            description: 'Weekly or monthly newsletters that keep your audience engaged. Subject line A/B testing, list segmentation, and performance tracking included.',
+            description: 'Newsletters, launch announcements and nurture emails that keep your audience warm and bring customers back.',
             features: [
-                '2-4 emails per month',
-                'Subject line A/B testing',
-                'List segmentation',
-                'Personalization tokens',
-                'Performance analytics',
-                'Reply management',
+                '2–4 emails per month',
+                'Subject line and preview text',
+                'Welcome and nurture sequences',
+                'Launch and promo emails',
+                'Brand voice matching',
+                'Ready to paste into your email tool',
             ],
-            pricing: 'From $200 per month',
+            pricing: 'Growth and Premium plans',
         },
     ];
 
@@ -59,20 +62,20 @@ export default function Services() {
                 keywords="content services, blog writing, social media content, email marketing"
             />
 
-            {/* Hero */}
-            <section className="bg-verbena-dark text-verbena-cream">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-28 lg:py-40">
-                    <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-4 md:mb-6">
-                        Services
-                    </div>
-                    <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-none mb-6 md:mb-8 max-w-4xl">
-                        Three services.<br />One studio.
-                    </h1>
-                    <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-verbena-cream/70 max-w-2xl">
-                        Everything you need to grow your content. Nothing you don't.
-                    </p>
-                </div>
-            </section>
+            <PageHero
+                eyebrow="Services"
+                title={<>Three services.<br /><Accent>One studio.</Accent></>}
+                subtitle="Blogs that rank, social posts that get read, and emails that bring people back — all from one brief, in your brand voice."
+                aside={
+                    <DraftStack
+                        items={[
+                            { label: 'Email', title: 'Your monthly roast is on its way', status: 'Draft' },
+                            { label: 'Social post', title: 'Three pour-over mistakes to avoid', status: 'In review' },
+                            { label: 'Blog post', title: 'How to pick beans for your grinder', status: 'Approved' },
+                        ]}
+                    />
+                }
+            />
 
             {/* Services Detail */}
             {services.map((service, i) => (
@@ -121,10 +124,10 @@ export default function Services() {
                         Book a free content audit. We'll show you exactly what we'd do.
                     </p>
                     <Link
-                        href="/register"
+                        href={start.href}
                         className="inline-block bg-verbena-gold text-verbena-dark px-6 md:px-8 py-3 md:py-4 rounded hover:bg-verbena-gold-dark transition text-sm md:text-base"
                     >
-                        Book Free Audit
+                        {start.open ? 'Book Free Audit' : start.label}
                     </Link>
                 </div>
             </section>

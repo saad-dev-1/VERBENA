@@ -5,6 +5,8 @@ import SEO from '@/Components/SEO';
 import HeroVisual from '@/Components/HeroVisual';
 import DashboardMockup from '@/Components/DashboardMockup';
 import { Lock, Star } from 'lucide-react';
+import { useStartLink } from '@/hooks/useStartLink';
+import CoverArt from '@/Components/CoverArt';
 
 function TypingHeadline() {
     const words = ['work.', 'convert.', 'rank.', 'sell.'];
@@ -75,6 +77,8 @@ export default function Home({
     testimonials = [],
     featuredCaseStudies = [],
 }: Props) {
+    const start = useStartLink();
+
     return (
         <PublicLayout>
             <SEO
@@ -106,10 +110,10 @@ export default function Home({
 
                             <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4">
                                 <Link
-                                    href="/register"
-                                    className="btn-premium bg-verbena-gold text-verbena-cream px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-center text-sm md:text-base font-medium"
+                                    href={start.href}
+                                    className="btn-premium bg-verbena-gold text-verbena-dark px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-center text-sm md:text-base font-medium"
                                 >
-                                    Start a Free Content Audit
+                                    {start.open ? 'Start a Free Content Audit' : start.label}
                                 </Link>
                                 <Link
                                     href="/services"
@@ -128,14 +132,15 @@ export default function Home({
 
                     <div className="mt-10 sm:mt-12 md:mt-12 lg:mt-16 pt-6 sm:pt-8 md:pt-8 lg:pt-10 border-t border-verbena-cream/10 flex flex-wrap items-center gap-x-5 sm:gap-x-6 md:gap-x-8 gap-y-3 sm:gap-y-4">
                         <span className="font-mono text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-cream/40">
-                            Powered by
+                            How it works
                         </span>
                         <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 sm:gap-y-3">
-                            {['GPT-4o', 'Claude', 'Gemini', 'Custom Models'].map((tool, i) => (
+                            {['Your brief', 'Gemini drafts it', 'An editor refines it', 'You approve it'].map((tool, i) => (
                                 <div
                                     key={i}
-                                    className="font-serif text-xs sm:text-sm md:text-base text-verbena-cream/50 hover:text-verbena-cream/80 transition-colors duration-300"
+                                    className="flex items-center gap-x-4 sm:gap-x-6 font-serif text-sm md:text-base text-verbena-cream/60"
                                 >
+                                    {i > 0 && <span className="text-verbena-gold/60 font-sans text-xs" aria-hidden>→</span>}
                                     {tool}
                                 </div>
                             ))}
@@ -203,8 +208,8 @@ export default function Home({
                         {[
                             { value: '7 days', label: 'First Delivery' },
                             { value: '$400', label: 'Starting Plan' },
-                            { value: '100%', label: 'Human Reviewed' },
-                            { value: '2026', label: 'Founded' },
+                            { value: '3', label: 'Content Formats' },
+                            { value: '0', label: 'Long Contracts' },
                         ].map((item, i) => (
                             <div key={i} className="text-center group">
                                 <div className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-verbena-text mb-1 sm:mb-2 group-hover:text-verbena-gold transition-colors duration-300">
@@ -309,21 +314,21 @@ export default function Home({
                         {[
                             {
                                 title: 'Blog Posts',
-                                price: 'From $50/post',
+                                price: '2–8 posts / month',
                                 body: 'SEO-optimized articles that rank on Google and convert readers into customers.',
                                 features: ['1,000-2,000 words', 'Keyword research', 'SEO optimization', 'Publish-ready'],
                             },
                             {
                                 title: 'Social Media',
-                                price: 'From $300/month',
-                                body: 'Consistent, on-brand posts for LinkedIn, Instagram, and Twitter. Built from your blog content.',
-                                features: ['20-40 posts/month', 'Platform-optimized', 'Scheduling included', 'Brand voice matched'],
+                                price: '10–40 posts / month',
+                                body: 'Consistent, on-brand posts for LinkedIn, Instagram, and X. Built from your blog content.',
+                                features: ['LinkedIn, Instagram, X', 'Platform-native formats', 'Monthly content calendar', 'Brand voice matched'],
                             },
                             {
                                 title: 'Email Newsletters',
-                                price: 'From $200/month',
+                                price: '2–4 emails / month',
                                 body: 'Engaging emails that nurture your audience and drive repeat business.',
-                                features: ['2-4 emails/month', 'Subject line A/B', 'List segmentation', 'Performance tracking'],
+                                features: ['Newsletters & launches', 'Subject lines included', 'Welcome & nurture flows', 'Brand voice matched'],
                             },
                         ].map((item, i) => (
                             <div
@@ -458,8 +463,10 @@ export default function Home({
                                 <Link
                                     key={cs.id}
                                     href={`/case-studies/${cs.slug}`}
-                                    className="group bg-verbena-cream border border-verbena-border rounded-lg p-5 sm:p-6 md:p-6 lg:p-7 hover:border-verbena-gold transition flex flex-col"
+                                    className="group bg-verbena-cream border border-verbena-border rounded-lg overflow-hidden hover:border-verbena-gold/60 hover:shadow-lg hover:shadow-verbena-shadow-lg transition-all duration-300 flex flex-col"
                                 >
+                                    <CoverArt seed={cs.slug} className="aspect-[16/8] border-b border-verbena-border" />
+                                    <div className="p-5 sm:p-6 lg:p-7 flex flex-col flex-grow">
                                     {cs.industry && (
                                         <div className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-verbena-gold mb-2 sm:mb-3">
                                             {cs.industry}
@@ -483,6 +490,7 @@ export default function Home({
                                     )}
                                     <div className="text-xs text-verbena-gold group-hover:translate-x-1 transition-transform">
                                         Read more →
+                                    </div>
                                     </div>
                                 </Link>
                             ))}
@@ -570,14 +578,14 @@ export default function Home({
                                     ))}
                                 </ul>
                                 <Link
-                                    href="/register"
+                                    href={start.href}
                                     className={`btn-premium text-center px-5 sm:px-6 py-3 rounded-md transition-all duration-300 text-xs sm:text-sm font-medium ${
                                         tier.popular
                                             ? 'bg-verbena-gold text-verbena-dark hover:bg-verbena-gold-dark hover:shadow-xl hover:shadow-verbena-gold/20'
                                             : 'bg-verbena-text text-verbena-cream hover:bg-verbena-dark'
                                     }`}
                                 >
-                                    Get Started
+                                    {start.open ? 'Get Started' : start.label}
                                 </Link>
                             </div>
                         ))}
@@ -650,10 +658,10 @@ export default function Home({
                             </div>
                             <div>
                                 <Link
-                                    href="/register"
+                                    href={start.href}
                                     className="btn-premium inline-block bg-verbena-gold text-verbena-dark px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-sm md:text-base font-medium"
                                 >
-                                    Apply for Founding Access →
+                                    {start.open ? 'Apply for Founding Access →' : `${start.label} →`}
                                 </Link>
                             </div>
                         </div>
@@ -675,10 +683,10 @@ export default function Home({
                     </p>
                     <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
                         <Link
-                            href="/register"
+                            href={start.href}
                             className="btn-premium bg-verbena-gold text-verbena-dark px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-sm md:text-base font-medium"
                         >
-                            Book Free Audit
+                            {start.open ? 'Book Free Audit' : start.label}
                         </Link>
                         <Link
                             href="/contact"

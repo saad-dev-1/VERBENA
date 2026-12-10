@@ -62,7 +62,7 @@ export default function ContentCreate({ usage }: { usage: Usage }) {
                         What do you need?
                     </h2>
                     <p className="text-sm md:text-base text-verbena-muted">
-                        AI will generate the first draft within 10-20 seconds. You can then review and approve.
+                        AI writes the first draft in about 30 seconds. You can then review it, ask for changes or approve it.
                     </p>
                 </div>
 
@@ -204,7 +204,7 @@ export default function ContentCreate({ usage }: { usage: Usage }) {
                                         {processing && (
                         <div className="p-4 bg-verbena-cream border border-verbena-border rounded-lg text-sm text-verbena-muted flex items-center gap-3">
                             <Loader2 size={16} className="text-verbena-gold animate-spin flex-shrink-0" />
-                            <span>AI is writing your content. This takes 10-20 seconds. Please don't close this page.</span>
+                            <span>AI is writing your draft. This usually takes about 30 seconds. Please keep this page open.</span>
                         </div>
                     )}
                 </form>

@@ -1,8 +1,11 @@
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Link } from '@inertiajs/react';
 import SEO from '@/Components/SEO';
+import PageHero, { Accent } from '@/Components/PageHero';
+import { useStartLink } from '@/hooks/useStartLink';
 
 export default function About() {
+    const start = useStartLink();
     return (
         <PublicLayout>
             <SEO
@@ -10,17 +13,22 @@ export default function About() {
                 description="Verbena is an AI-native content studio combining AI speed with human craft."
             />
 
-            {/* Hero */}
-            <section className="bg-dark-premium grain-overlay text-verbena-cream">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-28 lg:py-40">
-                    <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4 md:mb-6">
-                        About
-                    </div>
-                    <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-none mb-6 md:mb-8 max-w-4xl tracking-[-0.025em]">
-                        Built in Pakistan.<br />Serving the world.
-                    </h1>
-                </div>
-            </section>
+            <PageHero
+                eyebrow="About"
+                title={<>Built in Pakistan.<br /><Accent>Serving the world.</Accent></>}
+                subtitle="A small content studio that pairs AI speed with a human editor's judgement, so good writing stops being slow and expensive."
+                aside={
+                    <figure className="ml-auto max-w-[380px] bg-verbena-cream text-verbena-text rounded-lg p-8 shadow-2xl shadow-black/40 rotate-[1.5deg]">
+                        <div className="font-serif text-6xl leading-none text-verbena-gold mb-2" aria-hidden>“</div>
+                        <blockquote className="font-serif text-2xl leading-snug mb-6">
+                            We could publish a hundred articles a month. We publish a few, because each one has a job to do.
+                        </blockquote>
+                        <figcaption className="font-mono text-[10px] uppercase tracking-[0.2em] text-verbena-muted">
+                            The Verbena way
+                        </figcaption>
+                    </figure>
+                }
+            />
 
             {/* Story */}
             <section className="bg-verbena-surface">
@@ -33,7 +41,7 @@ export default function About() {
                             Verbena started with a simple question: <em>why is content so expensive and slow?</em>
                         </p>
                         <p>
-                            Traditional agencies charge $500+ per blog post. Freelancers vanish mid-project. And AI tools only produce raw drafts with poor quality.
+                            Agencies charge hundreds of dollars for a single blog post. Freelancers vanish mid-project. And AI tools on their own produce generic drafts that sound like everyone else.
                         </p>
                         <p>
                             We asked: what if we could combine <strong>AI's speed with human craft</strong>?
@@ -58,9 +66,9 @@ export default function About() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
                         {[
-                            { title: 'Craft over volume', body: 'We could publish 100 articles a month. We publish 8 — because each one matters.' },
-                            { title: 'Speed with quality', body: 'AI for speed. Humans for quality. The best of both.' },
-                            { title: 'Results over reports', body: 'You want rankings, traffic, and leads — not just reports.' },
+                            { title: 'Craft over volume', body: 'A few strong pieces beat a feed full of filler. Every piece has a reader and a goal.' },
+                            { title: 'Speed with quality', body: 'AI gets the first draft done in seconds. An editor makes it sound like you.' },
+                            { title: 'You stay in control', body: 'Nothing goes live until you approve it. Ask for changes on any piece, any time.' },
                         ].map((item, i) => (
                             <div key={i}>
                                 <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-3 md:mb-4">
@@ -87,10 +95,10 @@ export default function About() {
                         Book a free content audit. 30 minutes. No pitch.
                     </p>
                     <Link
-                        href="/register"
+                        href={start.href}
                         className="inline-block bg-verbena-gold text-verbena-dark px-6 md:px-8 py-3.5 md:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-sm md:text-base font-medium"
                     >
-                        Book Free Audit
+                        {start.open ? 'Book Free Audit' : start.label}
                     </Link>
                 </div>
             </section>

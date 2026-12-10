@@ -1,6 +1,5 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head } from '@inertiajs/react';
-import { useState } from 'react';
 
 interface Stats {
     total_content: number;
@@ -27,8 +26,6 @@ interface Props {
 }
 
 export default function Reports({ stats, monthlyData, contentBreakdown }: Props) {
-    const [period, setPeriod] = useState('month');
-
     if (!stats) {
         return (
             <AppLayout header={<h1 className="font-serif text-xl sm:text-2xl text-verbena-text">Reports</h1>}>
@@ -94,21 +91,6 @@ export default function Reports({ stats, monthlyData, contentBreakdown }: Props)
                         Real numbers from your account.
                     </p>
                 </div>
-                <div className="flex gap-2">
-                    {['week', 'month', 'quarter'].map((p) => (
-                        <button
-                            key={p}
-                            onClick={() => setPeriod(p)}
-                            className={`px-3 md:px-4 py-2 rounded text-xs md:text-sm capitalize transition ${
-                                period === p
-                                    ? 'bg-verbena-dark text-verbena-cream'
-                                    : 'bg-verbena-surface border border-verbena-border text-verbena-muted hover:border-verbena-text'
-                            }`}
-                        >
-                            {p}
-                        </button>
-                    ))}
-                </div>
             </div>
 
             {/* Stats Grid */}
@@ -141,14 +123,20 @@ export default function Reports({ stats, monthlyData, contentBreakdown }: Props)
                         </h3>
                         <div className="font-mono text-xs text-verbena-gold">Last 4 months</div>
                     </div>
-                    <div className="flex items-end justify-between gap-2 md:gap-4 h-40 md:h-64">
+                    <div className="flex justify-between gap-3 md:gap-6 h-48 md:h-64">
                         {monthlyData.map((d, i) => (
-                            <div key={i} className="flex-1 flex flex-col items-center gap-2 md:gap-3">
-                                <div className="text-xs text-verbena-muted">{d.count}</div>
-                                <div
-                                    className="w-full bg-verbena-gold rounded-t transition-all hover:bg-verbena-gold-dark"
-                                    style={{ height: `${Math.max((d.count / maxCount) * 100, 5)}%` }}
-                                />
+                            <div key={i} className="flex-1 h-full flex flex-col items-center gap-2 md:gap-3">
+                                <div className="flex-1 w-full flex flex-col justify-end items-center gap-2">
+                                    <div className="font-serif text-base md:text-lg text-verbena-text">{d.count}</div>
+                                    <div
+                                        className={`w-full max-w-[72px] rounded-t transition-all ${
+                                            i === monthlyData.length - 1
+                                                ? 'bg-verbena-gold hover:bg-verbena-gold-dark'
+                                                : 'bg-verbena-gold/45 hover:bg-verbena-gold/70'
+                                        }`}
+                                        style={{ height: `${Math.max((d.count / maxCount) * 85, 3)}%` }}
+                                    />
+                                </div>
                                 <div className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-verbena-muted">
                                     {d.month}
                                 </div>

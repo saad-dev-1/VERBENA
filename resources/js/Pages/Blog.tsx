@@ -1,6 +1,8 @@
 import SEO from '@/Components/SEO';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Link } from '@inertiajs/react';
+import PageHero, { Accent } from '@/Components/PageHero';
+import CoverArt from '@/Components/CoverArt';
 
 interface Post {
     id: number;
@@ -34,30 +36,24 @@ export default function Blog({ posts }: Props) {
                 keywords="content strategy, SEO, AI content, blog"
             />
 
-            <section className="bg-verbena-dark text-verbena-cream">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-28 lg:py-40">
-                    <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-4 md:mb-6">
-                        Blog
-                    </div>
-                    <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-none mb-6 md:mb-8 max-w-4xl">
-                        Insights on content.
-                    </h1>
-                    <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-verbena-cream/70 max-w-2xl">
-                        Strategy, process, and SEO — from the Verbena team.
-                    </p>
-                </div>
-            </section>
+            <PageHero
+                eyebrow="Journal"
+                title={<>Notes on <Accent>content.</Accent></>}
+                subtitle="Strategy, process and SEO, written by the Verbena team for founders who do their own marketing."
+            />
 
-            <section className="bg-verbena-surface">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+            <section className="bg-verbena-bg">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
                     {posts.length > 0 ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                             {posts.map((post) => (
                                 <Link
                                     key={post.id}
                                     href={`/blog/${post.slug}`}
-                                    className="border border-verbena-border rounded-lg p-6 md:p-8 hover:border-verbena-gold transition flex flex-col group"
+                                    className="bg-verbena-surface border border-verbena-border rounded-lg overflow-hidden hover:border-verbena-gold/60 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-verbena-shadow-lg transition-all duration-300 flex flex-col group"
                                 >
+                                    <CoverArt seed={post.slug} className="aspect-[16/9] border-b border-verbena-border" />
+                                    <div className="p-6 md:p-7 flex flex-col flex-grow">
                                     <div className="flex items-center gap-3 md:gap-4 mb-3 md:mb-4 text-xs font-mono uppercase tracking-widest flex-wrap">
                                         <span className="text-verbena-gold">{post.category}</span>
                                         <span className="text-verbena-muted">{formatDate(post.published_at)}</span>
@@ -72,6 +68,7 @@ export default function Blog({ posts }: Props) {
                                     )}
                                     <div className="text-sm text-verbena-gold group-hover:translate-x-1 transition-transform">
                                         Read →
+                                    </div>
                                     </div>
                                 </Link>
                             ))}

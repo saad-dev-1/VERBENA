@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import MarkdownBody from '@/Components/MarkdownBody';
+import { useStartLink } from '@/hooks/useStartLink';
 
 interface ContentPiece {
     id: number;
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export default function PublicContent({ content }: Props) {
+    const start = useStartLink();
     const formatDate = (dateStr: string) => {
         return new Date(dateStr).toLocaleDateString('en-US', {
             year: 'numeric', month: 'long', day: 'numeric',
@@ -46,8 +48,8 @@ export default function PublicContent({ content }: Props) {
                 <nav className="bg-verbena-dark text-verbena-cream border-b border-verbena-cream/10">
                     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3 md:py-4 flex items-center justify-between">
                         <Link href="/" className="font-serif text-xl md:text-2xl">Verbena</Link>
-                        <Link href="/register" className="bg-verbena-gold text-verbena-dark px-3 md:px-4 py-2 rounded text-xs md:text-sm hover:bg-verbena-gold-dark transition">
-                            Create Your Own
+                        <Link href={start.href} className="bg-verbena-gold text-verbena-dark px-3 md:px-4 py-2 rounded text-xs md:text-sm hover:bg-verbena-gold-dark transition">
+                            {start.open ? 'Create Your Own' : start.label}
                         </Link>
                     </div>
                 </nav>
@@ -88,8 +90,8 @@ export default function PublicContent({ content }: Props) {
                             <p className="text-verbena-cream/70 mb-5 md:mb-6 max-w-md mx-auto text-sm md:text-base">
                                 Verbena is an AI-native content studio. Get publish-ready blogs, social posts, and emails for your business.
                             </p>
-                            <Link href="/register" className="inline-block bg-verbena-gold text-verbena-dark px-6 py-3 rounded hover:bg-verbena-gold-dark transition text-sm font-medium">
-                                Start Free →
+                            <Link href={start.href} className="inline-block bg-verbena-gold text-verbena-dark px-6 py-3 rounded hover:bg-verbena-gold-dark transition text-sm font-medium">
+                                {start.open ? 'Start Free →' : `${start.label} →`}
                             </Link>
                         </div>
                     </div>

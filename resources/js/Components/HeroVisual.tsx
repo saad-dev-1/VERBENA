@@ -74,7 +74,7 @@ export default function HeroVisual() {
                         </span>
                     </div>
                     <div className="ml-auto font-mono text-[9px] text-verbena-gold">
-                        gpt-4o{dots}
+                        gemini{dots}
                     </div>
                 </div>
 

@@ -2,6 +2,7 @@ import PublicLayout from '@/Layouts/PublicLayout';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { trackContactSubmit } from '@/lib/analytics';
 import SEO from '@/Components/SEO';
+import PageHero, { Accent } from '@/Components/PageHero';
 
 interface FormFields {
     name: string;
@@ -37,20 +38,25 @@ export default function Contact() {
                 description="Book a free 30-minute content audit. No pitch, no pressure."
             />
 
-            {/* Hero */}
-            <section className="bg-verbena-dark text-verbena-cream">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-28 lg:py-40">
-                    <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-4 md:mb-6">
-                        Contact
+            <PageHero
+                eyebrow="Contact"
+                title={<>Let's <Accent>talk.</Accent></>}
+                subtitle="Tell us about your business and what you want your content to do. We reply within one working day."
+                aside={
+                    <div className="ml-auto max-w-[360px] space-y-3">
+                        {[
+                            { k: 'Reply time', v: 'Within 24 hours' },
+                            { k: 'Working hours', v: 'Mon–Fri, 9am–6pm PKT' },
+                            { k: 'First call', v: '30 minutes, no pitch' },
+                        ].map((row) => (
+                            <div key={row.k} className="flex items-center justify-between gap-6 border border-verbena-cream/10 bg-verbena-cream/[0.03] rounded-lg px-5 py-4">
+                                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-verbena-gold">{row.k}</span>
+                                <span className="font-serif text-lg text-verbena-cream">{row.v}</span>
+                            </div>
+                        ))}
                     </div>
-                    <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-none mb-6 md:mb-8 max-w-4xl">
-                        Let's talk.
-                    </h1>
-                    <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-verbena-cream/70 max-w-2xl">
-                        Book a free 30-minute content audit. Or send us a message.
-                    </p>
-                </div>
-            </section>
+                }
+            />
 
             {/* Form */}
             <section className="bg-verbena-surface">

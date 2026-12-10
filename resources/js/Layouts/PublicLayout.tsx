@@ -3,14 +3,17 @@ import { PropsWithChildren, useState } from 'react';
 import ToastContainer from '@/Components/ToastContainer';
 import FlashHandler from '@/Components/FlashHandler';
 import { Menu, X } from 'lucide-react';
+import { useStartLink } from '@/hooks/useStartLink';
 
 export default function PublicLayout({ children }: PropsWithChildren) {
     const { auth, demo } = usePage().props as any;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const start = useStartLink();
 
     const navLinks = [
         { name: 'Services', href: '/services' },
         { name: 'Pricing', href: '/pricing' },
+        { name: 'Case Studies', href: '/case-studies' },
         { name: 'About', href: '/about' },
         { name: 'Blog', href: '/blog' },
     ];
@@ -34,7 +37,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         </Link>
 
                         {/* Desktop nav */}
-                        <div className="hidden md:flex items-center gap-1">
+                        <div className="hidden lg:flex items-center gap-1">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.name}
@@ -48,7 +51,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         </div>
 
                         {/* Desktop auth */}
-                        <div className="hidden md:flex items-center gap-3 shrink-0">
+                        <div className="hidden lg:flex items-center gap-3 shrink-0">
                             {auth?.user ? (
                                 <Link
                                     href="/dashboard"
@@ -65,10 +68,10 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                         Login
                                     </Link>
                                     <Link
-                                        href="/register"
+                                        href={start.href}
                                         className="btn-premium text-sm bg-verbena-gold text-verbena-dark px-5 py-2.5 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/15 font-medium"
                                     >
-                                        Get Started
+                                        {start.label}
                                     </Link>
                                 </>
                             )}
@@ -77,7 +80,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         {/* Mobile toggle */}
                         <button
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                            className="md:hidden w-10 h-10 flex items-center justify-center text-verbena-text hover:bg-verbena-cream rounded-md transition-colors duration-300 shrink-0"
+                            className="lg:hidden w-10 h-10 flex items-center justify-center text-verbena-text hover:bg-verbena-cream rounded-md transition-colors duration-300 shrink-0"
                             aria-label="Toggle menu"
                         >
                             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -87,7 +90,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                 {/* Mobile menu */}
                 {mobileMenuOpen && (
-                    <div className="md:hidden border-t border-verbena-border bg-verbena-bg/95 backdrop-blur-xl animate-fade-in">
+                    <div className="lg:hidden border-t border-verbena-border bg-verbena-bg/95 backdrop-blur-xl animate-fade-in">
                         <div className="px-4 py-6 space-y-1">
                             {navLinks.map((link) => (
                                 <Link
@@ -118,11 +121,11 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                             Login
                                         </Link>
                                         <Link
-                                            href="/register"
+                                            href={start.href}
                                             onClick={() => setMobileMenuOpen(false)}
                                             className="block text-center bg-verbena-gold text-verbena-dark px-4 py-3 rounded-md font-medium"
                                         >
-                                            Get Started
+                                            {start.label}
                                         </Link>
                                     </>
                                 )}
@@ -137,8 +140,6 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
             {/* FOOTER */}
             <footer className="bg-dark-premium grain-overlay text-verbena-cream relative overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] sm:w-[500px] h-[200px] bg-verbena-gold/[0.04] rounded-full blur-[120px] pointer-events-none" />
-
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-24 relative z-10">
                     {/* Top section */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 mb-12 sm:mb-16">
@@ -198,8 +199,8 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 <Link href="/pricing" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
                                     Pricing
                                 </Link>
-                                <Link href="/register" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
-                                    Get Started
+                                <Link href="/case-studies" className="text-verbena-cream/60 hover:text-verbena-cream transition-all duration-300 hover:translate-x-1 inline-block">
+                                    Case Studies
                                 </Link>
                             </div>
                         </div>
@@ -213,10 +214,10 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 Book a free 30-minute content audit. No pitch, no pressure.
                             </p>
                             <Link
-                                href="/register"
+                                href={start.href}
                                 className="btn-premium inline-block bg-verbena-gold text-verbena-dark px-6 py-3 rounded-md text-sm font-medium hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20"
                             >
-                                Book Free Audit →
+                                {start.open ? 'Book Free Audit →' : `${start.label} →`}
                             </Link>
                         </div>
                     </div>

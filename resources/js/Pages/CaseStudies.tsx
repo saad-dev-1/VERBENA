@@ -2,6 +2,8 @@ import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import SEO from '@/Components/SEO';
+import PageHero, { Accent } from '@/Components/PageHero';
+import CoverArt from '@/Components/CoverArt';
 
 interface CaseStudy {
     id: number;
@@ -26,18 +28,13 @@ export default function CaseStudies({ caseStudies }: Props) {
                 description="Real results from real clients. Explore how businesses grew with Verbena's AI-native content studio."
             />
 
-            <section className="max-w-6xl mx-auto px-6 py-20 md:py-28">
-                <div className="max-w-2xl mb-14">
-                    <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-3">
-                        Case Studies
-                    </div>
-                    <h1 className="font-serif text-4xl md:text-6xl text-verbena-text mb-4 leading-tight">
-                        Real work. Real outcomes.
-                    </h1>
-                    <p className="text-lg text-verbena-muted">
-                        Stories of how businesses grew with verbena — the strategy, the process, the results.
-                    </p>
-                </div>
+            <PageHero
+                eyebrow="Case Studies"
+                title={<>Real work. <Accent>Real outcomes.</Accent></>}
+                subtitle="How businesses grew with Verbena: the strategy, the process and the numbers."
+            />
+
+            <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
 
                 {caseStudies.length === 0 ? (
                     <div className="p-16 text-center border border-verbena-border rounded-lg">
@@ -50,8 +47,10 @@ export default function CaseStudies({ caseStudies }: Props) {
                             <Link
                                 key={cs.id}
                                 href={`/case-studies/${cs.slug}`}
-                                className="group bg-verbena-surface border border-verbena-border rounded-lg p-8 hover:border-verbena-gold transition flex flex-col"
+                                className="group bg-verbena-surface border border-verbena-border rounded-lg overflow-hidden hover:border-verbena-gold/60 hover:shadow-lg hover:shadow-verbena-shadow-lg transition-all duration-300 flex flex-col"
                             >
+                                <CoverArt seed={cs.slug} label={cs.client?.company_name} className="aspect-[16/7] border-b border-verbena-border" />
+                                <div className="p-6 md:p-8 flex flex-col flex-grow">
                                 {cs.industry && (
                                     <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-3">
                                         {cs.industry}
@@ -77,6 +76,7 @@ export default function CaseStudies({ caseStudies }: Props) {
 
                                 <div className="inline-flex items-center gap-2 text-sm text-verbena-gold group-hover:gap-3 transition-all">
                                     Read case study <ArrowRight size={14} />
+                                </div>
                                 </div>
                             </Link>
                         ))}

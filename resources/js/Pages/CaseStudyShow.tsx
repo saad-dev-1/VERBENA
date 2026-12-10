@@ -2,6 +2,7 @@ import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import SEO from '@/Components/SEO';
+import CoverArt from '@/Components/CoverArt';
 
 interface CaseStudy {
     id: number;
@@ -84,6 +85,8 @@ export default function CaseStudyShow({ caseStudy }: Props) {
                         {caseStudy.excerpt}
                     </p>
                 )}
+
+                <CoverArt seed={caseStudy.slug} label={caseStudy.client?.company_name} className="aspect-[21/9] rounded-lg mb-8" />
 
                 <div className="text-xs text-verbena-muted mb-10 pb-10 border-b border-verbena-border">
                     {caseStudy.client?.company_name && `${caseStudy.client.company_name} · `}

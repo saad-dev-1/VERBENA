@@ -1,8 +1,11 @@
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Link } from '@inertiajs/react';
 import SEO from '@/Components/SEO';
+import PageHero, { Accent } from '@/Components/PageHero';
+import { useStartLink } from '@/hooks/useStartLink';
 
 export default function Pricing() {
+    const start = useStartLink();
     const tiers = [
         {
             name: 'Starter',
@@ -57,20 +60,12 @@ export default function Pricing() {
                 keywords="content pricing, content marketing plans, blog subscription"
             />
 
-            {/* Hero */}
-            <section className="bg-verbena-dark text-verbena-cream">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-28 lg:py-40 text-center">
-                    <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-4 md:mb-6">
-                        Pricing
-                    </div>
-                    <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-none mb-6 md:mb-8 max-w-4xl mx-auto">
-                        Simple. Transparent.
-                    </h1>
-                    <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-verbena-cream/70 max-w-2xl mx-auto">
-                        No hidden fees. No long-term contracts. Cancel anytime.
-                    </p>
-                </div>
-            </section>
+            <PageHero
+                eyebrow="Pricing"
+                centered
+                title={<>Simple. <Accent>Transparent.</Accent></>}
+                subtitle="One monthly price, a set number of pieces, no setup fee. Move up or down a plan whenever you need."
+            />
 
             {/* Pricing Table */}
             <section className="bg-verbena-cream">
@@ -110,14 +105,14 @@ export default function Pricing() {
                                     ))}
                                 </ul>
                                 <Link
-                                    href="/register"
+                                    href={start.href}
                                     className={`text-center px-6 py-3 rounded transition text-sm ${
                                         tier.popular
                                             ? 'bg-verbena-gold text-verbena-dark hover:bg-verbena-gold-dark'
                                             : 'bg-verbena-text text-verbena-cream hover:bg-verbena-dark'
                                     }`}
                                 >
-                                    Get Started
+                                    {start.open ? 'Get Started' : start.label}
                                 </Link>
                             </div>
                         ))}
@@ -136,7 +131,9 @@ export default function Pricing() {
                             { q: 'Can I cancel anytime?', a: 'Absolutely. No long-term contracts. Cancel anytime, no penalties.' },
                             { q: 'How fast is delivery?', a: 'First batch within 7 days. After that, we follow a monthly schedule.' },
                             { q: 'Do you handle SEO?', a: 'Yes. Full SEO optimization is included in Growth and Premium packages.' },
-                            { q: 'Is AI content original?', a: 'Yes. AI drafts, human editors refine, and every piece goes through a plagiarism check.' },
+                            { q: 'Is AI content original?', a: 'Every draft is written fresh from your brief and brand guide, then edited by a person before it reaches you. You approve every piece before it is published.' },
+                            { q: 'How do I pay?', a: 'By bank transfer or a mobile wallet such as JazzCash. Send the transaction reference from the Billing page and your plan updates as soon as we confirm it.' },
+                            { q: 'Can I change plans?', a: 'Yes. Moving to a smaller plan applies right away. A bigger plan starts once the difference is paid.' },
                             { q: 'Is there a setup fee?', a: 'No. Just the monthly subscription. No hidden charges.' },
                         ].map((item, i) => (
                             <div key={i} className="border-b border-verbena-border pb-5 md:pb-6">
