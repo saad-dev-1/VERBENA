@@ -50,8 +50,8 @@ function TypingHeadline() {
 interface Props {
     canLogin: boolean;
     canRegister: boolean;
-    laravelVersion: string;
-    phpVersion: string;
+    laravelVersion?: string;
+    phpVersion?: string;
     testimonials?: Array<{
         id: number;
         content: string;

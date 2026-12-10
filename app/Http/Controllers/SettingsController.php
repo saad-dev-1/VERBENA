@@ -10,9 +10,21 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules\Password;
+use Inertia\Inertia;
 
 class SettingsController extends Controller
 {
+    public function index()
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        return Inertia::render('Settings', [
+            'client' => $user->client(),
+            'notificationPreferences' => $user->allNotificationPreferences(),
+        ]);
+    }
+
     public function updateProfile(Request $request)
     {
         /** @var User $user */
