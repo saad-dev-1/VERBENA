@@ -88,63 +88,89 @@ export default function Home({
 
             {/* HERO */}
             <section className="bg-dark-premium grain-overlay text-verbena-cream relative overflow-hidden">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-20 md:pt-16 md:pb-24 lg:pt-24 lg:pb-32 relative z-10">
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-8 lg:gap-10 items-center">
+                {/* Soft gold light and a faint grid, fading out toward the edges */}
+                <div className="absolute -top-40 right-[-10%] w-[720px] h-[720px] rounded-full bg-verbena-gold/[0.10] blur-[140px] pointer-events-none" aria-hidden />
+                <div className="hero-grid absolute inset-0 pointer-events-none" aria-hidden />
+
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 md:pt-20 lg:pt-24 lg:pb-20 relative z-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
                         {/* Text */}
-                        <div className="md:col-span-7 min-w-0">
-                            <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6 md:mb-8">
-                                <span className="w-6 sm:w-8 h-px bg-verbena-gold shrink-0" />
-                                <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.25em] text-verbena-gold whitespace-nowrap">
-                                    Content Studio — Est. 2026
+                        <div className="lg:col-span-7 min-w-0">
+                            <div className="inline-flex items-center gap-2.5 border border-verbena-cream/15 bg-verbena-cream/[0.04] rounded-full pl-1.5 pr-4 py-1.5 mb-7 sm:mb-8">
+                                <span className="bg-verbena-gold text-verbena-dark font-mono text-[10px] uppercase tracking-widest rounded-full px-2.5 py-0.5">
+                                    New
+                                </span>
+                                <span className="text-xs sm:text-sm text-verbena-cream/70">
+                                    AI drafts. Human edits. You approve.
                                 </span>
                             </div>
 
-                            <h1 className="font-serif text-4xl xs:text-5xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.05] md:leading-[1.05] mb-5 sm:mb-6 md:mb-7 lg:mb-8 tracking-[-0.025em]">
-                                Words that <TypingHeadline />
+                            <h1 className="font-serif text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-7xl xl:text-[5.5rem] tracking-[-0.03em] mb-6 sm:mb-7">
+                                Words that
+                                <br />
+                                <span className="inline-block min-h-[1.05em] italic">
+                                    <TypingHeadline />
+                                </span>
                             </h1>
 
-                            <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-cream/70 max-w-xl mb-8 sm:mb-10 md:mb-10 lg:mb-12 leading-[1.6]">
-                                We build content engines for SaaS founders. Blogs, social, and email — written to rank, engineered to convert, reviewed by humans who care.
+                            <p className="text-base sm:text-lg lg:text-xl text-verbena-cream/70 max-w-xl mb-9 leading-[1.6]">
+                                Blogs, social posts and emails for growing businesses, written in your brand voice, edited by people, ready for your approval every month.
                             </p>
 
-                            <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4">
+                            <div className="flex flex-col sm:flex-row gap-3">
                                 <Link
                                     href={start.href}
-                                    className="btn-premium bg-verbena-gold text-verbena-dark px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:bg-verbena-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-verbena-gold/20 text-center text-sm md:text-base font-medium"
+                                    className="btn-premium group inline-flex items-center justify-center gap-2 bg-verbena-gold text-verbena-dark px-7 py-4 rounded-md hover:bg-verbena-gold-light transition-all duration-300 shadow-lg shadow-verbena-gold/20 text-sm md:text-base font-medium"
                                 >
                                     {start.open ? 'Start a Free Content Audit' : start.label}
+                                    <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden>→</span>
                                 </Link>
                                 <Link
-                                    href="/services"
-                                    className="border border-verbena-cream/20 text-verbena-cream px-5 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-md hover:border-verbena-cream/50 hover:bg-verbena-cream/5 transition-all duration-300 text-center text-sm md:text-base"
+                                    href="/pricing"
+                                    className="inline-flex items-center justify-center border border-verbena-cream/20 text-verbena-cream px-7 py-4 rounded-md hover:border-verbena-cream/50 hover:bg-verbena-cream/5 transition-all duration-300 text-sm md:text-base"
                                 >
-                                    See What We Build
+                                    See Plans & Pricing
                                 </Link>
                             </div>
+
+                            <ul className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2.5 text-sm text-verbena-cream/60">
+                                {['Drafts in about 30 seconds', 'Nothing goes live without you', 'Plans from $400 a month'].map((item) => (
+                                    <li key={item} className="flex items-center gap-2">
+                                        <span className="w-4 h-4 rounded-full bg-verbena-gold/15 flex items-center justify-center shrink-0" aria-hidden>
+                                            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-verbena-gold" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2.5 6.5l2.2 2L9.5 3.5" /></svg>
+                                        </span>
+                                        {item}
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
 
                         {/* Visual */}
-                        <div className="md:col-span-5 flex justify-center md:justify-end md:pr-2 lg:pr-4 xl:pr-8 min-w-0">
+                        <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-end">
                             <HeroVisual />
                         </div>
                     </div>
 
-                    <div className="mt-10 sm:mt-12 md:mt-12 lg:mt-16 pt-6 sm:pt-8 md:pt-8 lg:pt-10 border-t border-verbena-cream/10 flex flex-wrap items-center gap-x-5 sm:gap-x-6 md:gap-x-8 gap-y-3 sm:gap-y-4">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-verbena-cream/40">
-                            How it works
-                        </span>
-                        <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 sm:gap-y-3">
-                            {['Your brief', 'Gemini drafts it', 'An editor refines it', 'You approve it'].map((tool, i) => (
-                                <div
-                                    key={i}
-                                    className="flex items-center gap-x-4 sm:gap-x-6 font-serif text-sm md:text-base text-verbena-cream/60"
-                                >
-                                    {i > 0 && <span className="text-verbena-gold/60 font-sans text-xs" aria-hidden>→</span>}
-                                    {tool}
+                    {/* How it works */}
+                    <ol className="mt-14 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 border border-verbena-cream/10 rounded-xl overflow-hidden bg-verbena-cream/[0.02]">
+                        {[
+                            { title: 'Your brief', body: 'Topic, audience, goal.' },
+                            { title: 'AI drafts it', body: 'In your brand voice.' },
+                            { title: 'An editor refines', body: 'Facts, flow, polish.' },
+                            { title: 'You approve', body: 'Or ask for changes.' },
+                        ].map((step, i) => (
+                            <li
+                                key={step.title}
+                                className={`p-4 sm:p-5 lg:p-6 border-verbena-cream/10 ${i % 2 === 0 ? 'border-r' : i === 1 ? 'lg:border-r' : ''} ${i < 2 ? 'border-b lg:border-b-0' : ''}`}
+                            >
+                                <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-verbena-gold mb-2">
+                                    Step 0{i + 1}
                                 </div>
-                            ))}
-                        </div>
-                    </div>
+                                <div className="font-serif text-lg sm:text-xl text-verbena-cream mb-1">{step.title}</div>
+                                <div className="text-xs sm:text-sm text-verbena-cream/50">{step.body}</div>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </section>
 

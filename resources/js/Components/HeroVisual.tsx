@@ -1,172 +1,193 @@
 import { useEffect, useState } from 'react';
-import { Sparkles, Check, Circle } from 'lucide-react';
+import { Check, Sparkles, Clock } from 'lucide-react';
+
+/**
+ * The home hero's product story, on a loop: a brief comes in, the AI writes
+ * the draft, the client approves it. Visitors who prefer reduced motion see
+ * the finished state only.
+ */
+
+const BRIEF = 'Social post · Why we roast on Tuesdays';
+const DRAFT =
+    'Every Tuesday at 6am, our roaster fires up. By Thursday the beans are at your door, at their peak. Fresh is not a slogan here; it is a schedule.';
+
+type Stage = 'brief' | 'writing' | 'ready' | 'approved';
+
+function usePrefersReducedMotion(): boolean {
+    const [reduced, setReduced] = useState(false);
+    useEffect(() => {
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        setReduced(mq.matches);
+        const on = () => setReduced(mq.matches);
+        mq.addEventListener('change', on);
+        return () => mq.removeEventListener('change', on);
+    }, []);
+    return reduced;
+}
 
 export default function HeroVisual() {
-    const [typedText, setTypedText] = useState('');
-    const [dots, setDots] = useState('');
-    const [progress, setProgress] = useState(0);
-    const fullText = 'How AI is reshaping content marketing in 2026';
+    const reduced = usePrefersReducedMotion();
+    const [stage, setStage] = useState<Stage>('brief');
+    const [chars, setChars] = useState(0);
 
     useEffect(() => {
-        let i = 0;
-        const interval = setInterval(() => {
-            if (i <= fullText.length) {
-                setTypedText(fullText.substring(0, i));
-                i++;
-            } else {
-                clearInterval(interval);
+        if (reduced) {
+            setStage('approved');
+            setChars(DRAFT.length);
+            return;
+        }
+
+        let cancelled = false;
+        const timers: number[] = [];
+        const wait = (ms: number) => new Promise<void>((r) => timers.push(window.setTimeout(r, ms)));
+
+        (async () => {
+            while (!cancelled) {
+                setStage('brief');
+                setChars(0);
+                await wait(1400);
+                if (cancelled) return;
+                setStage('writing');
+                for (let i = 1; i <= DRAFT.length && !cancelled; i += 2) {
+                    setChars(i);
+                    await wait(28);
+                }
+                setChars(DRAFT.length);
+                setStage('ready');
+                await wait(1600);
+                if (cancelled) return;
+                setStage('approved');
+                await wait(3200);
             }
-        }, 60);
-        return () => clearInterval(interval);
-    }, []);
+        })();
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setDots((d) => (d.length >= 3 ? '' : d + '.'));
-        }, 500);
-        return () => clearInterval(interval);
-    }, []);
+        return () => {
+            cancelled = true;
+            timers.forEach(clearTimeout);
+        };
+    }, [reduced]);
 
-    useEffect(() => {
-        const timer = setInterval(() => {
-            setProgress((p) => {
-                if (p >= 78) return 78;
-                return p + 1;
-            });
-        }, 40);
-        return () => clearInterval(timer);
-    }, []);
+    const progress = Math.round((chars / DRAFT.length) * 100);
+    const done = stage === 'ready' || stage === 'approved';
 
     return (
-        <div className="relative w-full max-w-[460px] ml-auto">
-            {/* Gold glow */}
-            <div className="absolute -inset-4 bg-verbena-gold/[0.07] blur-[60px] rounded-3xl pointer-events-none" />
+        <div className="relative w-full max-w-[460px] ml-auto pt-12 pb-10" aria-hidden>
+            {/* Glow */}
+            <div className="absolute inset-0 bg-verbena-gold/[0.08] blur-[70px] rounded-full pointer-events-none" />
 
-            {/* Small AI-NATIVE pill — TOP LEFT, above the card */}
-            <div className="relative z-20 mb-3 flex items-center justify-between">
-                <div className="flex items-center gap-1.5 bg-verbena-gold/10 border border-verbena-gold/30 text-verbena-gold rounded-full px-3 py-1">
-                    <Sparkles size={10} strokeWidth={2} />
-                    <span className="font-mono text-[9px] uppercase tracking-widest font-semibold">
-                        AI-Native
+            {/* Floating chip: timing */}
+            <div className="hero-float absolute -left-6 top-0 z-20 hidden sm:flex items-center gap-2 bg-verbena-dark/90 backdrop-blur border border-verbena-cream/10 rounded-full pl-2 pr-3 py-1.5 shadow-xl">
+                <span className="w-6 h-6 rounded-full bg-verbena-gold/15 flex items-center justify-center">
+                    <Clock size={12} className="text-verbena-gold" />
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-verbena-cream/80">
+                    Draft in ~30s
+                </span>
+            </div>
+
+            {/* Main card */}
+            <div className="relative z-10 bg-verbena-surface border border-verbena-border rounded-xl shadow-2xl shadow-black/50 overflow-hidden">
+                {/* Brief bar */}
+                <div className="bg-verbena-cream border-b border-verbena-border px-4 py-3 flex items-center gap-3">
+                    <span className="w-7 h-7 rounded-md bg-verbena-dark flex items-center justify-center shrink-0">
+                        <Sparkles size={13} className="text-verbena-gold" />
+                    </span>
+                    <div className="min-w-0">
+                        <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-verbena-muted">Brief</div>
+                        <div className="text-xs text-verbena-text truncate">{BRIEF}</div>
+                    </div>
+                    <span
+                        className={`ml-auto shrink-0 font-mono text-[9px] uppercase tracking-widest px-2 py-1 rounded transition-colors duration-500 ${
+                            stage === 'approved'
+                                ? 'bg-green-50 text-green-700'
+                                : done
+                                  ? 'bg-amber-50 text-amber-700'
+                                  : 'bg-verbena-dark text-verbena-cream'
+                        }`}
+                    >
+                        {stage === 'approved' ? 'Approved' : done ? 'In review' : stage === 'writing' ? 'Writing' : 'Queued'}
                     </span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                    <div className="w-1 h-1 rounded-full bg-green-500" />
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-verbena-cream/50">
-                        Real-time
+
+                {/* Draft */}
+                <div className="p-5">
+                    <div className="flex items-center justify-between mb-3">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-verbena-gold-dark">
+                            Lumen Coffee Roasters
+                        </span>
+                        <span className="font-mono text-[9px] text-verbena-muted">gemini</span>
+                    </div>
+                    <div className="font-serif text-xl leading-snug text-verbena-text mb-3">
+                        Why we roast on Tuesdays
+                    </div>
+                    <p className="text-[13px] leading-relaxed text-verbena-text/80 min-h-[88px]">
+                        {DRAFT.slice(0, chars)}
+                        {stage === 'writing' && (
+                            <span className="inline-block w-0.5 h-3.5 bg-verbena-gold ml-0.5 align-middle animate-pulse" />
+                        )}
+                        {stage === 'brief' && (
+                            <span className="block space-y-2 pt-1">
+                                <span className="block h-1.5 rounded-full bg-verbena-border w-full" />
+                                <span className="block h-1.5 rounded-full bg-verbena-border w-11/12" />
+                                <span className="block h-1.5 rounded-full bg-verbena-border w-2/3" />
+                            </span>
+                        )}
+                    </p>
+
+                    <div className="mt-4 h-1 bg-verbena-border rounded-full overflow-hidden">
+                        <div
+                            className="h-full bg-gradient-to-r from-verbena-gold-dark to-verbena-gold rounded-full transition-[width] duration-200"
+                            style={{ width: `${progress}%` }}
+                        />
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
+                        {['Brand voice', 'Hook', 'Hashtags', 'CTA'].map((label, i) => {
+                            const ok = progress > 20 + i * 22;
+                            return (
+                                <span
+                                    key={label}
+                                    className={`flex items-center gap-1 text-[10px] font-mono transition-colors duration-300 ${ok ? 'text-green-700' : 'text-verbena-muted/60'}`}
+                                >
+                                    <Check size={10} strokeWidth={3} className={ok ? '' : 'opacity-30'} />
+                                    {label}
+                                </span>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* Actions */}
+                <div className="bg-verbena-cream/60 border-t border-verbena-border px-4 py-3 flex items-center justify-end gap-2">
+                    <span className="h-7 px-3 border border-verbena-border rounded text-[11px] text-verbena-muted flex items-center">
+                        Request changes
+                    </span>
+                    <span
+                        className={`h-7 px-3 rounded text-[11px] font-medium flex items-center gap-1 transition-all duration-300 ${
+                            stage === 'approved'
+                                ? 'bg-green-700 text-white'
+                                : done
+                                  ? 'bg-verbena-dark text-verbena-cream ring-2 ring-verbena-gold/50'
+                                  : 'bg-verbena-dark/40 text-verbena-cream/70'
+                        }`}
+                    >
+                        {stage === 'approved' && <Check size={11} strokeWidth={3} />}
+                        {stage === 'approved' ? 'Approved' : 'Approve'}
                     </span>
                 </div>
             </div>
 
-            {/* Main Card */}
-            <div className="relative bg-verbena-surface border border-verbena-border rounded-xl shadow-2xl shadow-black/50 overflow-hidden">
-                {/* Window Chrome */}
-                <div className="bg-verbena-cream/70 border-b border-verbena-border px-4 py-2.5 flex items-center gap-3">
-                    <div className="flex items-center gap-1.5">
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-                    </div>
-                    <div className="flex items-center gap-1.5 ml-1">
-                        <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                        <span className="font-mono text-[9px] uppercase tracking-widest text-verbena-muted">
-                            Generating
-                        </span>
-                    </div>
-                    <div className="ml-auto font-mono text-[9px] text-verbena-gold">
-                        gemini{dots}
-                    </div>
-                </div>
-
-                {/* Content Body */}
-                <div className="p-5 space-y-4">
-                    {/* Meta row */}
-                    <div className="flex items-center justify-between">
-                        <div className="font-mono text-[9px] uppercase tracking-widest text-verbena-gold">
-                            Blog Post · 1,840 words
-                        </div>
-                        <div className="flex items-center gap-1">
-                            <div className="w-1 h-1 rounded-full bg-green-500" />
-                            <span className="font-mono text-[9px] text-green-600 uppercase tracking-wider">
-                                Live
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* Title with typing */}
-                    <div className="min-h-[48px]">
-                        <div className="font-serif text-base md:text-lg text-verbena-text leading-tight">
-                            {typedText}
-                            <span className="inline-block w-0.5 h-4 bg-verbena-gold ml-0.5 animate-pulse align-middle" />
-                        </div>
-                    </div>
-
-                    {/* Skeleton lines */}
-                    <div className="space-y-2">
-                        <div className="h-1.5 bg-verbena-border rounded-full w-full" />
-                        <div className="h-1.5 bg-verbena-border rounded-full w-[92%]" />
-                        <div className="h-1.5 bg-verbena-border rounded-full w-[85%]" />
-                        <div className="h-1.5 bg-verbena-border rounded-full w-[88%]" />
-                    </div>
-
-                    {/* Progress bar */}
-                    <div className="pt-1">
-                        <div className="flex justify-between text-[10px] font-mono mb-2">
-                            <span className="text-verbena-muted">Writing content</span>
-                            <span className="text-verbena-gold font-semibold">{progress}%</span>
-                        </div>
-                        <div className="h-1.5 bg-verbena-border rounded-full overflow-hidden">
-                            <div
-                                className="h-full bg-gradient-to-r from-verbena-gold to-verbena-gold-light rounded-full transition-all duration-300"
-                                style={{ width: `${progress}%` }}
-                            />
-                        </div>
-                    </div>
-
-                    {/* Status tags */}
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3 border-t border-verbena-border">
-                        {[
-                            { label: 'SEO', done: true },
-                            { label: 'Keywords', done: true },
-                            { label: 'Tone', done: progress > 50 },
-                            { label: 'Factual', done: progress > 60 },
-                        ].map((tag, i) => (
-                            <div
-                                key={i}
-                                className={`flex items-center gap-1 text-[10px] font-mono transition-colors duration-300 ${
-                                    tag.done ? 'text-green-600' : 'text-verbena-muted'
-                                }`}
-                            >
-                                {tag.done ? (
-                                    <Check size={10} strokeWidth={3} />
-                                ) : (
-                                    <Circle size={8} strokeWidth={2} />
-                                )}
-                                <span>{tag.label}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Bottom Footer Bar */}
-                <div className="bg-verbena-cream/50 border-t border-verbena-border px-4 py-2.5 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                        <div className="w-5 h-5 rounded-full bg-verbena-gold/20 flex items-center justify-center">
-                            <Check size={10} strokeWidth={3} className="text-verbena-gold" />
-                        </div>
-                        <span className="font-mono text-[9px] text-verbena-muted uppercase tracking-wider">
-                            Draft ready
-                        </span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                        <div className="h-5 px-2 bg-verbena-gold text-verbena-dark rounded text-[8px] font-medium flex items-center">
-                            Review
-                        </div>
-                        <div className="h-5 px-2 border border-verbena-border text-verbena-muted rounded text-[8px] font-medium flex items-center">
-                            Skip
-                        </div>
-                    </div>
-                </div>
+            {/* Floating chip: approval */}
+            <div
+                className={`absolute -right-4 bottom-0 z-20 flex items-center gap-2.5 bg-verbena-surface border border-verbena-border rounded-lg pl-2 pr-4 py-2 shadow-xl transition-all duration-500 ${
+                    stage === 'approved' ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+                }`}
+            >
+                <span className="w-8 h-8 rounded-full bg-verbena-gold text-verbena-dark font-serif flex items-center justify-center">M</span>
+                <span className="leading-tight">
+                    <span className="block text-xs text-verbena-text font-medium">Maya approved it</span>
+                    <span className="block text-[10px] text-verbena-muted">Scheduled for Tuesday</span>
+                </span>
             </div>
         </div>
     );

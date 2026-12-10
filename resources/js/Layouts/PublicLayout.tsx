@@ -3,14 +3,17 @@ import { useContactEmail } from '@/hooks/useContactEmail';
 import { PropsWithChildren, useState } from 'react';
 import ToastContainer from '@/Components/ToastContainer';
 import FlashHandler from '@/Components/FlashHandler';
+import DemoPopup from '@/Components/DemoPopup';
 import { Menu, X } from 'lucide-react';
 import { useStartLink } from '@/hooks/useStartLink';
+import { useReveal } from '@/hooks/useReveal';
 
 export default function PublicLayout({ children }: PropsWithChildren) {
     const email = useContactEmail();
     const { auth, demo } = usePage().props as any;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const start = useStartLink();
+    useReveal();
 
     const navLinks = [
         { name: 'Services', href: '/services' },
@@ -24,6 +27,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
         <div className="min-h-screen bg-verbena-bg overflow-x-hidden">
             <ToastContainer />
             <FlashHandler />
+            <DemoPopup />
 
             {/* NAVBAR */}
             <nav className="fixed top-0 left-0 right-0 z-50 bg-verbena-bg/80 backdrop-blur-lg border-b border-verbena-border/60">
