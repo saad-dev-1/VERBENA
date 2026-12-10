@@ -45,19 +45,9 @@ class Client extends Model
         return $this->hasMany(Invoice::class);
     }
 
-    public function paymentMethods(): HasMany
-    {
-        return $this->hasMany(PaymentMethod::class);
-    }
-
     public function paymentSubmissions(): HasMany
     {
         return $this->hasMany(PaymentSubmission::class);
-    }
-
-    public function defaultPaymentMethod(): HasOne
-    {
-        return $this->hasOne(PaymentMethod::class)->where('is_default', true);
     }
 
     public function supportTickets(): HasMany

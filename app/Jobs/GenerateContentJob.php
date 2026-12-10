@@ -63,8 +63,7 @@ class GenerateContentJob implements ShouldQueue
                 'error_message' => null,
             ]);
 
-            // Send email notification to the user
-                        // Send email notification — only if user enabled it
+            // Send email notification — only if user enabled it
             try {
                 $user = $client->user;
                 if ($user && $user->email && $user->wantsNotification('new_content_ready')) {
@@ -88,9 +87,10 @@ class GenerateContentJob implements ShouldQueue
                 'error' => $e->getMessage(),
             ]);
 
+            // The details are in the log; the client sees a plain note.
             $this->contentRequest->update([
                 'status' => 'in_progress',
-                'error_message' => substr($e->getMessage(), 0, 500),
+                'error_message' => 'The AI is busy right now. We will try again in a few minutes.',
             ]);
 
             // Re-throw so Laravel queues retry it

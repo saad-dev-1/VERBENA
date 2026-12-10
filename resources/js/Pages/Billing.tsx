@@ -24,15 +24,6 @@ interface Invoice {
     paid_at: string | null;
 }
 
-interface PaymentMethod {
-    id: number;
-    brand: string;
-    last_four: string;
-    exp_month: number;
-    exp_year: number;
-    holder_name: string | null;
-}
-
 interface PaymentSubmission {
     id: number;
     amount: string;
@@ -55,8 +46,12 @@ interface PaymentMethodConfig {
 interface Props {
     subscription: Subscription | null;
     invoices: Invoice[];
-    paymentMethod: PaymentMethod | null;
     unpaidCount: number;
+    usage?: {
+        plan: string | null;
+        resets_on: string;
+        types: Record<string, { used: number; limit: number }>;
+    };
     submissions: PaymentSubmission[];
     paymentMethods: Record<string, PaymentMethodConfig>;
 }
@@ -64,8 +59,8 @@ interface Props {
 export default function Billing({
     subscription,
     invoices,
-    paymentMethod,
     unpaidCount,
+    usage,
     submissions = [],
     paymentMethods = {},
 }: Props) {
@@ -106,7 +101,13 @@ export default function Billing({
 
     const handleUpgrade = (planKey: string) => {
         if (!canManage) return;
-        if (!confirm(`Change plan to ${planKey.charAt(0).toUpperCase() + planKey.slice(1)}?`)) return;
+        const target = plans.find((p) => p.key === planKey);
+        const name = target?.name ?? planKey;
+        const isUpgrade = !!target && !!subscription && target.price > subscription.price;
+        const message = isUpgrade
+            ? `Upgrade to ${name}? We will create an invoice for the ${target!.price - subscription!.price} difference. Your plan switches once the payment is approved.`
+            : `Switch to ${name}? The new price applies from your next invoice.`;
+        if (!confirm(message)) return;
         setProcessing(true);
         router.post('/billing/upgrade', { plan: planKey }, {
             preserveScroll: true,
@@ -244,6 +245,31 @@ export default function Billing({
                             </div>
                         </div>
                     </div>
+
+                    {usage && (
+                        <div className="bg-verbena-surface border border-verbena-border rounded-lg p-5 md:p-6 mb-6 md:mb-8">
+                            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                                <div className="font-mono text-xs uppercase tracking-widest text-verbena-muted">This month's content</div>
+                                <div className="text-xs text-verbena-muted">Resets {formatDate(usage.resets_on)}</div>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                {Object.entries(usage.types).map(([type, u]) => {
+                                    const pct = u.limit > 0 ? Math.min(100, Math.round((u.used / u.limit) * 100)) : 0;
+                                    return (
+                                        <div key={type}>
+                                            <div className="flex justify-between text-sm mb-1.5">
+                                                <span className="text-verbena-text capitalize">{type === 'social' ? 'Social posts' : type === 'email' ? 'Emails' : 'Blog posts'}</span>
+                                                <span className="text-verbena-muted">{u.limit === 0 ? 'Not in plan' : `${u.used} / ${u.limit}`}</span>
+                                            </div>
+                                            <div className="h-1.5 rounded-full bg-verbena-border overflow-hidden">
+                                                <div className={`h-full rounded-full ${pct >= 100 ? 'bg-red-500' : 'bg-verbena-gold'}`} style={{ width: `${pct}%` }} />
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
 
                     {/* Upgrade Modal */}
                     {showUpgrade && canManage && (

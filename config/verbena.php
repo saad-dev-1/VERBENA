@@ -89,4 +89,32 @@ return [
         'proof_mimes' => 'jpg,jpeg,png,pdf,webp',
     ],
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | Plans
+    |--------------------------------------------------------------------------
+    |
+    | Monthly price (USD) and how many pieces of each type a client may
+    | generate per calendar month. The Pricing page shows the same numbers.
+    |
+    */
+
+    'plans' => [
+        'starter' => ['price' => 400, 'limits' => ['blog' => 2, 'social' => 10, 'email' => 0]],
+        'growth' => ['price' => 800, 'limits' => ['blog' => 4, 'social' => 20, 'email' => 2]],
+        'premium' => ['price' => 1500, 'limits' => ['blog' => 8, 'social' => 40, 'email' => 4]],
+    ],
+
+    /*
+    | Uploads need a lasting disk. Serverless hosts (Vercel) do not have
+    | one, so uploads are switched off there unless set explicitly.
+    */
+    'uploads_enabled' => env('UPLOADS_ENABLED', ! env('VERCEL')),
+
+    /*
+    | One-click, read-only demo accounts for portfolio visitors.
+    */
+    'demo_enabled' => env('DEMO_ENABLED', false),
+
 ];

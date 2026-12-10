@@ -17,6 +17,7 @@ use App\Models\SupportTicket;
 use App\Models\Testimonial;
 use App\Models\TicketReply;
 use App\Models\User;
+use App\Support\PrivateFiles;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -431,7 +432,7 @@ class AdminController extends Controller
         if ($request->hasFile('attachment')) {
             $file = $request->file('attachment');
             $attachmentName = $file->getClientOriginalName();
-            $attachmentPath = $file->store('ticket-attachments/' . $ticket->id, 'public');
+            $attachmentPath = PrivateFiles::store($file, 'ticket-attachments/' . $ticket->id, 'attachment');
         }
 
         $isInternal = (bool) ($validated['is_internal'] ?? false);
@@ -633,6 +634,9 @@ class AdminController extends Controller
                 'status' => 'paid',
                 'paid_at' => now(),
             ]);
+
+            // An upgrade invoice switches the plan once it is paid.
+            $submission->invoice->applyPaidUpgrade();
 
             // Referral commission
             app(\App\Services\ReferralService::class)

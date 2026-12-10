@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Client;
 use App\Models\ContentPiece;
 use App\Models\Invoice;
-use App\Models\PaymentMethod;
 use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -38,17 +37,6 @@ class ClientSeeder extends Seeder
             'status' => 'active',
             'starts_at' => now()->subMonths(3),
             'renews_at' => now()->addMonth(),
-        ]);
-
-        // Default payment method
-        PaymentMethod::create([
-            'client_id' => $client->id,
-            'brand' => 'visa',
-            'last_four' => '4242',
-            'exp_month' => 12,
-            'exp_year' => 2028,
-            'holder_name' => $user->name,
-            'is_default' => true,
         ]);
 
         // Sample invoices (last 4 months, all paid)

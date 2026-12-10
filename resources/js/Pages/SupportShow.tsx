@@ -208,7 +208,7 @@ export default function SupportShow({ ticket }: Props) {
 
                                 {reply.attachment_path && (
                                     <a
-                                        href={`/storage/${reply.attachment_path}`}
+                                        href={`/files/ticket-attachments/${reply.id}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 mt-3 px-3 py-2 bg-verbena-bg border border-verbena-border rounded-md text-xs text-verbena-text hover:border-verbena-gold transition"

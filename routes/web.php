@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FileController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\BlogPostController;
@@ -307,17 +308,7 @@ Route::middleware(['auth', 'client.access'])->group(function () {
     // Content — Create (permission)
     // ----------------------------------------
     Route::middleware('client.permission:create_content')->group(function () {
-        Route::get('/content/create', function () {
-            /** @var \App\Models\User $user */
-            $user = Auth::user();
-            $client = $user->client();
-
-            if (!$client || !$user->canCreateContent($client)) {
-                abort(403, 'You do not have permission to create content.');
-            }
-
-            return Inertia::render('ContentCreate');
-        })->name('content.create');
+        Route::get('/content/create', [ContentGenerationController::class, 'create'])->name('content.create');
 
         Route::post('/content/generate', [ContentGenerationController::class, 'store'])
             ->middleware('throttle:ai-generation')
@@ -488,42 +479,12 @@ Route::middleware(['auth', 'client.access'])->group(function () {
     // Billing
     // ----------------------------------------
     Route::middleware('client.permission:manage_billing')->group(function () {
-        Route::get('/billing', function () {
-            /** @var \App\Models\User $user */
-            $user = Auth::user();
-            $client = $user->client();
-
-            if (!$client || !$user->canManageBilling($client)) {
-                abort(403, 'You do not have permission to view billing.');
-            }
-
-            $subscription = $client->subscription()->whereIn('status', ['active', 'cancelled'])->latest()->first();
-            $invoices = Invoice::where('client_id', $client->id)->latest('issued_at')->take(12)->get();
-            $paymentMethod = $client->paymentMethods()->where('is_default', true)->first();
-            $unpaidCount = Invoice::where('client_id', $client->id)->where('status', '!=', 'paid')->count();
-
-            $submissions = PaymentSubmission::where('client_id', $client->id)
-                ->with('invoice:id,invoice_number')
-                ->latest()
-                ->take(20)
-                ->get();
-
-            return Inertia::render('Billing', [
-                'subscription' => $subscription,
-                'invoices' => $invoices,
-                'paymentMethod' => $paymentMethod,
-                'unpaidCount' => $unpaidCount,
-                'submissions' => $submissions,
-                'paymentMethods' => config('verbena.payment.methods'),
-            ]);
-        })->name('billing');
+        Route::get('/billing', [BillingController::class, 'index'])->name('billing');
 
         Route::post('/billing/upgrade', [SubscriptionController::class, 'upgrade'])->name('billing.upgrade');
         Route::post('/billing/cancel', [SubscriptionController::class, 'cancel'])->name('billing.cancel');
         Route::post('/billing/resume', [SubscriptionController::class, 'resume'])->name('billing.resume');
-        Route::post('/billing/payment-method', [BillingController::class, 'updatePaymentMethod'])->name('billing.paymentMethod.update');
         Route::get('/billing/invoices/{invoice}/download', [BillingController::class, 'downloadInvoice'])->name('billing.invoice.download');
-        Route::post('/billing/invoices/{invoice}/pay', [BillingController::class, 'payInvoice'])->name('billing.invoice.pay');
 
         Route::post('/billing/payment-submissions', [PaymentSubmissionController::class, 'store'])->name('billing.payment-submissions.store');
         Route::get('/billing/payment-submissions', [PaymentSubmissionController::class, 'index'])->name('billing.payment-submissions.index');
@@ -584,6 +545,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Private client documents: the controller checks who may see each one.
+    Route::get('/files/payment-proofs/{submission}', [FileController::class, 'paymentProof'])->name('files.paymentProof');
+    Route::get('/files/style-guide/{client?}', [FileController::class, 'styleGuide'])->name('files.styleGuide');
+    Route::get('/files/ticket-attachments/{reply}', [FileController::class, 'ticketAttachment'])->name('files.ticketAttachment');
 });
 
 // ============================================

@@ -3,50 +3,40 @@
 namespace App\Http\Controllers;
 
 use App\Models\Invoice;
-use App\Models\PaymentMethod;
-use Illuminate\Http\Request;
+use App\Models\PaymentSubmission;
+use App\Services\PlanUsage;
 use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
 
+/**
+ * Billing is invoice-based: the client pays by bank transfer, JazzCash,
+ * Easypaisa, Payoneer or Wise, submits proof, and an admin approves it.
+ * Nothing here marks an invoice paid on its own.
+ */
 class BillingController extends Controller
 {
-    /**
-     * Update / replace payment method (simulated — no real card processing).
-     */
-    public function updatePaymentMethod(Request $request)
+    public function index(PlanUsage $usage)
     {
-        $validated = $request->validate([
-            'brand' => 'required|in:visa,mastercard,amex',
-            'last_four' => 'required|digits:4',
-            'exp_month' => 'required|integer|between:1,12',
-            'exp_year' => 'required|integer|min:' . date('Y'),
-            'holder_name' => 'nullable|string|max:255',
-        ]);
-
         /** @var \App\Models\User $user */
         $user = Auth::user();
         $client = $user->client();
 
-        if (!$client) {
-            return back()->withErrors(['error' => 'Client not found.']);
+        if (!$client || !$user->canManageBilling($client)) {
+            abort(403, 'You do not have permission to view billing.');
         }
 
-        if (!$user->canManageBilling($client)) {
-            abort(403, 'You do not have permission to manage billing.');
-        }
-
-        PaymentMethod::where('client_id', $client->id)->update(['is_default' => false]);
-
-        PaymentMethod::create([
-            'client_id' => $client->id,
-            'brand' => $validated['brand'],
-            'last_four' => $validated['last_four'],
-            'exp_month' => $validated['exp_month'],
-            'exp_year' => $validated['exp_year'],
-            'holder_name' => $validated['holder_name'] ?? null,
-            'is_default' => true,
+        return Inertia::render('Billing', [
+            'subscription' => $client->subscription()->whereIn('status', ['active', 'cancelled'])->latest()->first(),
+            'invoices' => Invoice::where('client_id', $client->id)->latest('issued_at')->take(12)->get(),
+            'unpaidCount' => Invoice::where('client_id', $client->id)->where('status', '!=', 'paid')->count(),
+            'submissions' => PaymentSubmission::where('client_id', $client->id)
+                ->with('invoice:id,invoice_number')
+                ->latest()
+                ->take(20)
+                ->get(),
+            'paymentMethods' => config('verbena.payment.methods'),
+            'usage' => $usage->summary($client),
         ]);
-
-        return back()->with('success', 'Payment method updated.');
     }
 
     /**
@@ -71,34 +61,5 @@ class BillingController extends Controller
             'client' => $client,
             'user' => $user,
         ]);
-    }
-
-    /**
-     * Mark invoice as paid (simulated).
-     */
-    public function payInvoice(Invoice $invoice)
-    {
-        /** @var \App\Models\User $user */
-        $user = Auth::user();
-        $client = $user->client();
-
-        if (!$client || $invoice->client_id !== $client->id) {
-            abort(403);
-        }
-
-        if (!$user->canManageBilling($client)) {
-            abort(403, 'You do not have permission to pay invoices.');
-        }
-
-        if ($invoice->status === 'paid') {
-            return back()->with('success', 'Invoice already paid.');
-        }
-
-        $invoice->update([
-            'status' => 'paid',
-            'paid_at' => now(),
-        ]);
-
-        return back()->with('success', 'Payment successful!');
     }
 }

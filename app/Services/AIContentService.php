@@ -5,129 +5,151 @@ namespace App\Services;
 use App\Models\Client;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
+/**
+ * Writes content with Google Gemini.
+ *
+ * Each call tries the configured models once, in order, and moves on when
+ * one is busy or missing. Waiting and retrying later is left to the queued
+ * job (GenerateContentJob), so a request never sleeps here.
+ */
 class AIContentService
 {
-    protected string $apiKey;
-    protected string $model;
     protected string $baseUrl = 'https://generativelanguage.googleapis.com/v1beta';
 
-    public function __construct()
-    {
-        $this->apiKey = config('services.gemini.key');
-        $this->model = config('services.gemini.model', 'gemini-3.8-flash');
-    }
+    /** Text style guides longer than this are cut, to keep prompts small. */
+    protected const STYLE_GUIDE_TEXT_LIMIT = 20000;
 
     public function generate(Client $client, array $request): array
     {
-        $prompt = $this->buildPrompt($client, $request);
-
-                $models = [
-            'gemini-3.8-flash',
-            'gemini-3.5-flash',
-            'gemini-3.8-flash-lite',
-        ];
-        $lastError = null;
-        $attempt = 0;
-
-        foreach (array_unique($models) as $model) {
-            for ($retry = 0; $retry < 2; $retry++) {
-                $attempt++;
-
-                try {
-                                       if ($retry > 0) {
-                        sleep($retry);
-                    }
-
-                    Log::info("Attempt #{$attempt}: Gemini {$model} (retry {$retry})");
-
-                    $response = Http::timeout(120)->post(
-                        "{$this->baseUrl}/models/{$model}:generateContent?key={$this->apiKey}",
-                        [
-                            'system_instruction' => [
-                                'parts' => [['text' => $this->systemPrompt()]],
-                            ],
-                            'contents' => [
-                                ['parts' => [['text' => $prompt]]],
-                            ],
-                            'generationConfig' => [
-                                'temperature' => 0.7,
-                                'maxOutputTokens' => 8000,
-                            ],
-                        ]
-                    );
-
-                                        if ($response->status() === 429) {
-                        Log::warning("Rate limit on {$model}, waiting 3s");
-                        sleep(3);
-                        $lastError = 'Rate limited';
-                        continue;
-                    }
-
-                    if (in_array($response->status(), [503, 500, 502, 504])) {
-                        Log::warning("Server error {$response->status()} on {$model}");
-                        $lastError = "Server unavailable ({$response->status()})";
-                        continue;
-                    }
-
-                    if ($response->status() === 404) {
-                        Log::warning("Model {$model} not found, skipping");
-                        $lastError = "Model not found";
-                        break;
-                    }
-
-                    if (!$response->successful()) {
-                        $lastError = $response->body();
-                        Log::error('Gemini API error', [
-                            'model' => $model,
-                            'status' => $response->status(),
-                            'body' => substr($response->body(), 0, 500),
-                        ]);
-                        continue;
-                    }
-
-                    $data = $response->json();
-                    $content = $data['candidates'][0]['content']['parts'][0]['text'] ?? '';
-                    $tokensUsed = $data['usageMetadata']['totalTokenCount'] ?? 0;
-
-                    if (empty($content)) {
-                        $lastError = 'Empty content';
-                        continue;
-                    }
-
-                    $title = $request['title'];
-                    $body = $content;
-
-                    if (preg_match('/^#\s+(.+)$/m', $content, $matches)) {
-                        $title = trim($matches[1]);
-                        $body = preg_replace('/^#\s+.+\n+/', '', $content, 1);
-                    }
-
-                    Log::info("✅ Success with {$model} on attempt #{$attempt}");
-
-                    return [
-                        'title' => $title,
-                        'body' => trim($body),
-                        'word_count' => str_word_count(strip_tags($body)),
-                        'ai_model' => $model,
-                        'tokens_used' => $tokensUsed,
-                    ];
-                } catch (\Exception $e) {
-                    Log::warning("Exception on {$model}: {$e->getMessage()}");
-                    $lastError = $e->getMessage();
-                    continue;
-                }
-            }
+        $key = (string) config('services.gemini.key');
+        if ($key === '') {
+            throw new RuntimeException('GEMINI_API_KEY is not set.');
         }
 
-        throw new \Exception(
-            'All AI models are currently overloaded. Please try again in a few minutes. Details: ' . $lastError
-        );
+        $payload = [
+            'system_instruction' => ['parts' => [['text' => $this->systemPrompt()]]],
+            'contents' => [['parts' => $this->parts($client, $request)]],
+            'generationConfig' => ['temperature' => 0.7, 'maxOutputTokens' => 8000],
+        ];
+
+        $failures = [];
+
+        foreach ($this->models() as $model) {
+            try {
+                $response = Http::withHeaders(['x-goog-api-key' => $key])
+                    ->timeout((int) config('services.gemini.timeout', 60))
+                    ->post("{$this->baseUrl}/models/{$model}:generateContent", $payload);
+            } catch (\Throwable $e) {
+                $failures[] = "{$model}: ".class_basename($e);
+                Log::warning('Gemini request failed', ['model' => $model, 'error' => $e->getMessage()]);
+
+                continue;
+            }
+
+            if (! $response->successful()) {
+                $failures[] = "{$model}: HTTP {$response->status()}";
+                Log::warning('Gemini returned an error', [
+                    'model' => $model,
+                    'status' => $response->status(),
+                    'body' => substr($response->body(), 0, 500),
+                ]);
+
+                continue;
+            }
+
+            $text = (string) data_get($response->json(), 'candidates.0.content.parts.0.text', '');
+            if (trim($text) === '') {
+                $failures[] = "{$model}: empty reply";
+
+                continue;
+            }
+
+            return $this->result($text, $request['title'] ?? '', $model, (int) data_get($response->json(), 'usageMetadata.totalTokenCount', 0));
+        }
+
+        // Logged for us; the job shows the client a plain message instead.
+        throw new RuntimeException('No Gemini model could write this piece ('.implode('; ', $failures).').');
+    }
+
+    /** @return list<string> */
+    protected function models(): array
+    {
+        $models = config('services.gemini.models') ?: [config('services.gemini.model', 'gemini-3.8-flash')];
+
+        return array_values(array_unique(array_filter(array_map('trim', (array) $models))));
+    }
+
+    protected function result(string $content, string $fallbackTitle, string $model, int $tokens): array
+    {
+        $title = $fallbackTitle;
+        $body = $content;
+
+        if (preg_match('/^#\s+(.+)$/m', $content, $m)) {
+            $title = trim($m[1]);
+            $body = preg_replace('/^#\s+.+\n+/m', '', $content, 1);
+        }
+
+        return [
+            'title' => $title,
+            'body' => trim($body),
+            'word_count' => str_word_count(strip_tags($body)),
+            'ai_model' => $model,
+            'tokens_used' => $tokens,
+        ];
+    }
+
+    /**
+     * The request text, plus the client's style guide when there is one:
+     * a PDF goes to the model as a document, a text file as text.
+     */
+    protected function parts(Client $client, array $request): array
+    {
+        $guide = $this->styleGuide($client);
+        $parts = [['text' => $this->buildPrompt($client, $request, $guide !== null)]];
+
+        if ($guide) {
+            $parts[] = $guide;
+        }
+
+        return $parts;
+    }
+
+    protected function styleGuide(Client $client): ?array
+    {
+        $path = $client->style_guide_path;
+        if (! $path) {
+            return null;
+        }
+
+        foreach (['local', 'public'] as $disk) {
+            if (! Storage::disk($disk)->exists($path)) {
+                continue;
+            }
+
+            $contents = Storage::disk($disk)->get($path);
+            $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+
+            if ($extension === 'pdf') {
+                return ['inline_data' => ['mime_type' => 'application/pdf', 'data' => base64_encode($contents)]];
+            }
+
+            if (in_array($extension, ['txt', 'md'], true)) {
+                return ['text' => "BRAND STYLE GUIDE (follow it):\n".mb_substr($contents, 0, self::STYLE_GUIDE_TEXT_LIMIT)];
+            }
+
+            // Older .doc/.docx uploads cannot be read by the model.
+            return null;
+        }
+
+        return null;
     }
 
     protected function systemPrompt(): string
     {
-        return <<<PROMPT
+        return <<<'PROMPT'
 You are a professional content writer for Verbena, an AI-native content studio.
 
 Your job:
@@ -143,19 +165,17 @@ Formatting rules:
 - Use ## for main sections
 - Use ### for subsections
 - Use bullet points and numbered lists
+- Use plain Markdown only, never HTML
 - Include a strong conclusion
 
 Write like a human expert, not a chatbot.
 PROMPT;
     }
 
-    protected function buildPrompt(Client $client, array $request): string
+    protected function buildPrompt(Client $client, array $request, bool $hasStyleGuide = false): string
     {
         $type = $request['type'] ?? 'blog';
-        $title = $request['title'] ?? '';
-        $topic = $request['topic'] ?? '';
-        $keywords = $request['keywords'] ?? '';
-        $notes = $request['notes'] ?? '';
+        $tone = $client->brand_tone ?: 'Professional';
 
         $wordTarget = match ($type) {
             'blog' => '1000-1500 words',
@@ -164,50 +184,49 @@ PROMPT;
             default => '1000 words',
         };
 
-        $prompt = "Write a {$type} for the following client:\n\n";
-        $prompt .= "CLIENT INFO:\n";
-        $prompt .= "- Company: {$client->company_name}\n";
-        $prompt .= "- Industry: " . ($client->industry ?? 'General') . "\n";
-        $prompt .= "- Brand Tone: " . ($client->brand_tone ?? 'Professional') . "\n";
+        $lines = [
+            "Write a {$type} for the following client:",
+            '',
+            'CLIENT INFO:',
+            "- Company: {$client->company_name}",
+            '- Industry: '.($client->industry ?: 'General'),
+            "- Brand Tone: {$tone}",
+        ];
 
         if ($client->company_description) {
-            $prompt .= "- About: {$client->company_description}\n";
+            $lines[] = "- About: {$client->company_description}";
         }
         if ($client->brand_keywords) {
-            $prompt .= "- Brand Keywords: {$client->brand_keywords}\n";
+            $lines[] = "- Brand Keywords: {$client->brand_keywords}";
         }
         if ($client->brand_avoid_words) {
-            $prompt .= "- Avoid Words: {$client->brand_avoid_words}\n";
+            $lines[] = "- Avoid Words: {$client->brand_avoid_words}";
         }
-        if ($client->brand_colors && count($client->brand_colors) > 0) {
-            $prompt .= "- Brand Colors: " . implode(', ', $client->brand_colors) . "\n";
-        }
-        if ($client->hasLogo()) {
-            $prompt .= "- Brand has custom logo uploaded\n";
-        }
-        if ($client->hasStyleGuide()) {
-            $prompt .= "- Follow uploaded style guide for tone and formatting\n";
+        if ($hasStyleGuide) {
+            $lines[] = "- The client's brand style guide is attached. Follow its voice and formatting rules.";
         }
 
-        $prompt .= "\nCONTENT REQUEST:\n";
-        $prompt .= "- Type: {$type}\n";
-        $prompt .= "- Working Title: {$title}\n";
-        $prompt .= "- Topic/Angle: {$topic}\n";
+        $lines[] = '';
+        $lines[] = 'CONTENT REQUEST:';
+        $lines[] = "- Type: {$type}";
+        $lines[] = '- Working Title: '.($request['title'] ?? '');
+        $lines[] = '- Topic/Angle: '.($request['topic'] ?? '');
 
-        if ($keywords) {
-            $prompt .= "- Target Keywords: {$keywords}\n";
+        if (! empty($request['keywords'])) {
+            $lines[] = "- Target Keywords: {$request['keywords']}";
         }
-        if ($notes) {
-            $prompt .= "- Additional Notes: {$notes}\n";
+        if (! empty($request['notes'])) {
+            $lines[] = "- Additional Notes: {$request['notes']}";
         }
 
-        $prompt .= "\nREQUIREMENTS:\n";
-        $prompt .= "- Target length: {$wordTarget}\n";
-        $prompt .= "- Start with a # H1 title\n";
-        $prompt .= "- Use ## for main sections\n";
-        $prompt .= "- Write in {$client->brand_tone} tone\n";
-        $prompt .= "- Include the target keywords naturally\n";
+        $lines[] = '';
+        $lines[] = 'REQUIREMENTS:';
+        $lines[] = "- Target length: {$wordTarget}";
+        $lines[] = '- Start with a # H1 title';
+        $lines[] = '- Use ## for main sections';
+        $lines[] = "- Write in a {$tone} tone";
+        $lines[] = '- Include the target keywords naturally';
 
-        return $prompt;
+        return implode("\n", $lines)."\n";
     }
 }

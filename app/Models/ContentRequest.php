@@ -10,7 +10,11 @@ class ContentRequest extends Model
     protected $fillable = [
         'client_id', 'type', 'title', 'topic',
         'keywords', 'notes', 'priority', 'status',
-        'content_piece_id', 'error_message',
+        'content_piece_id', 'error_message', 'is_ai_generated',
+    ];
+
+    protected $casts = [
+        'is_ai_generated' => 'boolean',
     ];
 
     public function client(): BelongsTo

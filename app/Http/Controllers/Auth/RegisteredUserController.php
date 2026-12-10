@@ -65,7 +65,7 @@ class RegisteredUserController extends Controller
         Subscription::create([
             'client_id' => $client->id,
             'plan' => 'starter',
-            'price' => 400,
+            'price' => (int) config('verbena.plans.starter.price'),
             'status' => 'active',
             'starts_at' => now(),
             'renews_at' => now()->addMonth(),
@@ -74,8 +74,8 @@ class RegisteredUserController extends Controller
         // Auto-create first Invoice
         Invoice::create([
             'client_id' => $client->id,
-            'invoice_number' => 'INV-' . now()->format('Y-m') . '-' . str_pad((string) $client->id, 3, '0', STR_PAD_LEFT),
-            'amount' => 400,
+            'invoice_number' => Invoice::newNumber($client->id),
+            'amount' => (int) config('verbena.plans.starter.price'),
             'status' => 'unpaid',
             'issued_at' => now(),
         ]);

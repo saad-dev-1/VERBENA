@@ -148,7 +148,7 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
                                                 <div className="text-gray-500">Proof</div>
                                                 {s.proof_path ? (
                                                     <a
-                                                        href={`/storage/${s.proof_path}`}
+                                                        href={`/files/payment-proofs/${s.id}`}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         className="text-red-600 hover:text-red-700 inline-flex items-center gap-1"

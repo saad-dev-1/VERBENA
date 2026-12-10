@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import MarkdownBody from '@/Components/MarkdownBody';
 
 interface ContentPiece {
     id: number;
@@ -27,66 +28,7 @@ export default function PublicContent({ content }: Props) {
     const renderBody = (body: string | null) => {
         if (!body) return <p className="text-verbena-muted italic">Content coming soon.</p>;
 
-        const parts: { type: 'text' | 'code'; content: string }[] = [];
-        const codeBlockRegex = /```([\s\S]*?)```/g;
-        let lastIndex = 0;
-        let match;
-
-        while ((match = codeBlockRegex.exec(body)) !== null) {
-            if (match.index > lastIndex) {
-                parts.push({ type: 'text', content: body.slice(lastIndex, match.index) });
-            }
-            parts.push({ type: 'code', content: match[1].trim() });
-            lastIndex = match.index + match[0].length;
-        }
-        if (lastIndex < body.length) {
-            parts.push({ type: 'text', content: body.slice(lastIndex) });
-        }
-
-        return parts.map((part, partIdx) => {
-            if (part.type === 'code') {
-                return (
-                    <pre key={partIdx} className="bg-verbena-dark text-verbena-cream p-3 md:p-4 rounded overflow-x-auto my-5 md:my-6 text-xs font-mono leading-relaxed">
-                        {part.content}
-                    </pre>
-                );
-            }
-
-            return part.content.split('\n\n').map((para, i) => {
-                const key = `${partIdx}-${i}`;
-                if (para.startsWith('### ')) {
-                    return <h3 key={key} className="font-serif text-lg md:text-xl text-verbena-text mt-6 md:mt-8 mb-3">{para.replace('### ', '')}</h3>;
-                }
-                if (para.startsWith('## ')) {
-                    return <h2 key={key} className="font-serif text-2xl md:text-3xl text-verbena-text mt-8 md:mt-10 mb-3 md:mb-4 leading-tight">{para.replace('## ', '')}</h2>;
-                }
-                if (para.trim() === '---') {
-                    return <hr key={key} className="my-8 md:my-10 border-verbena-border" />;
-                }
-                if (para.match(/^\d\./m) || para.match(/^[-*]\s/m)) {
-                    return (
-                        <ul key={key} className="space-y-2 my-4 md:my-5 list-none">
-                            {para.split('\n').map((line, j) => {
-                                const cleaned = line.replace(/^\d\.\s*/, '').replace(/^[-*]\s*/, '').trim();
-                                if (!cleaned) return null;
-                                return (
-                                    <li
-                                        key={j}
-                                        className="text-verbena-text pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-verbena-gold text-base md:text-lg"
-                                        dangerouslySetInnerHTML={{ __html: cleaned.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}
-                                    />
-                                );
-                            })}
-                        </ul>
-                    );
-                }
-                return (
-                    <p key={key} className="text-verbena-text mb-4 md:mb-5 leading-relaxed text-base md:text-lg">
-                        {para.replace(/\*\*(.*?)\*\*/g, '$1')}
-                    </p>
-                );
-            });
-        });
+        return <MarkdownBody body={body} size="lg" />;
     };
 
     return (

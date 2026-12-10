@@ -162,7 +162,7 @@ export default function AdminTicketShow({ ticket }: Props) {
 
                                     {reply.attachment_path && (
                                         <a
-                                            href={`/storage/${reply.attachment_path}`}
+                                            href={`/files/ticket-attachments/${reply.id}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="inline-flex items-center gap-2 mt-3 px-3 py-2 bg-white border border-gray-200 rounded-md text-xs text-gray-900 hover:border-red-400 transition"

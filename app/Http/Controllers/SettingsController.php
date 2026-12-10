@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\User;
+use App\Support\PrivateFiles;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -114,8 +115,11 @@ class SettingsController extends Controller
     public function uploadLogo(Request $request)
     {
         $request->validate([
-            'logo' => 'required|file|max:5120|mimes:png,jpg,jpeg,svg,webp',
+            // No SVG: an SVG can carry script, and logos are served publicly.
+            'logo' => 'required|file|max:5120|mimes:png,jpg,jpeg,webp',
         ]);
+
+        PrivateFiles::ensureUploadsEnabled('logo');
 
         /** @var User $user */
         $user = Auth::user();
@@ -166,7 +170,8 @@ class SettingsController extends Controller
     public function uploadStyleGuide(Request $request)
     {
         $request->validate([
-            'style_guide' => 'required|file|max:10240|mimes:pdf,doc,docx,txt',
+            // PDF and plain text only: these are the formats the AI writer can read.
+            'style_guide' => 'required|file|max:10240|mimes:pdf,txt,md',
         ]);
 
         /** @var User $user */
@@ -181,11 +186,9 @@ class SettingsController extends Controller
             abort(403, 'You do not have permission to update brand assets.');
         }
 
-        if ($client->style_guide_path && Storage::disk('public')->exists($client->style_guide_path)) {
-            Storage::disk('public')->delete($client->style_guide_path);
-        }
+        $path = PrivateFiles::store($request->file('style_guide'), 'brand-assets/' . $client->id . '/style-guide', 'style_guide');
 
-        $path = $request->file('style_guide')->store('brand-assets/' . $client->id . '/style-guide', 'public');
+        PrivateFiles::delete($client->style_guide_path);
 
         $client->update(['style_guide_path' => $path]);
 
@@ -206,9 +209,7 @@ class SettingsController extends Controller
             abort(403, 'You do not have permission to update brand assets.');
         }
 
-        if ($client->style_guide_path && Storage::disk('public')->exists($client->style_guide_path)) {
-            Storage::disk('public')->delete($client->style_guide_path);
-        }
+        PrivateFiles::delete($client->style_guide_path);
 
         $client->update(['style_guide_path' => null]);
 

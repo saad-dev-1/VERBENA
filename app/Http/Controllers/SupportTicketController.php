@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\SupportTicket;
 use App\Models\TicketReply;
+use App\Support\PrivateFiles;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -111,7 +112,7 @@ class SupportTicketController extends Controller
         if ($request->hasFile('attachment')) {
             $file = $request->file('attachment');
             $attachmentName = $file->getClientOriginalName();
-            $attachmentPath = $file->store('ticket-attachments/' . $ticket->id, 'public');
+            $attachmentPath = PrivateFiles::store($file, 'ticket-attachments/' . $ticket->id, 'attachment');
         }
 
         TicketReply::create([

@@ -1,4 +1,5 @@
 import SEO from '@/Components/SEO';
+import MarkdownBody from '@/Components/MarkdownBody';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Link } from '@inertiajs/react';
 
@@ -25,51 +26,7 @@ export default function BlogShow({ post }: Props) {
         });
     };
 
-    const renderBody = (body: string) => {
-        return body.split('\n\n').map((para, i) => {
-            if (para.startsWith('### ')) {
-                return (
-                    <h3 key={i} className="font-serif text-lg md:text-xl text-verbena-text mt-6 md:mt-8 mb-3">
-                        {para.replace('### ', '')}
-                    </h3>
-                );
-            }
-            if (para.startsWith('## ')) {
-                return (
-                    <h2 key={i} className="font-serif text-2xl md:text-3xl text-verbena-text mt-8 md:mt-10 mb-3 md:mb-4 leading-tight">
-                        {para.replace('## ', '')}
-                    </h2>
-                );
-            }
-            if (para.trim() === '---') {
-                return <hr key={i} className="my-8 md:my-10 border-verbena-border" />;
-            }
-            if (para.match(/^\d\./m) || para.match(/^[-*]\s/m)) {
-                return (
-                    <ul key={i} className="space-y-2 my-4 md:my-5 list-none">
-                        {para.split('\n').map((line, j) => {
-                            const cleaned = line.replace(/^\d\.\s*/, '').replace(/^[-*]\s*/, '').trim();
-                            if (!cleaned) return null;
-                            return (
-                                <li
-                                    key={j}
-                                    className="text-verbena-text pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-verbena-gold text-base md:text-lg"
-                                    dangerouslySetInnerHTML={{
-                                        __html: cleaned.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'),
-                                    }}
-                                />
-                            );
-                        })}
-                    </ul>
-                );
-            }
-            return (
-                <p key={i} className="text-verbena-text mb-4 md:mb-5 leading-relaxed text-base md:text-lg">
-                    {para.replace(/\*\*(.*?)\*\*/g, '$1')}
-                </p>
-            );
-        });
-    };
+    const renderBody = (body: string) => <MarkdownBody body={body} size="lg" />;
 
     return (
         <PublicLayout>

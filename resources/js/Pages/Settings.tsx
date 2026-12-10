@@ -383,7 +383,7 @@ export default function Settings({ client, notificationPreferences }: Props) {
                             {/* Logo */}
                             <div className="mt-8 pt-8 border-t border-verbena-border">
                                 <h4 className="font-serif text-lg text-verbena-text mb-1">Brand Logo</h4>
-                                <p className="text-xs text-verbena-muted mb-4">Upload your logo. PNG, JPG, SVG, WebP. Max 5 MB.</p>
+                                <p className="text-xs text-verbena-muted mb-4">Upload your logo. PNG, JPG or WebP. Max 5 MB.</p>
 
                                 {client?.logo_path ? (
                                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 bg-verbena-cream border border-verbena-border rounded-md">
@@ -415,12 +415,12 @@ export default function Settings({ client, notificationPreferences }: Props) {
                                             <div className="text-sm text-verbena-text font-medium">
                                                 {logoForm.data.logo ? logoForm.data.logo.name : 'Upload your logo'}
                                             </div>
-                                            <div className="text-xs text-verbena-muted">PNG · JPG · SVG · WebP</div>
+                                            <div className="text-xs text-verbena-muted">PNG · JPG · WebP</div>
                                             <input
                                                 type="file"
                                                 onChange={(e) => logoForm.setData('logo', e.target.files?.[0] || null)}
                                                 className="hidden"
-                                                accept=".png,.jpg,.jpeg,.svg,.webp"
+                                                accept=".png,.jpg,.jpeg,.webp"
                                             />
                                         </label>
                                         {logoForm.data.logo && (
@@ -441,7 +441,7 @@ export default function Settings({ client, notificationPreferences }: Props) {
                             {/* Style Guide */}
                             <div className="mt-8 pt-8 border-t border-verbena-border">
                                 <h4 className="font-serif text-lg text-verbena-text mb-1">Style Guide</h4>
-                                <p className="text-xs text-verbena-muted mb-4">Upload your brand style guide (PDF, DOC). Max 10 MB.</p>
+                                <p className="text-xs text-verbena-muted mb-4">Upload your brand style guide (PDF or plain text). The AI writer reads it for every piece. Max 10 MB.</p>
 
                                 {client?.style_guide_path ? (
                                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 bg-verbena-cream border border-verbena-border rounded-md">
@@ -451,7 +451,7 @@ export default function Settings({ client, notificationPreferences }: Props) {
                                         <div className="flex-1 min-w-0">
                                             <div className="text-sm font-medium text-verbena-text">Style guide uploaded</div>
                                             <a
-                                                href={`/storage/${client.style_guide_path}`}
+                                                href="/files/style-guide"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="text-xs text-verbena-gold hover:text-verbena-gold-dark"
@@ -480,12 +480,12 @@ export default function Settings({ client, notificationPreferences }: Props) {
                                             <div className="text-sm text-verbena-text font-medium">
                                                 {styleGuideForm.data.style_guide ? styleGuideForm.data.style_guide.name : 'Upload style guide'}
                                             </div>
-                                            <div className="text-xs text-verbena-muted">PDF · DOC · DOCX · TXT</div>
+                                            <div className="text-xs text-verbena-muted">PDF · TXT · MD</div>
                                             <input
                                                 type="file"
                                                 onChange={(e) => styleGuideForm.setData('style_guide', e.target.files?.[0] || null)}
                                                 className="hidden"
-                                                accept=".pdf,.doc,.docx,.txt"
+                                                accept=".pdf,.txt,.md"
                                             />
                                         </label>
                                         {styleGuideForm.data.style_guide && (

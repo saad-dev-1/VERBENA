@@ -12,7 +12,13 @@ interface FormFields {
     priority: string;
 }
 
-export default function ContentCreate() {
+interface Usage {
+    plan: string | null;
+    resets_on: string;
+    types: Record<string, { used: number; limit: number }>;
+}
+
+export default function ContentCreate({ usage }: { usage: Usage }) {
     const { data, setData, post, processing, errors } = useForm<FormFields>({
         type: 'blog',
         title: '',
@@ -23,6 +29,13 @@ export default function ContentCreate() {
     });
 
     const formErrors = errors as Record<string, string>;
+
+    const leftLabel = (type: string) => {
+        const u = usage?.types?.[type];
+        if (!u) return '';
+        if (u.limit === 0) return 'Not in your plan';
+        return `${Math.max(0, u.limit - u.used)} of ${u.limit} left this month`;
+    };
 
         const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -80,10 +93,16 @@ export default function ContentCreate() {
                                             : 'bg-verbena-surface border border-verbena-border text-verbena-text hover:border-verbena-text'
                                     }`}
                                 >
-                                    {t.label}
+                                    <span className="block">{t.label}</span>
+                                    {usage && (
+                                        <span className={`block text-[11px] mt-0.5 ${data.type === t.value ? 'text-verbena-cream/70' : 'text-verbena-muted'}`}>
+                                            {leftLabel(t.value)}
+                                        </span>
+                                    )}
                                 </button>
                             ))}
                         </div>
+                        {formErrors.type && <p className="mt-2 text-sm text-red-600">{formErrors.type}</p>}
                     </div>
 
                     <div>

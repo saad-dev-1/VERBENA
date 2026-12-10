@@ -7,6 +7,7 @@ use App\Models\Client;
 use App\Models\Invoice;
 use App\Models\PaymentSubmission;
 use App\Models\User;
+use App\Support\PrivateFiles;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -89,7 +90,7 @@ class PaymentSubmissionController extends Controller
         if ($request->hasFile('proof')) {
             $file = $request->file('proof');
             $proofName = $file->getClientOriginalName();
-            $proofPath = $file->store('payment-proofs/' . $client->id, 'public');
+            $proofPath = PrivateFiles::store($file, 'payment-proofs/' . $client->id, 'proof');
         }
 
         $submission = PaymentSubmission::create([

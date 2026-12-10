@@ -2,25 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Invoice;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class SubscriptionController extends Controller
 {
-    /** Prices per plan. */
-    protected const PRICES = [
-        'starter' => 400,
-        'growth' => 800,
-        'premium' => 1500,
-    ];
-
     /**
-     * Upgrade or change plan (owner / client admin only — enforced by route middleware).
+     * Change plan (owner / client admin only — enforced by route middleware).
+     *
+     * A move to a cheaper plan applies at once. A move to a dearer plan
+     * raises an invoice for the difference, and the plan switches when an
+     * admin approves the payment for it (see Invoice::applyPaidUpgrade).
      */
     public function upgrade(Request $request)
     {
         $validated = $request->validate([
-            'plan' => 'required|in:starter,growth,premium',
+            'plan' => ['required', Rule::in(array_keys(config('verbena.plans')))],
         ]);
 
         /** @var \App\Models\User $user */
@@ -40,12 +39,44 @@ class SubscriptionController extends Controller
             return back()->withErrors(['error' => 'No active subscription.']);
         }
 
-        $subscription->update([
-            'plan' => $validated['plan'],
-            'price' => self::PRICES[$validated['plan']],
+        $plan = $validated['plan'];
+        $name = ucfirst($plan);
+        $price = (int) config("verbena.plans.{$plan}.price");
+
+        if ($subscription->plan === $plan) {
+            return back()->withErrors(['error' => "You are already on the {$name} plan."]);
+        }
+
+        if ($price <= $subscription->price) {
+            $subscription->update(['plan' => $plan, 'price' => $price]);
+
+            return back()->with('success', "Plan changed to {$name}. The new price applies from your next invoice.");
+        }
+
+        // One open upgrade at a time. An unpaid one with no proof sent yet is
+        // replaced, so the client can change their mind before paying.
+        $openUpgrade = Invoice::where('client_id', $client->id)
+            ->whereNotNull('plan')
+            ->where('status', '!=', 'paid')
+            ->first();
+
+        if ($openUpgrade) {
+            if ($openUpgrade->latestPendingSubmission()) {
+                return back()->withErrors(['error' => "Your payment for invoice {$openUpgrade->invoice_number} is being reviewed. You can change plan again once it is approved."]);
+            }
+            $openUpgrade->delete();
+        }
+
+        $invoice = Invoice::create([
+            'client_id' => $client->id,
+            'invoice_number' => Invoice::newNumber($client->id, 'U'),
+            'amount' => $price - $subscription->price,
+            'plan' => $plan,
+            'status' => 'unpaid',
+            'issued_at' => now(),
         ]);
 
-        return back()->with('success', 'Plan changed to ' . ucfirst($validated['plan']) . '.');
+        return back()->with('success', "Invoice {$invoice->invoice_number} created for the upgrade. Pay it and submit proof below: your plan switches to {$name} as soon as we approve the payment.");
     }
 
     /**
