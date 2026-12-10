@@ -113,7 +113,7 @@ export default function AdminDashboard({
             <Head title="Admin Dashboard — Verbena" />
 
             {/* Header buttons */}
-            <div className="flex flex-wrap gap-2 mb-5 sm:mb-6">
+            <div className="flex flex-nowrap overflow-x-auto scrollbar-hide gap-1 sm:gap-2 mb-5 pb-1 pr-2 pb-1 sm:mb-6">
                 <a
                     href="https://analytics.google.com/analytics/web/"
                     target="_blank"

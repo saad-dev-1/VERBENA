@@ -88,12 +88,12 @@ export default function Testimonials({ testimonials, stats, filters }: Props) {
             </div>
 
             {/* Filters */}
-            <div className="flex gap-2 mb-5">
+            <div className="flex flex-nowrap overflow-x-auto scrollbar-hide gap-1 sm:gap-2 mb-5 pb-1 pr-2 pb-1">
                 {['pending', 'approved', 'rejected', 'all'].map((s) => (
                     <button
                         key={s}
                         onClick={() => applyFilter(s)}
-                        className={`px-3 py-2 rounded text-xs md:text-sm capitalize transition ${
+                        className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] whitespace-nowrap md:text-xs whitespace-nowrap font-medium capitalize transition ${
                             filters.status === s
                                 ? 'bg-gray-900 text-white'
                                 : 'bg-white border border-gray-200 text-gray-500 hover:border-gray-400'

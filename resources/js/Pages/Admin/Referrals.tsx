@@ -87,12 +87,12 @@ export default function Referrals({ referrals, stats, filters }: Props) {
             </div>
 
             {/* Filters */}
-            <div className="flex gap-2 mb-5">
+            <div className="flex flex-nowrap overflow-x-auto scrollbar-hide gap-1 sm:gap-2 mb-5 pb-1 pr-2 pb-1">
                 {['all', 'active', 'pending', 'expired', 'cancelled'].map((s) => (
                     <button
                         key={s}
                         onClick={() => applyFilter(s)}
-                        className={`px-3 py-2 rounded text-xs md:text-sm capitalize transition ${
+                        className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] whitespace-nowrap md:text-xs whitespace-nowrap capitalize font-medium transition ${
                             filters.status === s
                                 ? 'bg-gray-900 text-white'
                                 : 'bg-white border border-gray-200 text-gray-500 hover:border-gray-400'
@@ -134,14 +134,14 @@ export default function Referrals({ referrals, stats, filters }: Props) {
                                         {r.status === 'active' && parseFloat(r.total_earned) > parseFloat(r.total_paid) && (
                                             <button
                                                 onClick={() => setPayoutModal(r)}
-                                                className="inline-flex items-center gap-1.5 bg-gray-900 text-white px-3 py-2 rounded text-xs hover:bg-gray-800 transition"
+                                                className="inline-flex items-center gap-1.5 bg-gray-900 text-white px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] whitespace-nowrap whitespace-nowrap font-medium hover:bg-gray-800 transition"
                                             >
                                                 <DollarSign size={12} /> Pay Out
                                             </button>
                                         )}
                                         <button
                                             onClick={() => handleToggle(r.id)}
-                                            className="inline-flex items-center gap-1.5 border border-gray-200 text-gray-500 px-3 py-2 rounded text-xs hover:border-gray-400 transition"
+                                            className="inline-flex items-center gap-1.5 border border-gray-200 text-gray-500 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] whitespace-nowrap whitespace-nowrap font-medium hover:border-gray-400 transition"
                                         >
                                             {r.status === 'cancelled' ? <CheckCircle2 size={12} /> : <Ban size={12} />}
                                             {r.status === 'cancelled' ? 'Reactivate' : 'Cancel'}

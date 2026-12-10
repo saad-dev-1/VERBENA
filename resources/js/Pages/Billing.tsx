@@ -467,7 +467,7 @@ function PaymentSubmitModal({
                                     key={key}
                                     type="button"
                                     onClick={() => setMethod(key)}
-                                    className={`px-3 py-2 rounded text-xs md:text-sm transition ${
+                                    className={`px-3.5 py-1.5 rounded-full text-[11px] md:text-xs font-medium transition ${
                                         method === key
                                             ? 'bg-verbena-dark text-verbena-cream'
                                             : 'bg-verbena-bg border border-verbena-border text-verbena-muted hover:border-verbena-text'

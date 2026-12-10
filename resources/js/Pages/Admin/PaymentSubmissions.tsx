@@ -87,7 +87,7 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
                         <button
                             key={s}
                             onClick={() => applyFilter(s)}
-                            className={`px-3 py-2 rounded text-xs md:text-sm capitalize transition ${
+                            className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] whitespace-nowrap md:text-xs whitespace-nowrap capitalize font-medium transition ${
                                 filters.status === s
                                     ? 'bg-gray-900 text-white'
                                     : 'bg-white border border-gray-200 text-gray-500 hover:border-gray-400'

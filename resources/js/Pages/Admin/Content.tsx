@@ -240,18 +240,18 @@ export default function AdminContent({ contentItems, clients, filters }: Props) 
                 </div>
 
                 {/* Status pills */}
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 pr-2 pb-1">
                     {[
-                        { key: 'all', label: 'All Status' },
+                        { key: 'all', label: 'All' },
                         { key: 'draft', label: 'Draft' },
-                        { key: 'review', label: 'In Review' },
+                        { key: 'review', label: 'Review' },
                         { key: 'approved', label: 'Approved' },
                         { key: 'published', label: 'Published' },
                     ].map((f) => (
                         <button
                             key={f.key}
                             onClick={() => handleStatusClick(f.key)}
-                            className={`px-2.5 sm:px-3 py-1.5 rounded text-[10px] sm:text-xs whitespace-nowrap transition ${
+                            className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] whitespace-nowrap whitespace-nowrap font-medium transition ${
                                 status === f.key
                                     ? 'bg-gray-900 text-white'
                                     : 'bg-gray-50 border border-gray-200 text-gray-500 hover:border-red-400 hover:text-red-600'
