@@ -26,7 +26,9 @@ class PublicPageController extends Controller
                 'author_role' => $t->author_role,
                 'company_name' => $t->company_name,
                 'is_featured' => $t->is_featured,
-            ]));
+            ])
+            // Plain arrays: the cache refuses to rebuild objects (serializable_classes).
+            ->all());
 
         $featuredCaseStudies = Cache::remember('home.case_studies', 600, fn () => CaseStudy::published()
             ->orderByDesc('is_featured')
@@ -40,7 +42,8 @@ class PublicPageController extends Controller
                 'industry' => $cs->industry,
                 'excerpt' => $cs->excerpt,
                 'results' => $cs->results,
-            ]));
+            ])
+            ->all());
 
         return Inertia::render('Home', [
             'canLogin' => Route::has('login'),

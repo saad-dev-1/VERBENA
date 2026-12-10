@@ -17,7 +17,9 @@ class CaseStudyController extends Controller
             return CaseStudy::published()
                 ->with('client:id,company_name')
                 ->latest('published_at')
-                ->get();
+                ->get()
+                // Plain arrays: the cache refuses to rebuild objects (serializable_classes).
+                ->toArray();
         });
 
         return Inertia::render('CaseStudies', [
@@ -34,7 +36,8 @@ class CaseStudyController extends Controller
             return CaseStudy::where('slug', $slug)
                 ->published()
                 ->with('client:id,company_name')
-                ->firstOrFail();
+                ->firstOrFail()
+                ->toArray();
         });
 
         return Inertia::render('CaseStudyShow', [
