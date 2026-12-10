@@ -40,6 +40,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_admin' => 'boolean',
+            'is_demo' => 'boolean',
             'notification_preferences' => 'array',
             'onboarding_completed_at' => 'datetime',
             'welcome_modal_seen' => 'boolean',

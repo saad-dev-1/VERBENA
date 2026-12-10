@@ -5,7 +5,7 @@ import FlashHandler from '@/Components/FlashHandler';
 import { Menu, X } from 'lucide-react';
 
 export default function PublicLayout({ children }: PropsWithChildren) {
-    const { auth } = usePage().props as any;
+    const { auth, demo } = usePage().props as any;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const navLinks = [
@@ -225,6 +225,11 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                     <div className="pt-6 sm:pt-8 border-t border-verbena-cream/10 flex flex-col md:flex-row justify-between gap-4 text-xs">
                         <div className="text-verbena-cream/50 order-2 md:order-1">
                             © {new Date().getFullYear()} Verbena. All rights reserved.
+                            {demo?.enabled && (
+                                <div className="mt-1 text-verbena-cream/40">
+                                    Portfolio demo: Verbena is a sample agency, and its clients, testimonials and case studies are sample content.
+                                </div>
+                            )}
                         </div>
                         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 order-1 md:order-2">
                             <div className="flex flex-wrap gap-x-4 gap-y-2">

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import ToastContainer from '@/Components/ToastContainer';
 import FlashHandler from '@/Components/FlashHandler';
+import DemoBanner from '@/Components/DemoBanner';
 
 interface Props extends PropsWithChildren {
     header?: ReactNode;
@@ -56,6 +57,7 @@ export default function AdminLayout({ header, children }: Props) {
             <FlashHandler />
 
             <div className="min-h-screen bg-verbena-bg flex flex-col">
+                <DemoBanner />
                 {/* Impersonation Banner */}
                 {impersonating && (
                     <div className="bg-red-500 text-white px-3 sm:px-6 py-2 text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shrink-0 z-50">

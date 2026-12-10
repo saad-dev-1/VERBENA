@@ -117,4 +117,10 @@ return [
     */
     'demo_enabled' => env('DEMO_ENABLED', false),
 
+    /*
+    | Public sign-up. The live demo turns it off, so the demo admin only
+    | ever sees sample data.
+    */
+    'registration_enabled' => env('REGISTRATION_ENABLED', true),
+
 ];

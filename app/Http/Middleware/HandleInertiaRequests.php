@@ -53,6 +53,10 @@ class HandleInertiaRequests extends Middleware
                 'canManageTeam' => $permissions['canManageTeam'],
             ],
             'impersonating' => $impersonating,
+            'demo' => [
+                'enabled' => (bool) config('verbena.demo_enabled'),
+                'registration' => (bool) config('verbena.registration_enabled', true),
+            ],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),

@@ -9,6 +9,7 @@ use App\Http\Controllers\ContentController;
 use App\Http\Controllers\ContentGenerationController;
 use App\Http\Controllers\ContentRequestController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\OnboardingController;
@@ -57,6 +58,10 @@ Route::get('/sitemap.xml', [PublicPageController::class, 'sitemap'])->name('site
 // ============================================
 // TEAM INVITATION (Public)
 // ============================================
+
+// One-click demo accounts (live demo only)
+Route::post('/demo/client', [DemoController::class, 'client'])->middleware('throttle:10,1')->name('demo.client');
+Route::post('/demo/admin', [DemoController::class, 'admin'])->middleware('throttle:10,1')->name('demo.admin');
 
 Route::get('/team/accept/{token}', [InvitationController::class, 'show'])->name('team.accept');
 Route::post('/team/accept/{token}', [InvitationController::class, 'accept'])->name('team.accept.submit');

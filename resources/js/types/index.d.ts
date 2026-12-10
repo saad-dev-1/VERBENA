@@ -5,6 +5,7 @@ export interface User {
     name: string;
     email: string;
     email_verified_at?: string;
+    is_demo?: boolean;
 }
 
 export type PageProps<
@@ -14,4 +15,6 @@ export type PageProps<
         user: User;
     };
     ziggy: Config & { location: string };
+    demo?: { enabled: boolean; registration: boolean };
+    flash?: { success?: string | null; error?: string | null };
 };

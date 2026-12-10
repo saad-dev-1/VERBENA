@@ -23,8 +23,12 @@ class RegisteredUserController extends Controller
     /**
      * Display the registration view.
      */
-    public function create(Request $request): Response
+    public function create(Request $request): Response|RedirectResponse
     {
+        if (! config('verbena.registration_enabled', true)) {
+            return $this->closed();
+        }
+
         return Inertia::render('Auth/Register', [
             'ref' => $request->query('ref'),
             'invitation' => $request->query('invitation'),
@@ -38,6 +42,10 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        if (! config('verbena.registration_enabled', true)) {
+            return $this->closed();
+        }
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:' . User::class,
@@ -118,5 +126,11 @@ class RegisteredUserController extends Controller
         }
 
         return redirect()->route('dashboard');
+    }
+
+    /** The live demo has sign-up turned off; point visitors at the demo accounts. */
+    private function closed(): RedirectResponse
+    {
+        return redirect()->route('login')->with('error', 'Sign-ups are closed on the live demo. Use one of the demo accounts below.');
     }
 }
