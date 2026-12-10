@@ -7,7 +7,7 @@
 <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FAFAF8; margin: 0; padding: 32px 16px; color: #0F0F0F;">
     <div style="max-width: 560px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 8px; overflow: hidden;">
         <div style="background: #141414; padding: 24px 32px; color: #F5F1EA;">
-            <div style="font-family: Georgia, serif; font-size: 24px;">Verbena</div>
+            <div style="font-family: Georgia, serif; font-size: 24px;"><img src="{{ url('/images/brand/mark-on-dark.png') }}" width="28" height="28" alt="" style="vertical-align: -5px; margin-right: 8px; border: 0;">Verbena</div>
             <div style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #B8925A; margin-top: 4px;">Payment Review</div>
         </div>
 

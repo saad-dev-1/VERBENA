@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import Logo from '@/Components/BrandMark';
 import { PropsWithChildren, ReactNode, useEffect, useState } from 'react';
 import {
     LayoutDashboard,
@@ -86,10 +87,10 @@ export default function AppLayout({ header, children }: Props) {
         <Link
             href="/"
             onClick={() => setSidebarOpen(false)}
-            className="font-serif text-xl sm:text-2xl hover:text-verbena-gold transition-colors duration-300 inline-flex items-baseline gap-1"
+            aria-label="Verbena home"
+            className="inline-block hover:text-verbena-gold transition-colors duration-300"
         >
-            Verbena
-            <span className="w-1.5 h-1.5 rounded-full bg-verbena-gold inline-block" />
+            <Logo tone="dark" />
         </Link>
         <div className="font-mono text-xs text-verbena-gold uppercase tracking-widest mt-1">
             Client Portal

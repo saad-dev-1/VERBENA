@@ -14,7 +14,7 @@
         }
         .container { max-width: 800px; margin: 0 auto; background: white; padding: 60px; border: 1px solid #E5E2DC; }
         .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 60px; padding-bottom: 30px; border-bottom: 2px solid #1A1A1A; }
-        .brand { font-family: Georgia, serif; font-size: 32px; }
+        .brand { font-family: Georgia, serif; font-size: 32px; display: flex; align-items: center; gap: 10px; }
         .brand-sub { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #B8925A; margin-top: 4px; }
         .invoice-title { text-align: right; }
         .invoice-title h1 { font-family: Georgia, serif; font-size: 40px; line-height: 1; }
@@ -51,7 +51,7 @@
         <!-- Header -->
         <div class="header">
             <div>
-                <div class="brand">Verbena</div>
+                <div class="brand"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M16 27.5C11 22 7.5 14 6 5.5c5.5 3.5 8.5 10.5 10 22Z" fill="#1A1A1A"/><path d="M16 27.5c5-5.5 8.5-13.5 10-22-5.5 3.5-8.5 10.5-10 22Z" fill="#1A1A1A"/><g fill="#B8925A"><circle cx="16" cy="7.2" r="1.8"/><circle cx="13.6" cy="10.4" r="1.8"/><circle cx="18.4" cy="10.4" r="1.8"/><circle cx="16" cy="13.6" r="1.8"/></g></svg>Verbena</div>
                 <div class="brand-sub">AI-Native Content Studio</div>
             </div>
             <div class="invoice-title">

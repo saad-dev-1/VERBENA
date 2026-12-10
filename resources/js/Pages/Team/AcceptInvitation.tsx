@@ -1,6 +1,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { Check, X, Loader2, Users } from 'lucide-react';
+import Logo from '@/Components/BrandMark';
 
 interface Invitation {
     token: string;
@@ -37,9 +38,8 @@ export default function AcceptInvitation({ invitation, error, alreadyAccepted, i
             <div className="min-h-screen bg-verbena-bg flex items-center justify-center px-4 sm:px-6 py-12">
                 <div className="w-full max-w-md">
                     <div className="text-center mb-8">
-                        <Link href="/" className="font-serif text-3xl text-verbena-text inline-flex items-baseline gap-1">
-                            Verbena
-                            <span className="w-1.5 h-1.5 rounded-full bg-verbena-gold inline-block" />
+                        <Link href="/" aria-label="Verbena home" className="inline-block text-verbena-text">
+                            <Logo size="lg" />
                         </Link>
                     </div>
 

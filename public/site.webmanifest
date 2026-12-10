@@ -1,0 +1,11 @@
+{
+    "name": "Verbena",
+    "short_name": "Verbena",
+    "icons": [
+        { "src": "/images/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/images/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    ],
+    "theme_color": "#FAFAF8",
+    "background_color": "#FAFAF8",
+    "display": "browser"
+}

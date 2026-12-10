@@ -4,6 +4,7 @@ import { PropsWithChildren, useState } from 'react';
 import ToastContainer from '@/Components/ToastContainer';
 import FlashHandler from '@/Components/FlashHandler';
 import DemoPopup from '@/Components/DemoPopup';
+import Logo from '@/Components/BrandMark';
 import { Menu, X } from 'lucide-react';
 import { useStartLink } from '@/hooks/useStartLink';
 import { useReveal } from '@/hooks/useReveal';
@@ -36,10 +37,10 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         {/* Logo */}
                         <Link
                             href="/"
-                            className="font-serif text-xl sm:text-2xl text-verbena-text hover:text-verbena-gold transition-colors duration-300 flex items-baseline gap-1 shrink-0"
+                            aria-label="Verbena home"
+                            className="text-verbena-text hover:text-verbena-gold-dark transition-colors duration-300 shrink-0"
                         >
-                            Verbena
-                            <span className="w-1.5 h-1.5 rounded-full bg-verbena-gold inline-block" />
+                            <Logo />
                         </Link>
 
                         {/* Desktop nav */}
@@ -153,10 +154,10 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         <div className="sm:col-span-2 lg:col-span-5">
                             <Link
                                 href="/"
-                                className="font-serif text-2xl sm:text-3xl md:text-4xl mb-4 sm:mb-6 inline-flex items-baseline gap-1.5 hover:text-verbena-gold transition-colors duration-300"
+                                aria-label="Verbena home"
+                                className="inline-block mb-4 sm:mb-6 hover:text-verbena-gold transition-colors duration-300"
                             >
-                                Verbena
-                                <span className="w-1.5 h-1.5 rounded-full bg-verbena-gold inline-block" />
+                                <Logo tone="dark" size="lg" />
                             </Link>
                             <p className="text-verbena-cream/60 text-sm md:text-base leading-relaxed max-w-md mb-6 sm:mb-8">
                                 Words that work. AI-native content studio for businesses that want measurable growth.

@@ -11,7 +11,7 @@
                 <table width="600" cellpadding="0" cellspacing="0" style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 8px; overflow: hidden;">
                     <tr>
                         <td style="background: #1A1A1A; padding: 32px 40px;">
-                            <div style="font-family: Georgia, serif; font-size: 28px; color: #F5F1EA;">Verbena</div>
+                            <div style="font-family: Georgia, serif; font-size: 28px; color: #F5F1EA;"><img src="{{ url('/images/brand/mark-on-dark.png') }}" width="28" height="28" alt="" style="vertical-align: -5px; margin-right: 8px; border: 0;">Verbena</div>
                             <div style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #B8925A; margin-top: 4px;">
                                 Support Reply
                             </div>

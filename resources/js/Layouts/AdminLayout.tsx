@@ -1,4 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
+import Logo from '@/Components/BrandMark';
 import { PropsWithChildren, ReactNode, useEffect, useState } from 'react';
 import {
     LayoutDashboard,
@@ -101,12 +102,12 @@ export default function AdminLayout({ header, children }: Props) {
         <Link
             href="/admin/dashboard"
             onClick={() => setSidebarOpen(false)}
-            className="font-serif text-xl sm:text-2xl hover:text-red-400 transition-colors duration-300 inline-flex items-baseline gap-1"
+            aria-label="Admin dashboard"
+            className="inline-block hover:text-verbena-gold transition-colors duration-300"
         >
-            Verbena
-            <span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" />
+            <Logo tone="dark" />
         </Link>
-        <div className="font-mono text-xs text-red-400 uppercase tracking-widest mt-1">
+        <div className="font-mono text-xs text-verbena-gold uppercase tracking-widest mt-1">
             Admin Panel
         </div>
     </div>
@@ -135,7 +136,7 @@ export default function AdminLayout({ header, children }: Props) {
                 onClick={() => setSidebarOpen(false)}
                 className={`w-full flex items-center gap-3 px-4 py-3 md:py-2.5 rounded-md transition-all duration-200 ${
                     isActive
-                        ? 'bg-gradient-to-r from-red-500/15 to-transparent text-red-300 border-l-2 border-red-400'
+                        ? 'bg-gradient-to-r from-verbena-gold/15 to-transparent text-verbena-gold-light border-l-2 border-verbena-gold'
                         : 'text-verbena-cream/60 hover:text-verbena-cream hover:bg-verbena-cream/5'
                 }`}
             >
@@ -153,14 +154,14 @@ export default function AdminLayout({ header, children }: Props) {
                         {/* Bottom */}
                         <div className="shrink-0 p-3 sm:p-4 border-t border-verbena-cream/10">
                             <div className="flex items-center gap-3 mb-3 min-w-0">
-                                <div className="w-10 h-10 rounded-full bg-red-500 text-white flex items-center justify-center font-serif text-lg shrink-0">
+                                <div className="w-10 h-10 rounded-full bg-verbena-gold text-verbena-dark flex items-center justify-center font-serif text-lg shrink-0">
                                     {auth?.user?.name?.[0]?.toUpperCase() || 'A'}
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <div className="text-sm truncate">
                                         {auth?.user?.name}
                                     </div>
-                                    <div className="text-xs text-red-400 truncate">
+                                    <div className="text-xs text-verbena-gold truncate">
                                         Administrator
                                     </div>
                                 </div>
@@ -176,7 +177,7 @@ export default function AdminLayout({ header, children }: Props) {
                                 href="/logout"
                                 method="post"
                                 as="button"
-                                className="w-full flex items-center gap-2 text-xs text-verbena-cream/50 hover:text-red-400 transition-colors duration-300 py-2"
+                                className="w-full flex items-center gap-2 text-xs text-verbena-cream/50 hover:text-verbena-gold transition-colors duration-300 py-2"
                             >
                                 <LogOut size={14} strokeWidth={1.75} />
                                 Logout
@@ -206,7 +207,7 @@ export default function AdminLayout({ header, children }: Props) {
                             <div className="flex-1 min-w-0 ml-2 md:ml-0 truncate">
                                 {header}
                             </div>
-                            <div className="hidden xs:flex items-center gap-1.5 font-mono text-xs text-red-600 bg-red-50 px-2 sm:px-3 py-1 rounded shrink-0">
+                            <div className="hidden xs:flex items-center gap-1.5 font-mono text-xs text-verbena-gold-dark bg-verbena-cream px-2 sm:px-3 py-1 rounded shrink-0">
                                 <Shield size={12} />
                                 <span className="hidden sm:inline">ADMIN MODE</span>
                                 <span className="sm:hidden">ADMIN</span>
