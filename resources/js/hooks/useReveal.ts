@@ -25,6 +25,8 @@ export function useReveal(): void {
         };
 
         main.querySelectorAll(':scope > section, :scope > article').forEach((section) => {
+            // The home hero runs its own entrance (.rise) from the first paint.
+            if ((section as HTMLElement).dataset.reveal === 'off') return;
             const containers = Array.from(section.children).filter((c) => !isDecoration(c));
             containers.forEach((container) => {
                 Array.from(container.children).forEach((child, i) => {
