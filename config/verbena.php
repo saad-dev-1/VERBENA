@@ -111,13 +111,22 @@ return [
     ],
 
     /*
-    | Uploads need a lasting disk. Serverless hosts (Vercel) do not have
-    | one, so uploads are switched off there unless set explicitly.
+    | Where uploaded files are kept: "disk" (the private local disk) or
+    | "database" (the stored_files table). Serverless hosts such as Vercel
+    | have no lasting disk, so they use the database by default.
     */
-    'uploads_enabled' => env('UPLOADS_ENABLED', ! env('VERCEL')),
+    'file_store' => env('FILE_STORE', env('VERCEL') ? 'database' : 'disk'),
+
+    'uploads_enabled' => (bool) env('UPLOADS_ENABLED', true),
 
     /*
-    | One-click, read-only demo accounts for portfolio visitors.
+    | Run pending migrations on the first request after a deploy (Vercel has
+    | no release step). See App\Support\MigrateOnDeploy.
+    */
+    'auto_migrate' => (bool) env('AUTO_MIGRATE', (bool) env('VERCEL')),
+
+    /*
+    | One-click, read-only demo accounts filled with sample data.
     */
     'demo_enabled' => env('DEMO_ENABLED', false),
 

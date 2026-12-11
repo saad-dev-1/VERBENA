@@ -33,8 +33,8 @@ class PublicPagesTest extends TestCase
             $this->get($url)->assertOk();
         }
 
-        $this->get('/case-studies')->assertInertia(fn ($page) => $page->has('caseStudies', 2));
-        $this->get('/')->assertInertia(fn ($page) => $page->has('testimonials', 3)->has('featuredCaseStudies', 2));
+        $this->get('/case-studies')->assertInertia(fn ($page) => $page->has('caseStudies', 3));
+        $this->get('/')->assertInertia(fn ($page) => $page->has('testimonials', 3)->has('featuredCaseStudies', 3));
 
         Cache::flush();
     }

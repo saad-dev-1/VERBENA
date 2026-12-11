@@ -20,7 +20,7 @@ class BlogPostSeeder extends Seeder
                 'body' => <<<'MD'
 ## The Uncomfortable Truth
 
-Over 90% of web content gets zero organic traffic. For SaaS founders investing in blogs, this represents thousands of dollars and hundreds of hours wasted.
+According to an Ahrefs study, over 90% of web pages get no organic traffic from Google. For SaaS founders investing in blogs, this represents thousands of dollars and hundreds of hours wasted.
 
 The problem isn't content marketing. The problem is how most teams execute it.
 
@@ -63,7 +63,7 @@ MD,
             ],
             [
                 'title' => 'AI + Human: The Content Workflow of 2026',
-                'excerpt' => 'How AI-native studios deliver 10x faster without sacrificing quality — a look inside the modern content engine.',
+                'excerpt' => 'How AI-native studios deliver faster without sacrificing quality — a look inside the modern content engine.',
                 'category' => 'Process',
                 'author_name' => 'Verbena Team',
                 'published_at' => now()->subDays(7),
@@ -81,7 +81,7 @@ Modern content studios combine two forces:
 1. **AI agents** — draft at scale, research in seconds, never get tired
 2. **Human editors** — refine for quality, ensure accuracy, inject voice
 
-The result: 10x output, 5x cheaper, better consistency.
+The result: more output for the same budget, with a voice that stays consistent from post to post.
 
 ## Inside the Process
 
@@ -183,7 +183,7 @@ MD,
                 'body' => <<<'MD'
 ## The Problem
 
-In 2025, we talked to 40 SaaS founders. Every single one said the same thing: content is too expensive.
+Ask SaaS founders about content and you hear the same thing: it is too expensive.
 
 Traditional agencies quoted $3,000-$8,000/month. Freelancers charged $500+ per post with inconsistent quality.
 
@@ -203,13 +203,9 @@ We asked: what if we rebuilt content production from the ground up?
 - Quality automation
 - Total: ~$2K/month for 12-16 posts
 
-## The Results
+## What the Numbers Say
 
-After 6 months:
-- **Cost reduction:** 88%
-- **Output increase:** 3x
-- **Quality score:** Same or better (measured via editor review)
-- **Client approval rate:** 94%
+On paper, the second stack costs roughly 85-90% less for the same number of posts. The savings are real only if quality holds, which is why every piece still goes through a human editor and the client's approval before it is published.
 
 ## What Made It Work
 

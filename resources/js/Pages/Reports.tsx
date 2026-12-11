@@ -175,24 +175,6 @@ export default function Reports({ stats, monthlyData, contentBreakdown }: Props)
                 </div>
             </div>
 
-            {/* SEO Coming Soon */}
-            <div className="bg-verbena-surface border border-verbena-border rounded-lg mb-6 md:mb-8 p-6 md:p-10 text-center">
-                <div className="inline-block w-12 h-12 rounded-full bg-verbena-cream border border-verbena-border flex items-center justify-center mb-4">
-                    <span className="text-verbena-gold text-xl">◊</span>
-                </div>
-                <h3 className="font-serif text-xl md:text-2xl text-verbena-text mb-3">
-                    SEO Tracking — Coming Soon
-                </h3>
-                <p className="text-sm md:text-base text-verbena-muted max-w-md mx-auto mb-4">
-                    We're integrating Google Search Console and keyword tracking into your dashboard. Real rankings, updated daily.
-                </p>
-                <div className="inline-block bg-verbena-cream border border-verbena-border rounded-full px-4 py-1.5">
-                    <span className="font-mono text-xs uppercase tracking-widest text-verbena-gold">
-                        Launching Q1 2027
-                    </span>
-                </div>
-            </div>
-
             {/* Download CTA */}
             <div className="bg-verbena-dark text-verbena-cream rounded-lg p-5 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>

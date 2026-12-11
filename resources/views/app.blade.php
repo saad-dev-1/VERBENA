@@ -4,7 +4,17 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'Verbena') }}</title>
+        @php $meta = array_merge(\App\Support\PageMeta::defaults(), $meta ?? []); @endphp
+        <title inertia>{{ $meta['title'] }}</title>
+        <meta name="description" inertia content="{{ $meta['description'] }}">
+        <meta property="og:site_name" inertia content="Verbena">
+        <meta property="og:type" inertia content="{{ $meta['type'] }}">
+        <meta property="og:title" inertia content="{{ $meta['title'] }}">
+        <meta property="og:description" inertia content="{{ $meta['description'] }}">
+        <meta property="og:image" inertia content="{{ $meta['image'] }}">
+        <meta property="og:url" inertia content="{{ url()->current() }}">
+        <meta name="twitter:card" inertia content="summary_large_image">
+        <link rel="canonical" inertia href="{{ url()->current() }}">
 
         <link rel="icon" href="/favicon.ico" sizes="48x48">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Client;
+use App\Support\PrivateFiles;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -124,26 +125,23 @@ class AIContentService
             return null;
         }
 
-        foreach (['local', 'public'] as $disk) {
-            if (! Storage::disk($disk)->exists($path)) {
-                continue;
-            }
-
-            $contents = Storage::disk($disk)->get($path);
-            $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
-
-            if ($extension === 'pdf') {
-                return ['inline_data' => ['mime_type' => 'application/pdf', 'data' => base64_encode($contents)]];
-            }
-
-            if (in_array($extension, ['txt', 'md'], true)) {
-                return ['text' => "BRAND STYLE GUIDE (follow it):\n".mb_substr($contents, 0, self::STYLE_GUIDE_TEXT_LIMIT)];
-            }
-
-            // Older .doc/.docx uploads cannot be read by the model.
+        // Database or disk, wherever the upload was stored.
+        $contents = PrivateFiles::get($path);
+        if ($contents === null) {
             return null;
         }
 
+        $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+
+        if ($extension === 'pdf') {
+            return ['inline_data' => ['mime_type' => 'application/pdf', 'data' => base64_encode($contents)]];
+        }
+
+        if (in_array($extension, ['txt', 'md'], true)) {
+            return ['text' => "BRAND STYLE GUIDE (follow it):\n".mb_substr($contents, 0, self::STYLE_GUIDE_TEXT_LIMIT)];
+        }
+
+        // Older .doc/.docx uploads cannot be read by the model.
         return null;
     }
 

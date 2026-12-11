@@ -388,7 +388,7 @@ export default function Settings({ client, notificationPreferences }: Props) {
                                 {client?.logo_path ? (
                                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 bg-verbena-cream border border-verbena-border rounded-md">
                                         <div className="w-20 h-20 bg-white border border-verbena-border rounded flex items-center justify-center overflow-hidden flex-shrink-0">
-                                            <img src={`/storage/${client.logo_path}`} alt="Brand logo" className="w-full h-full object-contain" />
+                                            <img src={`/files/logo?v=${encodeURIComponent(client.logo_path)}`} alt="Brand logo" className="w-full h-full object-contain" />
                                         </div>
                                         <div className="flex-1 min-w-0">
                                             <div className="text-sm font-medium text-verbena-text">Logo uploaded</div>

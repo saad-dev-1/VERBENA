@@ -84,4 +84,43 @@ class PrivateFilesTest extends TestCase
             'style_guide' => UploadedFile::fake()->createWithContent('guide.txt', 'x'),
         ])->assertSessionHasErrors('style_guide');
     }
+
+    public function test_the_database_store_keeps_files_where_there_is_no_disk(): void
+    {
+        config(['verbena.file_store' => 'database']);
+        [$user, $client] = $this->clientOnPlan();
+        [$stranger] = $this->clientOnPlan();
+
+        $this->actingAs($user)->post('/settings/style-guide', [
+            'style_guide' => UploadedFile::fake()->createWithContent('guide.txt', 'Always say "folks".'),
+        ])->assertSessionHasNoErrors();
+
+        $path = $client->fresh()->style_guide_path;
+        Storage::disk('local')->assertMissing($path);
+        $this->assertDatabaseHas('stored_files', ['path' => $path]);
+        $this->assertSame('Always say "folks".', \App\Support\PrivateFiles::get($path));
+
+        $this->actingAs($user)->get('/files/style-guide')->assertOk();
+        $this->actingAs($stranger)->get("/files/style-guide/{$client->id}")->assertNotFound();
+    }
+
+    public function test_logos_are_served_through_a_checked_route(): void
+    {
+        config(['verbena.file_store' => 'database']);
+        [$user, $client] = $this->clientOnPlan();
+        [$stranger] = $this->clientOnPlan();
+
+        $this->actingAs($user)->post('/settings/logo', [
+            'logo' => UploadedFile::fake()->image('logo.png', 64, 64),
+        ])->assertSessionHasNoErrors();
+
+        $path = $client->fresh()->logo_path;
+        $this->assertDatabaseHas('stored_files', ['path' => $path]);
+
+        $this->actingAs($user)->get('/files/logo')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->actingAs($stranger)->get("/files/logo/{$client->id}")->assertNotFound();
+
+        $this->actingAs($user)->delete('/settings/logo');
+        $this->assertDatabaseMissing('stored_files', ['path' => $path]);
+    }
 }

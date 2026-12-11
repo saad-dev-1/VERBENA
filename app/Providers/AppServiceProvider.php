@@ -16,6 +16,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if (config('verbena.auto_migrate') && ! $this->app->runningInConsole()) {
+            \App\Support\MigrateOnDeploy::run();
+        }
+
         // AI Content Generation — 20 per hour per user
         RateLimiter::for('ai-generation', function (Request $request) {
             return Limit::perHour(20)->by($request->user()?->id ?: $request->ip())

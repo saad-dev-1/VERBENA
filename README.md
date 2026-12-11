@@ -124,7 +124,8 @@ Run the tests with `php artisan test`.
 | `VERBENA_BANK_*`, `VERBENA_JAZZCASH_*`, … | Payment details shown to clients (see `config/verbena.php`) |
 | `DEMO_ENABLED` | Shows the one-click demo accounts |
 | `REGISTRATION_ENABLED` | Set to `false` to close public sign-up |
-| `UPLOADS_ENABLED` | File uploads; off by default on Vercel, where files do not persist |
+| `UPLOADS_ENABLED` | File uploads (logos, style guides, payment proofs, ticket files); on by default |
+| `FILE_STORE` | Where uploads are kept: `disk` locally, `database` on Vercel (no lasting disk there), up to 4 MB a file |
 
 ---
 

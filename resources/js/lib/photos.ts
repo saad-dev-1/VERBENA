@@ -89,6 +89,16 @@ const caseStudies: Record<string, Photo> = {
             photo: 'https://www.pexels.com/photo/an-empty-gym-equipments-11036670/',
         },
     },
+    'harbor-legal': {
+        src: '/images/blog/blog-seo-smarter',
+        alt: 'Magnifying glass resting on kraft paper envelopes on a wooden table',
+        position: '50% 40%',
+        credit: {
+            name: 'Towfiqu barbhuiya',
+            profile: 'https://www.pexels.com/@towfiqu-barbhuiya-3440682/',
+            photo: 'https://www.pexels.com/photo/black-magnifying-glass-on-brown-envelope-13072970/',
+        },
+    },
 };
 
 export type PhotoKind = 'blog' | 'case-study';
@@ -99,5 +109,7 @@ export function photoFor(kind: PhotoKind, slug: string): Photo | undefined {
 
 /** Every photo with what it illustrates, for the credits list. */
 export function allPhotos(): Photo[] {
-    return [...Object.values(blog), ...Object.values(caseStudies)];
+    // One credit per photo, even where a photo is used twice.
+    const all = [...Object.values(blog), ...Object.values(caseStudies)];
+    return all.filter((p, i) => all.findIndex((q) => q.src === p.src) === i);
 }

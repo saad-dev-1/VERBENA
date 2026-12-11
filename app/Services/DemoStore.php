@@ -34,7 +34,7 @@ class DemoStore
 
     public const ADMIN_EMAIL = 'demo-admin@verbena.demo';
 
-    private const CASE_STUDY_SLUGS = ['lumen-coffee-roasters', 'northfield-fitness'];
+    private const CASE_STUDY_SLUGS = ['lumen-coffee-roasters', 'northfield-fitness', 'harbor-legal'];
 
     public function clientUser(): User
     {
@@ -143,6 +143,10 @@ class DemoStore
 
         Cache::forget('home.testimonials');
         Cache::forget('home.case_studies');
+        Cache::forget('case_studies.list');
+        foreach (self::CASE_STUDY_SLUGS as $slug) {
+            Cache::forget("case_study.{$slug}");
+        }
     }
 
     private function demoUser(string $email, string $name, bool $admin): User
@@ -405,6 +409,22 @@ MD;
             'status' => 'published',
             'is_featured' => false,
             'published_at' => now()->subDays(25),
+        ]);
+
+        CaseStudy::create([
+            'client_id' => null,
+            'title' => 'Harbor Legal: Plain-English Guides That Bring In Clients',
+            'slug' => 'harbor-legal',
+            'industry' => 'Legal Services',
+            'excerpt' => 'Short guides to common legal questions turned a small firm\'s website into its main source of new enquiries.',
+            'results' => [
+                ['label' => 'Website enquiries', 'value' => '2x'],
+                ['label' => 'Guides published', 'value' => '18'],
+            ],
+            'body' => "## The Challenge\n\nHarbor Legal's partners knew their clients' questions by heart but had no time to answer them in public.\n\n## What We Did\n\nWe turned those questions into short, plain-English guides, reviewed by a partner before publishing, plus a monthly round-up email.\n\n## The Result\n\nEnquiries through the website doubled in six months, and new clients now arrive having already read a guide.",
+            'status' => 'published',
+            'is_featured' => false,
+            'published_at' => now()->subDays(40),
         ]);
     }
 

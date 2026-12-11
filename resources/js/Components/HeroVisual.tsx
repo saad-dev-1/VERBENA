@@ -71,7 +71,7 @@ export default function HeroVisual() {
     const done = stage === 'ready' || stage === 'approved';
 
     return (
-        <div className="relative w-full max-w-[540px] mx-auto pt-12 pb-10" aria-hidden>
+        <div className="relative w-full max-w-[520px] mx-auto lg:mx-0 pt-12 pb-10" aria-hidden>
             {/* Glow */}
             <div className="absolute inset-x-6 inset-y-10 bg-verbena-gold/[0.10] blur-[80px] rounded-full pointer-events-none" />
 

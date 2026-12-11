@@ -42,7 +42,7 @@ class BlogPostController extends Controller
 
         return \Inertia\Inertia::render('BlogShow', [
             'post' => $post,
-        ]);
+        ])->withViewData(['meta' => \App\Support\PageMeta::for($post->title, $post->excerpt, $post->slug)]);
     }
 
     // ============================================

@@ -193,6 +193,7 @@ Route::middleware('auth')->group(function () {
     // Private client documents: the controller checks who may see each one.
     Route::get('/files/payment-proofs/{submission}', [FileController::class, 'paymentProof'])->name('files.paymentProof');
     Route::get('/files/style-guide/{client?}', [FileController::class, 'styleGuide'])->name('files.styleGuide');
+    Route::get('/files/logo/{client?}', [FileController::class, 'logo'])->name('files.logo');
     Route::get('/files/ticket-attachments/{reply}', [FileController::class, 'ticketAttachment'])->name('files.ticketAttachment');
 });
 

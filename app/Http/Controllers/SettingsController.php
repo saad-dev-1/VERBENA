@@ -127,11 +127,9 @@ class SettingsController extends Controller
     public function uploadLogo(Request $request)
     {
         $request->validate([
-            // No SVG: an SVG can carry script, and logos are served publicly.
+            // No SVG: an SVG can carry script.
             'logo' => 'required|file|max:5120|mimes:png,jpg,jpeg,webp',
         ]);
-
-        PrivateFiles::ensureUploadsEnabled('logo');
 
         /** @var User $user */
         $user = Auth::user();
@@ -145,11 +143,8 @@ class SettingsController extends Controller
             abort(403, 'You do not have permission to update brand assets.');
         }
 
-        if ($client->logo_path && Storage::disk('public')->exists($client->logo_path)) {
-            Storage::disk('public')->delete($client->logo_path);
-        }
-
-        $path = $request->file('logo')->store('brand-assets/' . $client->id . '/logo', 'public');
+        $path = PrivateFiles::store($request->file('logo'), 'brand-assets/' . $client->id . '/logo', 'logo');
+        PrivateFiles::delete($client->logo_path);
 
         $client->update(['logo_path' => $path]);
 
@@ -170,9 +165,7 @@ class SettingsController extends Controller
             abort(403, 'You do not have permission to update brand assets.');
         }
 
-        if ($client->logo_path && Storage::disk('public')->exists($client->logo_path)) {
-            Storage::disk('public')->delete($client->logo_path);
-        }
+        PrivateFiles::delete($client->logo_path);
 
         $client->update(['logo_path' => null]);
 

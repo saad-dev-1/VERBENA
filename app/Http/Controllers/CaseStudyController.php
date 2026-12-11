@@ -42,6 +42,6 @@ class CaseStudyController extends Controller
 
         return Inertia::render('CaseStudyShow', [
             'caseStudy' => $caseStudy,
-        ]);
+        ])->withViewData(['meta' => \App\Support\PageMeta::for($caseStudy['title'], $caseStudy['excerpt'] ?? null, $caseStudy['slug'])]);
     }
 }
