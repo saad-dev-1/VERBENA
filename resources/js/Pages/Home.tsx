@@ -94,11 +94,11 @@ export default function Home({
                 <div className="absolute -top-48 left-1/2 lg:left-[70%] -translate-x-1/2 w-[900px] max-w-[160vw] h-[700px] rounded-full bg-verbena-gold/[0.11] blur-[150px] pointer-events-none" aria-hidden />
                 <div className="hero-grid absolute inset-0 pointer-events-none" aria-hidden />
 
-                <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 lg:pt-24 lg:pb-24 relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 xl:gap-20 items-center">
+                <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 lg:pt-12 lg:pb-14 xl:pt-14 relative z-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 xl:gap-16 items-center">
                     {/* Text */}
                     <div className="max-w-2xl mx-auto lg:mx-0 min-w-0 flex flex-col items-center lg:items-start text-center lg:text-left">
-                        <div className="inline-flex items-center gap-2.5 border border-verbena-cream/15 bg-verbena-cream/[0.04] rounded-full pl-1.5 pr-4 py-1.5 mb-8">
+                        <div className="inline-flex items-center gap-2.5 border border-verbena-cream/15 bg-verbena-cream/[0.04] rounded-full pl-1.5 pr-4 py-1.5 mb-7">
                             <span className="bg-verbena-gold text-verbena-dark font-mono text-[10px] uppercase tracking-widest rounded-full px-2.5 py-0.5">
                                 New
                             </span>
@@ -115,7 +115,7 @@ export default function Home({
                             </span>
                         </h1>
 
-                        <p className="text-base sm:text-lg xl:text-xl text-verbena-cream/70 max-w-xl mb-9 leading-[1.6]">
+                        <p className="text-base sm:text-lg xl:text-xl text-verbena-cream/70 max-w-xl mb-8 leading-[1.6]">
                             Blogs, social posts and emails for growing businesses, written in your brand voice, edited by people, ready for your approval every month.
                         </p>
 
@@ -135,7 +135,7 @@ export default function Home({
                             </Link>
                         </div>
 
-                        <ul className="mt-8 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2.5 text-sm text-verbena-cream/60">
+                        <ul className="mt-7 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2.5 text-sm text-verbena-cream/60">
                             {['Drafts in about 30 seconds', 'Nothing goes live without you', 'Plans from $400 a month'].map((item) => (
                                 <li key={item} className="flex items-center gap-2">
                                     <span className="w-4 h-4 rounded-full bg-verbena-gold/15 flex items-center justify-center shrink-0" aria-hidden>
@@ -154,7 +154,7 @@ export default function Home({
                     </div>
 
                     {/* How it works */}
-                    <ol data-reveal="whole" className="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-px bg-verbena-cream/10 border border-verbena-cream/10 rounded-xl overflow-hidden text-center">
+                    <ol data-reveal="whole" className="mt-10 sm:mt-12 lg:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-px bg-verbena-cream/10 border border-verbena-cream/10 rounded-xl overflow-hidden text-center">
                         {[
                             { title: 'Your brief', body: 'Topic, audience, goal.' },
                             { title: 'AI drafts it', body: 'In your brand voice.' },

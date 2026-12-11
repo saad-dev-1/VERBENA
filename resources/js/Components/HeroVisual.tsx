@@ -71,7 +71,7 @@ export default function HeroVisual() {
     const done = stage === 'ready' || stage === 'approved';
 
     return (
-        <div className="relative w-full max-w-[520px] mx-auto lg:mx-0 pt-12 pb-10" aria-hidden>
+        <div className="relative w-full max-w-[540px] lg:max-w-[580px] xl:max-w-[600px] mx-auto lg:mx-0 pt-12 pb-10" aria-hidden>
             {/* Glow */}
             <div className="absolute inset-x-6 inset-y-10 bg-verbena-gold/[0.10] blur-[80px] rounded-full pointer-events-none" />
 
@@ -117,10 +117,10 @@ export default function HeroVisual() {
                         </span>
                         <span className="font-mono text-[9px] text-verbena-muted">gemini</span>
                     </div>
-                    <div className="font-serif text-xl leading-snug text-verbena-text mb-3">
+                    <div className="font-serif text-xl lg:text-2xl leading-snug text-verbena-text mb-3">
                         Why we roast on Tuesdays
                     </div>
-                    <p className="text-[13px] leading-relaxed text-verbena-text/80 min-h-[88px]">
+                    <p className="text-[13px] lg:text-sm leading-relaxed text-verbena-text/80 min-h-[88px]">
                         {DRAFT.slice(0, chars)}
                         {stage === 'writing' && (
                             <span className="inline-block w-0.5 h-3.5 bg-verbena-gold ml-0.5 align-middle animate-pulse" />
