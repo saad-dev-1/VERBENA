@@ -97,7 +97,7 @@ export default function Home({
                 <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 lg:pt-12 lg:pb-14 xl:pt-14 relative z-10">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 xl:gap-16 items-center">
                     {/* Text */}
-                    <div className="max-w-2xl mx-auto lg:mx-0 min-w-0 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <div className="max-w-2xl mx-auto lg:mx-0 min-w-0 lg:pt-10 flex flex-col items-center lg:items-start text-center lg:text-left">
                         <div className="inline-flex items-center gap-2.5 border border-verbena-cream/15 bg-verbena-cream/[0.04] rounded-full pl-1.5 pr-4 py-1.5 mb-7">
                             <span className="bg-verbena-gold text-verbena-dark font-mono text-[10px] uppercase tracking-widest rounded-full px-2.5 py-0.5">
                                 New
