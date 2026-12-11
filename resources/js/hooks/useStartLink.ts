@@ -2,7 +2,7 @@ import { usePage } from '@inertiajs/react';
 
 /**
  * Where the "get started" buttons on the public site should go. When sign-ups
- * are closed (the live portfolio demo) they lead to the demo sign-in instead
+ * are closed (as on the live demo) they lead to the demo sign-in instead
  * of a register page that only redirects away.
  */
 export function useStartLink(): { href: string; label: string; open: boolean } {

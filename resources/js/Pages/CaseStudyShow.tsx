@@ -1,5 +1,6 @@
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link } from '@inertiajs/react';
+import ExampleTag from '@/Components/ExampleTag';
 import { ArrowLeft } from 'lucide-react';
 import SEO from '@/Components/SEO';
 import Cover, { PhotoCredit, ogImage } from '@/Components/Cover';
@@ -75,6 +76,7 @@ export default function CaseStudyShow({ caseStudy }: Props) {
                 {caseStudy.industry && (
                     <div className="font-mono text-xs uppercase tracking-[0.25em] text-verbena-gold mb-4">
                         {caseStudy.industry}
+                        <ExampleTag />
                     </div>
                 )}
 

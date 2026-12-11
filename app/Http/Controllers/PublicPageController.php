@@ -13,7 +13,9 @@ class PublicPageController extends Controller
 {
     public function home()
     {
-        $testimonials = Cache::remember('home.testimonials', 600, fn () => Testimonial::approved()
+        // With the demo on, every client is sample data, so its testimonials stay
+        // inside the demo admin and are never shown to visitors as real reviews.
+        $testimonials = config('verbena.demo_enabled') ? [] : Cache::remember('home.testimonials', 600, fn () => Testimonial::approved()
             ->orderByDesc('is_featured')
             ->latest()
             ->take(6)

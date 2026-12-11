@@ -28,8 +28,9 @@ export function useReveal(): void {
             const containers = Array.from(section.children).filter((c) => !isDecoration(c));
             containers.forEach((container) => {
                 Array.from(container.children).forEach((child, i) => {
-                    // A grid of cards: reveal each card in turn instead of the grid as one.
-                    if (/\bgrid\b/.test(child.className) && child.children.length > 1) {
+                    // A grid of cards: reveal each card in turn instead of the grid as one,
+                    // unless it is one joined panel (data-reveal="whole").
+                    if (/\bgrid\b/.test(child.className) && child.children.length > 1 && (child as HTMLElement).dataset.reveal !== 'whole') {
                         Array.from(child.children).forEach((card, j) => add(card, Math.min(j * 90, 450)));
                     } else {
                         add(child, Math.min(i * 70, 280));

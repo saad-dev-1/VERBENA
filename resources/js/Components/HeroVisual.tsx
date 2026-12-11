@@ -71,12 +71,12 @@ export default function HeroVisual() {
     const done = stage === 'ready' || stage === 'approved';
 
     return (
-        <div className="relative w-full max-w-[460px] ml-auto pt-12 pb-10" aria-hidden>
+        <div className="relative w-full max-w-[540px] mx-auto pt-12 pb-10" aria-hidden>
             {/* Glow */}
-            <div className="absolute inset-0 bg-verbena-gold/[0.08] blur-[70px] rounded-full pointer-events-none" />
+            <div className="absolute inset-x-6 inset-y-10 bg-verbena-gold/[0.10] blur-[80px] rounded-full pointer-events-none" />
 
             {/* Floating chip: timing */}
-            <div className="hero-float absolute -left-6 top-0 z-20 hidden sm:flex items-center gap-2 bg-verbena-dark/90 backdrop-blur border border-verbena-cream/10 rounded-full pl-2 pr-3 py-1.5 shadow-xl">
+            <div className="hero-float absolute left-2 sm:-left-10 top-0 z-20 hidden sm:flex items-center gap-2 bg-verbena-dark/90 backdrop-blur border border-verbena-cream/10 rounded-full pl-2 pr-3 py-1.5 shadow-xl">
                 <span className="w-6 h-6 rounded-full bg-verbena-gold/15 flex items-center justify-center">
                     <Clock size={12} className="text-verbena-gold" />
                 </span>
@@ -179,7 +179,7 @@ export default function HeroVisual() {
 
             {/* Floating chip: approval */}
             <div
-                className={`absolute -right-4 bottom-0 z-20 flex items-center gap-2.5 bg-verbena-surface border border-verbena-border rounded-lg pl-2 pr-4 py-2 shadow-xl transition-all duration-500 ${
+                className={`absolute right-2 sm:-right-10 bottom-0 z-20 flex items-center gap-2.5 bg-verbena-surface border border-verbena-border rounded-lg pl-2 pr-4 py-2 shadow-xl transition-all duration-500 ${
                     stage === 'approved' ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
                 }`}
             >

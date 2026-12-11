@@ -1,5 +1,6 @@
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link } from '@inertiajs/react';
+import ExampleTag from '@/Components/ExampleTag';
 import { ArrowRight } from 'lucide-react';
 import SEO from '@/Components/SEO';
 import PageHero, { Accent } from '@/Components/PageHero';
@@ -54,6 +55,7 @@ export default function CaseStudies({ caseStudies }: Props) {
                                 {cs.industry && (
                                     <div className="font-mono text-xs uppercase tracking-widest text-verbena-gold mb-3">
                                         {cs.industry}
+                                        <ExampleTag />
                                     </div>
                                 )}
                                 <h2 className="font-serif text-2xl md:text-3xl text-verbena-text mb-3 leading-tight group-hover:text-verbena-gold-dark transition">
