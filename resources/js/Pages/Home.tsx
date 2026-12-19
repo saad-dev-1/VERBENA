@@ -221,14 +221,17 @@ export default function Home({
                                 </div>
                             </div>
 
+                            <picture>
+                            <source srcSet="/images/product/dashboard.webp" type="image/webp" />
                             <img
                                 src="/images/product/dashboard.jpg"
                                 alt="The Verbena client dashboard: delivered and pending content, recent pieces, the current plan and this month's usage"
-                                width={2160}
-                                height={1350}
-                                loading="lazy"
+                                width={1600}
+                                height={1000}
+                                decoding="async"
                                 className="block w-full h-auto"
                             />
+                            </picture>
                         </div>
                     </div>
                 </div>
