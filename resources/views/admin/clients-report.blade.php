@@ -420,7 +420,7 @@
     </div>
 
     <!-- Auto-print trigger -->
-    <script>
+    <script nonce="{{ Vite::cspNonce() }}">
         window.addEventListener('load', function () {
             setTimeout(function () {
                 window.print();

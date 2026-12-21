@@ -32,7 +32,7 @@ class PaymentSubmissionController extends Controller
         }
 
         $submissions = PaymentSubmission::where('client_id', $client->id)
-            ->with(['invoice', 'reviewer'])
+            ->with(['invoice', 'reviewer:id,name'])
             ->latest()
             ->take(50)
             ->get();

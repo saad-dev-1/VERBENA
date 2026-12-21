@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HidesRealDataFromDemo;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -20,6 +21,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Subscription extends Model
 {
+    use HidesRealDataFromDemo;
+
     protected $fillable = [
         'client_id', 'plan', 'price', 'status',
         'starts_at', 'renews_at', 'cancelled_at',

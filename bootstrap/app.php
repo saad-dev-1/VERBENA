@@ -11,7 +11,13 @@ $app = Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+
+        // Changing a password signs that account out on every other device.
+        $middleware->authenticateSessions();
+
         $middleware->web(append: [
+            \App\Http\Middleware\EndExpiredImpersonation::class,
             \App\Http\Middleware\HandleInertiaRequests::class,
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
             \App\Http\Middleware\DemoReadOnly::class,

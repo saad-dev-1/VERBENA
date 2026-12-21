@@ -19,13 +19,14 @@ import {
 import ToastContainer from '@/Components/ToastContainer';
 import FlashHandler from '@/Components/FlashHandler';
 import DemoBanner from '@/Components/DemoBanner';
+import ImpersonationBanner from '@/Components/ImpersonationBanner';
 
 interface Props extends PropsWithChildren {
     header?: ReactNode;
 }
 
 export default function AdminLayout({ header, children }: Props) {
-    const { auth, impersonating } = usePage().props as any;
+    const { auth } = usePage().props as any;
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
@@ -59,23 +60,7 @@ export default function AdminLayout({ header, children }: Props) {
 
             <div className="min-h-screen bg-verbena-bg flex flex-col">
                 <DemoBanner />
-                {/* Impersonation Banner */}
-                {impersonating && (
-                    <div className="bg-red-500 text-white px-3 sm:px-6 py-2 text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shrink-0 z-50">
-                        <div className="flex items-center gap-2">
-                            <Shield size={16} className="shrink-0" />
-                            <span>You are impersonating a client account.</span>
-                        </div>
-                        <Link
-                            href="/admin/stop-impersonating"
-                            method="post"
-                            as="button"
-                            className="underline hover:no-underline font-medium whitespace-nowrap"
-                        >
-                            Return to Admin
-                        </Link>
-                    </div>
-                )}
+                <ImpersonationBanner />
 
                 <div className="flex flex-1 min-h-0 w-full">
                     {/* Sidebar */}

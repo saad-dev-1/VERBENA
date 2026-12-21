@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Impersonation;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -46,6 +47,11 @@ class EnsureClientPermission
 
         if (!$client) {
             abort(403, 'No client account is associated with your profile.');
+        }
+
+        // A suspended client can still reach billing and support, nothing else.
+        if ($client->status === 'suspended' && ! Impersonation::active() && ! $request->routeIs('billing*', 'support*')) {
+            return redirect()->route('support')->with('error', 'Your account is suspended. Please contact support to reactivate it.');
         }
 
         // No permission keyword → just require client access

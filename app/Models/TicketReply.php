@@ -2,11 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HidesRealDataFromDemo;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TicketReply extends Model
 {
+    use HidesRealDataFromDemo;
+
+    protected static function onlySampleData(Builder $query): void
+    {
+        $query->whereIn($query->qualifyColumn('support_ticket_id'), SupportTicket::query()->select('id'));
+    }
+
     protected $fillable = [
         'support_ticket_id', 'user_id', 'message', 'is_admin',
         'attachment_path', 'attachment_name', 'is_internal',

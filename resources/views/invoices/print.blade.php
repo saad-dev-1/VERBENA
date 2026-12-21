@@ -133,7 +133,7 @@
         </div>
     </div>
 
-    <script>
+    <script nonce="{{ Vite::cspNonce() }}">
         // Auto-trigger print dialog
         window.onload = function() {
             setTimeout(function() { window.print(); }, 300);

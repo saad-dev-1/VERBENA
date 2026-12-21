@@ -76,7 +76,7 @@ If you want to build something similar, a few things are worth knowing.
 - **Infrastructure:** queued generation, scheduled renewals and invoices, automated backups (spatie/laravel-backup)
 - **Email:** Resend or any SMTP provider
 - **Analytics:** Google Analytics 4 with custom events
-- **Tests:** 54 feature tests covering billing, plan limits, private files, the AI service, the demo and every page
+- **Tests:** 71 tests covering billing, plan limits, private files, security, the AI service, the demo and every page
 
 ---
 

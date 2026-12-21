@@ -50,6 +50,7 @@ export default function Settings({ client, notificationPreferences }: Props) {
         email: user?.email || '',
         company_name: client?.company_name || '',
         website: client?.website || '',
+        current_password: '',
     });
 
     const passwordForm = useForm({
@@ -82,7 +83,7 @@ export default function Settings({ client, notificationPreferences }: Props) {
 
     const handleProfileSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        profileForm.post('/settings/profile', { preserveScroll: true });
+        profileForm.post('/settings/profile', { preserveScroll: true, onSuccess: () => profileForm.reset('current_password') });
     };
 
     const handlePasswordSubmit = (e: React.FormEvent) => {
@@ -223,6 +224,21 @@ export default function Settings({ client, notificationPreferences }: Props) {
                                     />
                                     {profileForm.errors.email && <div className="text-red-600 text-xs mt-2">{profileForm.errors.email}</div>}
                                 </div>
+                                {profileForm.data.email !== user?.email && (
+                                    <div>
+                                        <label htmlFor="profile-current-password" className="font-mono text-xs uppercase tracking-widest text-verbena-muted block mb-2">Current password</label>
+                                        <input
+                                            id="profile-current-password"
+                                            type="password"
+                                            autoComplete="current-password"
+                                            value={profileForm.data.current_password}
+                                            onChange={(e) => profileForm.setData('current_password', e.target.value)}
+                                            className="w-full border border-verbena-border rounded-md px-4 py-3 bg-verbena-bg text-verbena-text focus:border-verbena-gold focus:outline-none transition text-sm md:text-base"
+                                        />
+                                        <div className="text-verbena-muted text-xs mt-2">Needed to change your email.</div>
+                                        {profileForm.errors.current_password && <div className="text-red-600 text-xs mt-2">{profileForm.errors.current_password}</div>}
+                                    </div>
+                                )}
                                 <div>
                                     <label className="font-mono text-xs uppercase tracking-widest text-verbena-muted block mb-2">Company</label>
                                     <input

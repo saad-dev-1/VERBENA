@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Invoice;
-use Illuminate\Support\Facades\Auth;
+use App\Support\Impersonation;
 use Inertia\Inertia;
 
 class ClientController extends Controller
@@ -59,30 +59,23 @@ class ClientController extends Controller
             return back()->withErrors(['error' => 'Client user not found.']);
         }
 
-        session([
-            'impersonator_id' => Auth::id(),
-            'impersonating' => true,
-            'impersonating_since' => now()->timestamp,
-        ]);
+        if ($client->user->is_admin) {
+            return back()->withErrors(['error' => 'Admin accounts cannot be impersonated.']);
+        }
 
-        Auth::login($client->user);
+        Impersonation::start($client->user);
 
         return redirect('/dashboard')->with('success', 'Now viewing as '.$client->user->name);
     }
 
+    /** Open to any signed-in user: while impersonating, the admin is signed in as the client. */
     public function stopImpersonating()
     {
-        $adminId = session('impersonator_id');
+        abort_unless(Impersonation::active(), 403);
 
-        session()->forget(['impersonator_id', 'impersonating', 'impersonating_since']);
-
-        if (! $adminId) {
-            return redirect('/admin/dashboard');
-        }
-
-        Auth::loginUsingId($adminId);
-
-        return redirect('/admin/dashboard')->with('success', 'Returned to admin account.');
+        return Impersonation::stop()
+            ? redirect('/admin/dashboard')->with('success', 'Returned to admin account.')
+            : redirect('/login');
     }
 
     public function exportClients()
@@ -145,10 +138,10 @@ class ClientController extends Controller
 
                 fputcsv($file, [
                     '#'.str_pad($client->id, 4, '0', STR_PAD_LEFT),
-                    $client->company_name,
-                    $client->user?->name ?? '—',
-                    $client->user?->email ?? '—',
-                    $client->industry ?? '—',
+                    $this->csvText($client->company_name),
+                    $this->csvText($client->user?->name),
+                    $this->csvText($client->user?->email),
+                    $this->csvText($client->industry),
                     $sub?->plan ? ucfirst($sub->plan) : 'No Plan',
                     $sub?->price ? '$'.number_format($sub->price).'/mo' : '—',
                     ucfirst($client->status),
@@ -169,6 +162,14 @@ class ClientController extends Controller
         };
 
         return response()->stream($callback, 200, $headers);
+    }
+
+    /** Stops a spreadsheet from running client-typed text as a formula. */
+    private function csvText(?string $value): string
+    {
+        $value ??= '—';
+
+        return preg_match('/^\s*[=+\-@]/', $value) ? "'".$value : $value;
     }
 
     public function clientsPdfReport()

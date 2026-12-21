@@ -2,16 +2,21 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HidesRealDataFromDemo;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 class ContentPiece extends Model
 {
+    use HidesRealDataFromDemo;
+
     protected $fillable = [
         'client_id', 'type', 'title', 'slug', 'excerpt', 'body',
         'word_count', 'status', 'is_public', 'ai_model', 'ai_prompt', 'published_at',
     ];
+
+    protected $hidden = ['ai_prompt'];
 
     protected $casts = [
         'published_at' => 'datetime',

@@ -70,7 +70,7 @@ class DemoStore
             // Clients cascade to their content, requests, invoices, tickets and testimonials.
             Client::whereIn('user_id', User::where('is_demo', true)->pluck('id'))->delete();
             User::where('is_demo', true)->whereNotIn('id', [$owner->id, $admin->id])->delete();
-            ContactMessage::where('email', 'like', '%@verbena.demo')->delete();
+            ContactMessage::where('email', 'like', '%'.ContactMessage::SAMPLE_DOMAIN)->delete();
             CaseStudy::whereIn('slug', self::CASE_STUDY_SLUGS)->delete();
 
             $lumen = $this->makeClient($owner, [

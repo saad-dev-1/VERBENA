@@ -26,6 +26,8 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+            // The email resets the password, so changing it takes the password.
+            'current_password' => [Rule::requiredIf($this->input('email') !== $this->user()->email), 'nullable', 'current_password'],
         ];
     }
 }

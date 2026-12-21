@@ -48,7 +48,8 @@ class RegisteredUserController extends Controller
 
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|lowercase|email|max:255|unique:' . User::class,
+            // The sample accounts' domain is reserved.
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'not_regex:/verbena\.demo$/i', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'ref' => 'nullable|string|max:16',
             'invitation' => 'nullable|string|max:128',

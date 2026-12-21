@@ -30,7 +30,7 @@
         <!-- Google Analytics 4 -->
         @php $ga4Id = config('services.ga4.id'); @endphp
         @if($ga4Id)
-            <script>
+            <script nonce="{{ Vite::cspNonce() }}">
                 // Analytics only loads when the browser does not send Do Not Track (see the Cookie Policy).
                 if (navigator.doNotTrack !== '1' && window.doNotTrack !== '1') {
                     var ga = document.createElement('script');
@@ -48,7 +48,7 @@
         @endif
 
         <!-- Scripts -->
-        @routes
+        @routes(nonce: Vite::cspNonce())
         @viteReactRefresh
         @vite(['resources/js/app.tsx', "resources/js/Pages/{$page['component']}.tsx"])
         @inertiaHead

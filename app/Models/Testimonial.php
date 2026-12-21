@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HidesRealDataFromDemo;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Testimonial extends Model
 {
+    use HidesRealDataFromDemo;
+
     protected $fillable = [
         'client_id', 'user_id', 'content', 'rating',
         'author_name', 'author_role', 'company_name',

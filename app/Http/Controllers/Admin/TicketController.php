@@ -46,7 +46,7 @@ class TicketController extends Controller
         $ticket = SupportTicket::with(['client.user', 'replies.user'])->findOrFail($id);
 
         return Inertia::render('Admin/TicketShow', [
-            'ticket' => $ticket,
+            'ticket' => $ticket->makeVisible('internal_notes'),
         ]);
     }
 

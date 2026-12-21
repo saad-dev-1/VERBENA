@@ -40,6 +40,8 @@ class NewPasswordController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        $request->merge(['email' => strtolower(trim($request->input('email')))]);
+
         // Here we will attempt to reset the user's password. If it is successful we
         // will update the password on an actual user model and persist it to the
         // database. Otherwise we will parse the error and return the response.
@@ -63,7 +65,8 @@ class NewPasswordController extends Controller
         }
 
         throw ValidationException::withMessages([
-            'email' => [trans($status)],
+            // The same message for a wrong email or a wrong token.
+            'email' => [trans(Password::INVALID_TOKEN)],
         ]);
     }
 }

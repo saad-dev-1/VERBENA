@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\DemoStore;
+use App\Support\Impersonation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -28,6 +29,7 @@ class DemoController extends Controller
 
         $demo->refreshIfStale();
 
+        Impersonation::forget();
         Auth::guard('web')->logout();
         Auth::login($user);
         $request->session()->regenerate();

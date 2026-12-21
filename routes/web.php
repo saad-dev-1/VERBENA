@@ -63,8 +63,8 @@ Route::get('/sitemap.xml', [PublicPageController::class, 'sitemap'])->name('site
 Route::post('/demo/client', [DemoController::class, 'client'])->middleware('throttle:10,1')->name('demo.client');
 Route::post('/demo/admin', [DemoController::class, 'admin'])->middleware('throttle:10,1')->name('demo.admin');
 
-Route::get('/team/accept/{token}', [InvitationController::class, 'show'])->name('team.accept');
-Route::post('/team/accept/{token}', [InvitationController::class, 'accept'])->name('team.accept.submit');
+Route::get('/team/accept/{token}', [InvitationController::class, 'show'])->middleware('throttle:30,1')->name('team.accept');
+Route::post('/team/accept/{token}', [InvitationController::class, 'accept'])->middleware('throttle:30,1')->name('team.accept.submit');
 
 // ============================================
 // AUTHENTICATED CLIENT ROUTES
@@ -72,7 +72,7 @@ Route::post('/team/accept/{token}', [InvitationController::class, 'accept'])->na
 
 Route::middleware(['auth', 'client.access'])->group(function () {
 
-    Route::post('/testimonials', [TestimonialController::class, 'store'])->name('testimonials.store');
+    Route::post('/testimonials', [TestimonialController::class, 'store'])->middleware('throttle:submissions')->name('testimonials.store');
     Route::get('/referrals', [ReferralController::class, 'index'])->name('referrals');
 
     // ----------------------------------------
@@ -99,7 +99,7 @@ Route::middleware(['auth', 'client.access'])->group(function () {
             ->name('content.generate');
 
         Route::post('/content/{content}/request-changes', [ContentGenerationController::class, 'requestChanges'])
-            ->name('content.requestChanges');
+            ->middleware('throttle:submissions')->name('content.requestChanges');
     });
 
     // Content — Approve / Publish
@@ -134,12 +134,12 @@ Route::middleware(['auth', 'client.access'])->group(function () {
     Route::middleware('client.permission:manage_billing')->group(function () {
         Route::get('/billing', [BillingController::class, 'index'])->name('billing');
 
-        Route::post('/billing/upgrade', [SubscriptionController::class, 'upgrade'])->name('billing.upgrade');
+        Route::post('/billing/upgrade', [SubscriptionController::class, 'upgrade'])->middleware('throttle:submissions')->name('billing.upgrade');
         Route::post('/billing/cancel', [SubscriptionController::class, 'cancel'])->name('billing.cancel');
         Route::post('/billing/resume', [SubscriptionController::class, 'resume'])->name('billing.resume');
         Route::get('/billing/invoices/{invoice}/download', [BillingController::class, 'downloadInvoice'])->name('billing.invoice.download');
 
-        Route::post('/billing/payment-submissions', [PaymentSubmissionController::class, 'store'])->name('billing.payment-submissions.store');
+        Route::post('/billing/payment-submissions', [PaymentSubmissionController::class, 'store'])->middleware('throttle:submissions')->name('billing.payment-submissions.store');
         Route::get('/billing/payment-submissions', [PaymentSubmissionController::class, 'index'])->name('billing.payment-submissions.index');
     });
 
@@ -148,15 +148,15 @@ Route::middleware(['auth', 'client.access'])->group(function () {
     // ----------------------------------------
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
 
-    Route::post('/settings/profile', [SettingsController::class, 'updateProfile'])->name('settings.profile');
-    Route::post('/settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password');
+    Route::post('/settings/profile', [SettingsController::class, 'updateProfile'])->middleware('throttle:sensitive')->name('settings.profile');
+    Route::post('/settings/password', [SettingsController::class, 'updatePassword'])->middleware('throttle:sensitive')->name('settings.password');
     Route::post('/settings/notifications', [SettingsController::class, 'updateNotifications'])->name('settings.notifications');
 
     Route::middleware('client.permission:manage_brand')->group(function () {
         Route::post('/settings/brand', [SettingsController::class, 'updateBrand'])->name('settings.brand');
-        Route::post('/settings/logo', [SettingsController::class, 'uploadLogo'])->name('settings.logo.upload');
+        Route::post('/settings/logo', [SettingsController::class, 'uploadLogo'])->middleware('throttle:submissions')->name('settings.logo.upload');
         Route::delete('/settings/logo', [SettingsController::class, 'deleteLogo'])->name('settings.logo.delete');
-        Route::post('/settings/style-guide', [SettingsController::class, 'uploadStyleGuide'])->name('settings.styleGuide.upload');
+        Route::post('/settings/style-guide', [SettingsController::class, 'uploadStyleGuide'])->middleware('throttle:submissions')->name('settings.styleGuide.upload');
         Route::delete('/settings/style-guide', [SettingsController::class, 'deleteStyleGuide'])->name('settings.styleGuide.delete');
         Route::post('/settings/brand-colors', [SettingsController::class, 'updateBrandColors'])->name('settings.brandColors.update');
     });
@@ -166,10 +166,10 @@ Route::middleware(['auth', 'client.access'])->group(function () {
     // ----------------------------------------
     Route::middleware('client.permission:manage_team')->group(function () {
         Route::get('/team', [TeamController::class, 'index'])->name('team');
-        Route::post('/team/invite', [TeamController::class, 'invite'])->name('team.invite');
+        Route::post('/team/invite', [TeamController::class, 'invite'])->middleware('throttle:submissions')->name('team.invite');
         Route::post('/team/{id}/role', [TeamController::class, 'updateRole'])->name('team.updateRole');
         Route::delete('/team/{id}', [TeamController::class, 'remove'])->name('team.remove');
-        Route::post('/team/{id}/resend', [TeamController::class, 'resend'])->name('team.resend');
+        Route::post('/team/{id}/resend', [TeamController::class, 'resend'])->middleware('throttle:submissions')->name('team.resend');
         Route::delete('/team/{id}/cancel', [TeamController::class, 'cancel'])->name('team.cancel');
     });
 
@@ -178,17 +178,17 @@ Route::middleware(['auth', 'client.access'])->group(function () {
     // ----------------------------------------
     Route::get('/support', [SupportTicketController::class, 'index'])->name('support');
     Route::get('/support/create', [SupportTicketController::class, 'create'])->name('support.create');
-    Route::post('/support', [SupportTicketController::class, 'store'])->name('support.store');
+    Route::post('/support', [SupportTicketController::class, 'store'])->middleware('throttle:submissions')->name('support.store');
     Route::get('/support/{id}', [SupportTicketController::class, 'show'])->name('support.show');
-    Route::post('/support/{id}/reply', [SupportTicketController::class, 'reply'])->name('support.reply');
+    Route::post('/support/{id}/reply', [SupportTicketController::class, 'reply'])->middleware('throttle:submissions')->name('support.reply');
     Route::post('/support/{id}/rate', [SupportTicketController::class, 'rate'])->name('support.rate');
 });
 
 // PROFILE ROUTES (Breeze)
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::patch('/profile', [ProfileController::class, 'update'])->middleware('throttle:sensitive')->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->middleware('throttle:sensitive')->name('profile.destroy');
 
     // Private client documents: the controller checks who may see each one.
     Route::get('/files/payment-proofs/{submission}', [FileController::class, 'paymentProof'])->name('files.paymentProof');
@@ -201,6 +201,10 @@ Route::middleware('auth')->group(function () {
 // ADMIN ROUTES
 // ============================================
 
+Route::post('/admin/stop-impersonating', [Admin\ClientController::class, 'stopImpersonating'])
+    ->middleware('auth')
+    ->name('admin.stopImpersonating');
+
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [Admin\DashboardController::class, 'dashboard'])->name('dashboard');
 
@@ -209,7 +213,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/clients/report', [Admin\ClientController::class, 'clientsPdfReport'])->name('clients.report');
     Route::post('/clients/{client}/impersonate', [Admin\ClientController::class, 'impersonate'])->name('clients.impersonate');
     Route::post('/clients/{client}/toggle-status', [Admin\ClientController::class, 'toggleClientStatus'])->name('clients.toggleStatus');
-    Route::post('/stop-impersonating', [Admin\ClientController::class, 'stopImpersonating'])->name('stopImpersonating');
 
     Route::get('/content', [Admin\ContentController::class, 'content'])->name('content');
     Route::post('/content/bulk-action', [Admin\ContentController::class, 'bulkContentAction'])->name('content.bulkAction');

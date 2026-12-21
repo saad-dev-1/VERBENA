@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HidesRealDataFromDemo;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -9,6 +11,13 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Client extends Model
 {
+    use HidesRealDataFromDemo;
+
+    protected static function onlySampleData(Builder $query): void
+    {
+        $query->whereIn($query->qualifyColumn('id'), self::demoClientIds());
+    }
+
     protected $fillable = [
         'user_id', 'company_name', 'website', 'industry',
         'brand_tone', 'brand_keywords', 'brand_avoid_words',

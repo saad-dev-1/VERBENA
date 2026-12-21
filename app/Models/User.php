@@ -13,7 +13,6 @@ use Illuminate\Notifications\Notifiable;
     'name',
     'email',
     'password',
-    'is_admin',
     'notification_preferences',
     'onboarding_completed_at',
     'welcome_modal_seen',
@@ -33,6 +32,11 @@ class User extends Authenticatable
         'marketing_emails' => false,
         'renewal_reminders' => true,
     ];
+
+    public function setEmailAttribute(string $email): void
+    {
+        $this->attributes['email'] = strtolower(trim($email));
+    }
 
     protected function casts(): array
     {

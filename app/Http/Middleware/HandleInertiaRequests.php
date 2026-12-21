@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Impersonation;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -16,16 +17,6 @@ class HandleInertiaRequests extends Middleware
 
     public function share(Request $request): array
     {
-        $impersonating = session('impersonating', false);
-        $impersonatingSince = session('impersonating_since');
-
-        if ($impersonating && $impersonatingSince) {
-            if (now()->timestamp - $impersonatingSince > 7200) {
-                session()->forget(['impersonating', 'impersonator_id', 'impersonating_since']);
-                $impersonating = false;
-            }
-        }
-
         /** @var \App\Models\User|null $user */
         $user = $request->user();
         $client = $user?->client();
@@ -52,7 +43,7 @@ class HandleInertiaRequests extends Middleware
                 // Back-compat: keep the top-level helper that older components may use
                 'canManageTeam' => $permissions['canManageTeam'],
             ],
-            'impersonating' => $impersonating,
+            'impersonating' => Impersonation::active(),
             'contactEmail' => config('verbena.contact_email'),
             'demo' => [
                 'enabled' => (bool) config('verbena.demo_enabled'),

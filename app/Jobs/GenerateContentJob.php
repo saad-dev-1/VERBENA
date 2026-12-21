@@ -68,7 +68,7 @@ class GenerateContentJob implements ShouldQueue
                 $user = $client->user;
                 if ($user && $user->email && $user->wantsNotification('new_content_ready')) {
                     Mail::to($user->email)->send(new ContentReadyMail($contentPiece));
-                    Log::info("Content ready email sent to {$user->email}");
+                    Log::info('Content ready email sent', ['user_id' => $user->id]);
                 } else {
                     Log::info('Content ready email skipped (user preference disabled or no email)');
                 }

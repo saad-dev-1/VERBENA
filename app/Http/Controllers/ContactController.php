@@ -14,7 +14,7 @@ class ContactController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
+            'email' => ['required', 'email', 'max:255', 'not_regex:/'.preg_quote(ContactMessage::SAMPLE_DOMAIN, '/').'$/i'],
             'message' => 'required|string|max:5000',
         ]);
 
@@ -28,8 +28,7 @@ class ContactController extends Controller
 
         // Send email notification to admin
         try {
-            $adminEmail = env('MAIL_FROM_ADDRESS', 'admin@verbena.test');
-            Mail::to($adminEmail)->send(new NewContactMessageMail($contactMessage));
+            Mail::to(config('mail.from.address'))->send(new NewContactMessageMail($contactMessage));
         } catch (\Exception $e) {
             Log::warning('Contact form email failed', ['error' => $e->getMessage()]);
         }

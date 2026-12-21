@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HidesRealDataFromDemo;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PaymentSubmission extends Model
 {
+    use HidesRealDataFromDemo;
+
     protected $fillable = [
         'client_id',
         'invoice_id',

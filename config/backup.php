@@ -23,6 +23,11 @@ return [
                 ],
 
                 'exclude' => [
+                    // Secrets and history do not belong in a backup zip.
+                    base_path('.env'),
+                    base_path('.env.backup'),
+                    base_path('.env.local'),
+                    base_path('.git'),
                     base_path('vendor'),
                     base_path('node_modules'),
                     storage_path('framework'),
@@ -83,7 +88,7 @@ return [
         'notifiable' => Notifiable::class,
 
         'mail' => [
-            'to' => env('BACKUP_NOTIFICATION_EMAIL', 'sa1717595@gmail.com'),
+            'to' => env('BACKUP_NOTIFICATION_EMAIL', env('MAIL_FROM_ADDRESS', 'hello@example.com')),
 
             'from' => [
                 'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),

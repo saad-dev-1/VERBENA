@@ -2,12 +2,21 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HidesRealDataFromDemo;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Referral extends Model
 {
+    use HidesRealDataFromDemo;
+
+    protected static function onlySampleData(Builder $query): void
+    {
+        $query->whereIn($query->qualifyColumn('referrer_client_id'), self::demoClientIds());
+    }
+
     protected $fillable = [
         'referrer_client_id',
         'referred_client_id',

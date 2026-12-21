@@ -16,6 +16,9 @@ class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
+        // These accounts use a password printed in this file.
+        abort_if(app()->isProduction(), 403, 'The sample accounts are for local development only.');
+
         $this->command->info('🌱 Seeding demo data...');
 
         $admin = User::where('is_admin', true)->first();

@@ -21,6 +21,7 @@ export default function UpdateProfileInformation({
         useForm({
             name: user.name,
             email: user.email,
+            current_password: '',
         });
 
     const submit: FormEventHandler = (e) => {
@@ -73,6 +74,23 @@ export default function UpdateProfileInformation({
 
                     <InputError className="mt-2" message={errors.email} />
                 </div>
+
+                {data.email !== user.email && (
+                    <div>
+                        <InputLabel htmlFor="profile_current_password" value="Current password (needed to change your email)" />
+
+                        <TextInput
+                            id="profile_current_password"
+                            type="password"
+                            className="mt-1 block w-full"
+                            value={data.current_password}
+                            onChange={(e) => setData('current_password', e.target.value)}
+                            autoComplete="current-password"
+                        />
+
+                        <InputError className="mt-2" message={errors.current_password} />
+                    </div>
+                )}
 
                 {mustVerifyEmail && user.email_verified_at === null && (
                     <div>

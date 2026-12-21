@@ -78,7 +78,7 @@ class SupportTicketController extends Controller
         }
 
         // Load ONLY public replies (hide internal notes from client)
-        $ticket->load(['publicReplies.user']);
+        $ticket->load(['publicReplies.user:id,name']);
 
         // Rename `public_replies` to `replies` for frontend
         $ticket->setRelation('replies', $ticket->publicReplies);
