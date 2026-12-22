@@ -132,7 +132,7 @@ export default function Pricing() {
                             { q: 'How fast is delivery?', a: 'First batch within 7 days. After that, we follow a monthly schedule.' },
                             { q: 'Do you handle SEO?', a: 'Yes. Full SEO optimization is included in Growth and Premium packages.' },
                             { q: 'Is AI content original?', a: 'Every draft is written fresh from your brief and brand guide, then edited by a person before it reaches you. You approve every piece before it is published.' },
-                            { q: 'How do I pay?', a: 'By bank transfer or a mobile wallet such as JazzCash. Send the transaction reference from the Billing page and your plan updates as soon as we confirm it.' },
+                            { q: 'How do I pay?', a: 'Right now we take manual payments only: Easypaisa or NayaPay. Send the payment, then the transaction reference from the Billing page, and your plan updates as soon as we confirm it. Card payments are coming soon.' },
                             { q: 'Can I change plans?', a: 'Yes. Moving to a smaller plan applies right away. A bigger plan starts once the difference is paid.' },
                             { q: 'Is there a setup fee?', a: 'No. Just the monthly subscription. No hidden charges.' },
                         ].map((item, i) => (

@@ -478,6 +478,9 @@ function PaymentSubmitModal({
                         <div className="text-xs text-verbena-muted mt-1">
                             Invoice {invoice.invoice_number} · ${invoice.amount}.00
                         </div>
+                        <div className="text-xs text-verbena-muted mt-1">
+                            Manual payments only for now. Card payments are coming soon.
+                        </div>
                     </div>
                     <button onClick={onClose} className="text-verbena-muted hover:text-verbena-text transition w-8 h-8 flex items-center justify-center">
                         <X size={20} />
