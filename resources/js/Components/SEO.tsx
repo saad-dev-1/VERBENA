@@ -12,7 +12,7 @@ interface SEOProps {
 export default function SEO({
     title,
     description = 'Verbena — AI-native content studio. We write blogs, social media, and emails for businesses that want measurable growth.',
-    image = '/og-image.png',
+    image = '/images/product/dashboard.jpg',
     url,
     type = 'website',
     keywords,

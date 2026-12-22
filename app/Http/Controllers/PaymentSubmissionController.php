@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
 class PaymentSubmissionController extends Controller
@@ -25,7 +26,7 @@ class PaymentSubmissionController extends Controller
         $user = Auth::user();
         $client = $user->client();
 
-        if (!$client) {
+        if (! $client) {
             return Inertia::render('Billing', [
                 'submissions' => [],
             ]);
@@ -49,20 +50,21 @@ class PaymentSubmissionController extends Controller
         $user = Auth::user();
         $client = $user->client();
 
-        if (!$client) {
+        if (! $client) {
             return back()->withErrors(['error' => 'Client profile not found.']);
         }
 
-        if (!$user->canManageBilling($client)) {
+        if (! $user->canManageBilling($client)) {
             abort(403, 'You do not have permission to submit payments.');
         }
 
         $validated = $request->validate([
             'invoice_id' => 'required|exists:invoices,id',
-            'method' => 'required|in:bank_transfer,jazzcash,easypaisa,payoneer,wise,other',
+            // Only an account that is shown on the Billing page.
+            'method' => ['required', Rule::in(array_keys(array_filter(config('verbena.payment.methods'), fn ($m) => $m['enabled'])))],
             'reference_number' => 'nullable|string|max:255',
             'client_notes' => 'nullable|string|max:1000',
-            'proof' => 'nullable|file|max:' . (config('verbena.payment.proof_max_size', 5120)) . '|mimes:' . config('verbena.payment.proof_mimes', 'jpg,jpeg,png,pdf,webp'),
+            'proof' => 'nullable|file|max:'.(config('verbena.payment.proof_max_size', 5120)).'|mimes:'.config('verbena.payment.proof_mimes', 'jpg,jpeg,png,pdf,webp'),
         ]);
 
         $invoice = Invoice::findOrFail($validated['invoice_id']);
@@ -90,7 +92,7 @@ class PaymentSubmissionController extends Controller
         if ($request->hasFile('proof')) {
             $file = $request->file('proof');
             $proofName = $file->getClientOriginalName();
-            $proofPath = PrivateFiles::store($file, 'payment-proofs/' . $client->id, 'proof');
+            $proofPath = PrivateFiles::store($file, 'payment-proofs/'.$client->id, 'proof');
         }
 
         $submission = PaymentSubmission::create([
@@ -108,7 +110,7 @@ class PaymentSubmissionController extends Controller
         ]);
 
         // Notify all admins
-        $admins = User::where('is_admin', true)->get();
+        $admins = User::where('is_admin', true)->where('is_demo', false)->get();
         foreach ($admins as $admin) {
             try {
                 Mail::to($admin->email)->send(new PaymentSubmittedMail($submission));

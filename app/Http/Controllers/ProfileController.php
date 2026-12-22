@@ -35,7 +35,12 @@ class ProfileController extends Controller
             $request->user()->email_verified_at = null;
         }
 
+        $emailChanged = $request->user()->isDirty('email');
         $request->user()->save();
+
+        if ($emailChanged) {
+            $request->user()->sendEmailVerificationNotification();
+        }
 
         return Redirect::route('profile.edit');
     }

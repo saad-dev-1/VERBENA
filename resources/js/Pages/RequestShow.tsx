@@ -1,5 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, router } from '@inertiajs/react';
+import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { Check, ArrowRight, Sparkles } from 'lucide-react';
 
@@ -11,6 +12,7 @@ interface ContentRequest {
     status: string;
     error_message: string | null;
     content_piece_id: number | null;
+    is_ai_generated?: boolean;
     created_at: string;
 }
 
@@ -39,6 +41,26 @@ export default function RequestShow({ request, userEmail }: Props) {
 
         return () => clearInterval(interval);
     }, [status]);
+
+    // On hosts with no queue worker the draft is written when this page asks
+    // for it; elsewhere the call just returns the current status.
+    useEffect(() => {
+        if (!request.is_ai_generated || request.status !== 'in_progress') return;
+
+        axios
+            .post(`/requests/${request.id}/generate`)
+            .then(({ data }) => {
+                setStatus(data.status);
+                setErrorMessage(data.error_message);
+                if (data.status === 'completed' && data.content_piece_id) {
+                    setProgress(100);
+                    setTimeout(() => router.visit(`/content/${data.content_piece_id}`), 400);
+                }
+            })
+            .catch(() => {
+                // The status poll below keeps checking.
+            });
+    }, [request.id]);
 
     // Polling for status
     useEffect(() => {

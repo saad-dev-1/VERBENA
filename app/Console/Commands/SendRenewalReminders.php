@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Mail;
 class SendRenewalReminders extends Command
 {
     protected $signature = 'subscriptions:send-reminders {--days=3}';
+
     protected $description = 'Send renewal reminder emails N days before renewal';
 
     public function handle(): int
@@ -34,33 +35,35 @@ class SendRenewalReminders extends Command
         foreach ($subscriptions as $subscription) {
             $user = $subscription->client?->user;
 
-            if (!$user || !$user->email) {
+            if (! $user || ! $user->email) {
                 $skipped++;
+
                 continue;
             }
 
             // Check if user wants notifications
-            if (!$user->wantsNotification('renewal_reminders')) {
-    $skipped++;
-    continue;
-}
+            if (! $user->wantsNotification('renewal_reminders')) {
+                $skipped++;
+
+                continue;
+            }
 
             try {
                 Mail::to($user->email)->send(new RenewalReminderMail($subscription));
 
                 Log::info('Renewal reminder sent', [
                     'subscription_id' => $subscription->id,
-                    'email' => $user->email,
+                    'user_id' => $user->id,
                 ]);
 
-                $this->info("✓ Reminder sent to {$user->email}");
+                $this->info("✓ Reminder sent for subscription #{$subscription->id}");
                 $sent++;
             } catch (\Exception $e) {
                 Log::warning('Renewal reminder failed', [
                     'subscription_id' => $subscription->id,
                     'error' => $e->getMessage(),
                 ]);
-                $this->error("✗ Failed for {$user->email}: {$e->getMessage()}");
+                $this->error("✗ Failed for subscription #{$subscription->id}");
             }
         }
 

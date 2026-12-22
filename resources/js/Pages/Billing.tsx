@@ -1,5 +1,5 @@
 import AppLayout from '@/Layouts/AppLayout';
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import { X, Lock, Upload, CheckCircle2, Clock, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import { trackUpgrade, trackCancel } from '@/lib/analytics';
@@ -438,7 +438,8 @@ function PaymentSubmitModal({
     onClose: () => void;
 }) {
     const availableMethods = Object.entries(paymentMethods).filter(([, c]) => c.enabled);
-    const [method, setMethod] = useState(availableMethods[0]?.[0] ?? 'bank_transfer');
+    const [method, setMethod] = useState(availableMethods[0]?.[0] ?? '');
+    const { contactEmail } = usePage().props as any;
     const [reference, setReference] = useState('');
     const [notes, setNotes] = useState('');
     const [proof, setProof] = useState<File | null>(null);
@@ -485,6 +486,12 @@ function PaymentSubmitModal({
 
                 <form onSubmit={handleSubmit} className="p-4 md:p-6 space-y-5">
                     {/* Method selector */}
+                    {availableMethods.length === 0 && (
+                        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-xs md:text-sm text-amber-800">
+                            Payment details are not set up yet. Please email {contactEmail} and we will send you the account to pay into.
+                        </div>
+                    )}
+
                     <div>
                         <label className="font-mono text-xs uppercase tracking-widest text-verbena-muted block mb-2">Payment Method</label>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-2">

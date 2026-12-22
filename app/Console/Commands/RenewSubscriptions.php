@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Mail;
 class RenewSubscriptions extends Command
 {
     protected $signature = 'subscriptions:renew';
+
     protected $description = 'Renew active subscriptions and generate invoices';
 
     public function handle(): int
@@ -34,19 +35,23 @@ class RenewSubscriptions extends Command
             try {
                 $client = $subscription->client;
 
-                if (!$client) {
+                if (! $client) {
                     $this->warn("Subscription #{$subscription->id}: Client not found, skipping.");
                     $skipped++;
+
                     continue;
                 }
 
-                // Check if invoice for this cycle already exists
-                $invoiceNumber = 'INV-' . $now->format('Y-m') . '-' . str_pad($client->id, 3, '0', STR_PAD_LEFT);
+                // One invoice per billing period, named by the day the period starts.
+                $periodStart = Carbon::parse($subscription->renews_at);
+                $invoiceNumber = 'INV-'.$periodStart->format('Ymd').'-'.str_pad($client->id, 3, '0', STR_PAD_LEFT);
                 $invoiceExists = Invoice::where('invoice_number', $invoiceNumber)->exists();
 
                 if ($invoiceExists) {
-                    $this->warn("Subscription #{$subscription->id}: Invoice already exists for this cycle.");
+                    // Already billed: just move on to the next period.
+                    $subscription->update(['renews_at' => $periodStart->copy()->addMonth()]);
                     $skipped++;
+
                     continue;
                 }
 
@@ -62,7 +67,7 @@ class RenewSubscriptions extends Command
 
                 // Extend subscription renewal date
                 $subscription->update([
-                    'renews_at' => Carbon::parse($subscription->renews_at)->addMonth(),
+                    'renews_at' => $periodStart->copy()->addMonth(),
                 ]);
 
                 // Send renewal notification email if user enabled it
@@ -95,11 +100,11 @@ class RenewSubscriptions extends Command
         }
 
         $this->newLine();
-        $this->info("═══════════════════════════════════");
+        $this->info('═══════════════════════════════════');
         $this->info("✅ Renewed: {$renewed}");
         $this->info("⏭️  Skipped: {$skipped}");
         $this->info("❌ Failed:  {$failed}");
-        $this->info("═══════════════════════════════════");
+        $this->info('═══════════════════════════════════');
 
         return Command::SUCCESS;
     }

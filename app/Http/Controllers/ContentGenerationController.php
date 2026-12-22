@@ -6,6 +6,7 @@ use App\Jobs\GenerateContentJob;
 use App\Models\Client;
 use App\Models\ContentPiece;
 use App\Models\ContentRequest;
+use App\Models\User;
 use App\Services\PlanUsage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,11 +19,11 @@ class ContentGenerationController extends Controller
 {
     public function create(PlanUsage $usage)
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = Auth::user();
         $client = $user->client();
 
-        if (!$client || !$user->canCreateContent($client)) {
+        if (! $client || ! $user->canCreateContent($client)) {
             abort(403, 'You do not have permission to create content.');
         }
 
@@ -40,17 +41,17 @@ class ContentGenerationController extends Controller
             'priority' => 'nullable|in:low,normal,high',
         ]);
 
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = Auth::user();
         /** @var Client|null $client */
         $client = $user->client();
 
-        if (!$client) {
+        if (! $client) {
             return back()->withErrors(['error' => 'Client profile not found.']);
         }
 
         // Permission check — viewer cannot create content
-        if (!$user->canCreateContent($client)) {
+        if (! $user->canCreateContent($client)) {
             abort(403, 'You do not have permission to create content.');
         }
 
@@ -80,13 +81,14 @@ class ContentGenerationController extends Controller
             ]);
         });
 
-        // Runs in the background on a queue worker. With the "sync" queue (the
-        // serverless demo) it runs right here; a failure has already been
-        // recorded on the request by the job, so just show that page.
-        try {
-            GenerateContentJob::dispatch($contentRequest, $validated);
-        } catch (\Throwable $e) {
-            Log::warning('Content generation failed during the request', ['request_id' => $contentRequest->id]);
+        // A queue worker writes the draft. With no worker (Vercel) the request
+        // page asks for it itself, so this form returns at once.
+        if (config('verbena.ai_generation') !== 'browser') {
+            try {
+                GenerateContentJob::dispatch($contentRequest, $validated);
+            } catch (\Throwable $e) {
+                Log::warning('Content generation failed during the request', ['request_id' => $contentRequest->id]);
+            }
         }
 
         return redirect()
@@ -96,17 +98,17 @@ class ContentGenerationController extends Controller
 
     public function approve(ContentPiece $content)
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = Auth::user();
         /** @var Client|null $client */
         $client = $user->client();
 
-        if (!$client || $content->client_id !== $client->id) {
+        if (! $client || $content->client_id !== $client->id) {
             abort(403);
         }
 
         // Permission check — only admin/owner can approve
-        if (!$user->canApproveContent($client)) {
+        if (! $user->canApproveContent($client)) {
             abort(403, 'You do not have permission to approve content.');
         }
 
@@ -117,17 +119,17 @@ class ContentGenerationController extends Controller
 
     public function publish(ContentPiece $content)
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = Auth::user();
         /** @var Client|null $client */
         $client = $user->client();
 
-        if (!$client || $content->client_id !== $client->id) {
+        if (! $client || $content->client_id !== $client->id) {
             abort(403);
         }
 
         // Permission check — only admin/owner can publish
-        if (!$user->canApproveContent($client)) {
+        if (! $user->canApproveContent($client)) {
             abort(403, 'You do not have permission to publish content.');
         }
 
@@ -146,17 +148,17 @@ class ContentGenerationController extends Controller
 
     public function unpublish(ContentPiece $content)
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = Auth::user();
         /** @var Client|null $client */
         $client = $user->client();
 
-        if (!$client || $content->client_id !== $client->id) {
+        if (! $client || $content->client_id !== $client->id) {
             abort(403);
         }
 
         // Permission check — only admin/owner can unpublish
-        if (!$user->canApproveContent($client)) {
+        if (! $user->canApproveContent($client)) {
             abort(403, 'You do not have permission to unpublish content.');
         }
 
@@ -170,17 +172,17 @@ class ContentGenerationController extends Controller
 
     public function requestChanges(Request $request, ContentPiece $content)
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = Auth::user();
         /** @var Client|null $client */
         $client = $user->client();
 
-        if (!$client || $content->client_id !== $client->id) {
+        if (! $client || $content->client_id !== $client->id) {
             abort(403);
         }
 
         // Permission check — viewer cannot request changes
-        if (!$user->canCreateContent($client)) {
+        if (! $user->canCreateContent($client)) {
             abort(403, 'You do not have permission to request changes.');
         }
 
@@ -193,7 +195,7 @@ class ContentGenerationController extends Controller
         ContentRequest::create([
             'client_id' => $client->id,
             'type' => $content->type,
-            'title' => 'Revision: ' . $content->title,
+            'title' => 'Revision: '.$content->title,
             'topic' => $validated['feedback'],
             'status' => 'pending',
             'priority' => 'high',

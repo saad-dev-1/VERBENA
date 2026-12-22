@@ -11,6 +11,9 @@
       "maxDuration": 120
     }
   },
+  "crons": [
+    { "path": "/cron/daily", "schedule": "0 4 * * *" }
+  ],
   "routes": [
     { "src": "/(.*)", "headers": { "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY" }, "continue": true },
     { "src": "/(index\\.php)?", "dest": "/api/index.php" },

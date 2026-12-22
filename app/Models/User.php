@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,7 +20,7 @@ use Illuminate\Notifications\Notifiable;
     'viewed_reports_at',
 ])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -124,25 +125,37 @@ class User extends Authenticatable
 
     public function canManageTeam(Client $client): bool
     {
-        if ($client->isOwnedBy($this)) return true;
+        if ($client->isOwnedBy($this)) {
+            return true;
+        }
+
         return $this->membershipFor($client)?->canManageTeam() ?? false;
     }
 
     public function canCreateContent(Client $client): bool
     {
-        if ($client->isOwnedBy($this)) return true;
+        if ($client->isOwnedBy($this)) {
+            return true;
+        }
+
         return $this->membershipFor($client)?->canCreateContent() ?? false;
     }
 
     public function canApproveContent(Client $client): bool
     {
-        if ($client->isOwnedBy($this)) return true;
+        if ($client->isOwnedBy($this)) {
+            return true;
+        }
+
         return $this->membershipFor($client)?->canApproveContent() ?? false;
     }
 
     public function canManageBilling(Client $client): bool
     {
-        if ($client->isOwnedBy($this)) return true;
+        if ($client->isOwnedBy($this)) {
+            return true;
+        }
+
         return $this->membershipFor($client)?->canManageBilling() ?? false;
     }
 
@@ -152,7 +165,10 @@ class User extends Authenticatable
      */
     public function canManageBrand(Client $client): bool
     {
-        if ($client->isOwnedBy($this)) return true;
+        if ($client->isOwnedBy($this)) {
+            return true;
+        }
+
         return $this->membershipFor($client)?->canManageBrand() ?? false;
     }
 
@@ -162,7 +178,10 @@ class User extends Authenticatable
      */
     public function canManageClientProfile(Client $client): bool
     {
-        if ($client->isOwnedBy($this)) return true;
+        if ($client->isOwnedBy($this)) {
+            return true;
+        }
+
         return $this->membershipFor($client)?->canManageClientProfile() ?? false;
     }
 

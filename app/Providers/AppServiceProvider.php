@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use App\Support\MigrateOnDeploy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Mail\Events\MessageSending;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -18,19 +21,26 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         if (config('verbena.auto_migrate') && ! $this->app->runningInConsole()) {
-            \App\Support\MigrateOnDeploy::run();
+            MigrateOnDeploy::run();
         }
 
         if ($this->app->isProduction()) {
             Password::defaults(fn () => Password::min(8)->letters()->numbers());
         }
 
+        // The sample accounts' addresses do not exist: never send them mail.
+        Event::listen(MessageSending::class, function (MessageSending $event) {
+            $to = collect($event->message->getTo())->map(fn ($a) => strtolower($a->getAddress()));
+
+            return $to->isEmpty() || $to->contains(fn ($email) => ! str_ends_with($email, '.demo')) ? null : false;
+        });
+
         // AI Content Generation — 20 per hour per user
         RateLimiter::for('ai-generation', function (Request $request) {
             return Limit::perHour(20)->by($request->user()?->id ?: $request->ip())
                 ->response(function () {
                     return back()->withErrors([
-                        'error' => 'You have reached the hourly limit of 20 content requests. Please try again in an hour.'
+                        'error' => 'You have reached the hourly limit of 20 content requests. Please try again in an hour.',
                     ]);
                 });
         });
@@ -40,7 +50,7 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perHour(5)->by($request->ip())
                 ->response(function () {
                     return back()->withErrors([
-                        'error' => 'Too many messages. Please try again in an hour.'
+                        'error' => 'Too many messages. Please try again in an hour.',
                     ]);
                 });
         });

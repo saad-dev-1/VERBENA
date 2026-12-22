@@ -8,6 +8,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\ContentGenerationController;
 use App\Http\Controllers\ContentRequestController;
+use App\Http\Controllers\CronController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DemoController;
 use App\Http\Controllers\FileController;
@@ -59,6 +60,9 @@ Route::get('/sitemap.xml', [PublicPageController::class, 'sitemap'])->name('site
 // TEAM INVITATION (Public)
 // ============================================
 
+// Daily jobs, called by Vercel Cron with a secret
+Route::get('/cron/daily', [CronController::class, 'daily'])->middleware('throttle:10,1')->name('cron.daily');
+
 // One-click demo accounts (live demo only)
 Route::post('/demo/client', [DemoController::class, 'client'])->middleware('throttle:10,1')->name('demo.client');
 Route::post('/demo/admin', [DemoController::class, 'admin'])->middleware('throttle:10,1')->name('demo.admin');
@@ -70,7 +74,7 @@ Route::post('/team/accept/{token}', [InvitationController::class, 'accept'])->mi
 // AUTHENTICATED CLIENT ROUTES
 // ============================================
 
-Route::middleware(['auth', 'client.access'])->group(function () {
+Route::middleware(['auth', 'verified', 'client.access'])->group(function () {
 
     Route::post('/testimonials', [TestimonialController::class, 'store'])->middleware('throttle:submissions')->name('testimonials.store');
     Route::get('/referrals', [ReferralController::class, 'index'])->name('referrals');
@@ -117,6 +121,11 @@ Route::middleware(['auth', 'client.access'])->group(function () {
     Route::get('/requests/{contentRequest}', [ContentRequestController::class, 'show'])->name('requests.show');
 
     Route::get('/requests/{contentRequest}/status', [ContentRequestController::class, 'status'])->name('requests.status');
+
+    // Serverless hosts: the request page asks for the draft here.
+    Route::post('/requests/{contentRequest}/generate', [ContentRequestController::class, 'generate'])
+        ->middleware('throttle:20,1')
+        ->name('requests.generate');
 
     // ----------------------------------------
     // Content Detail
@@ -205,7 +214,7 @@ Route::post('/admin/stop-impersonating', [Admin\ClientController::class, 'stopIm
     ->middleware('auth')
     ->name('admin.stopImpersonating');
 
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [Admin\DashboardController::class, 'dashboard'])->name('dashboard');
 
     Route::get('/clients', [Admin\ClientController::class, 'clients'])->name('clients');

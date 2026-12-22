@@ -77,7 +77,7 @@ class PaymentSubmission extends Model
 
     public function hasProof(): bool
     {
-        return !empty($this->proof_path);
+        return ! empty($this->proof_path);
     }
 
     // ============================================
@@ -107,8 +107,10 @@ class PaymentSubmission extends Model
     {
         return [
             'bank_transfer' => 'Bank Transfer',
+            'raast' => 'Raast',
             'jazzcash' => 'JazzCash',
             'easypaisa' => 'Easypaisa',
+            'nayapay' => 'NayaPay',
             'payoneer' => 'Payoneer',
             'wise' => 'Wise',
             'other' => 'Other',

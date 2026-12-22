@@ -2,10 +2,8 @@
 
 use Illuminate\Support\Facades\Schedule;
 
+// On Vercel the same jobs run from /cron/daily (see vercel.json).
 Schedule::command('subscriptions:renew')->daily()->at('04:00');
-Schedule::command('subscriptions:send-reminders --days=3')->daily()->at('05:00');
-Schedule::command('invoices:generate-monthly')->monthlyOn(1, '04:00');
-
-// Daily backup at 2 AM (clean at 1:30 AM before new backup)
-Schedule::command('backup:clean')->daily()->at('01:30');
-Schedule::command('backup:run')->daily()->at('02:00');
+Schedule::command('subscriptions:send-reminders --days=3')->daily()->at('04:05');
+Schedule::command('subscriptions:expire')->daily()->at('04:10');
+Schedule::command('verbena:backup')->daily()->at('04:15');

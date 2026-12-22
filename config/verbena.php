@@ -23,65 +23,77 @@ return [
 
         'company_name' => env('VERBENA_PAYMENT_COMPANY', 'Verbena Studio'),
 
+        // Only accounts with a number are offered; the rest stay hidden.
+        // The MANUAL_PAY_* names match Klient, so one set of values serves both.
         'methods' => [
 
-            'bank_transfer' => [
-                'label' => 'Bank Transfer',
-                'enabled' => true,
-                'instructions' => 'Transfer the invoice amount to the bank account below. Then submit the transaction reference number.',
-                'details' => [
-                    'Bank Name' => env('VERBENA_BANK_NAME', 'Meezan Bank'),
-                    'Account Title' => env('VERBENA_BANK_TITLE', 'Verbena Studio'),
-                    'Account Number' => env('VERBENA_BANK_ACCOUNT', '01234567890123'),
-                    'IBAN' => env('VERBENA_BANK_IBAN', 'PK00MEZN0000000123456789'),
-                    'SWIFT (for intl)' => env('VERBENA_BANK_SWIFT', 'MEZNPKKA'),
-                ],
+            'easypaisa' => [
+                'label' => 'Easypaisa',
+                'enabled' => filled(env('MANUAL_PAY_EASYPAISA')),
+                'instructions' => 'Send the amount to the Easypaisa account below. Use your invoice number as the reference.',
+                'details' => array_filter([
+                    'Account Title' => env('MANUAL_PAY_ACCOUNT_TITLE'),
+                    'Account Number' => env('MANUAL_PAY_EASYPAISA'),
+                ]),
+            ],
+
+            'nayapay' => [
+                'label' => 'NayaPay',
+                'enabled' => filled(env('MANUAL_PAY_NAYAPAY')),
+                'instructions' => 'Send the amount to the NayaPay account below. Use your invoice number as the reference.',
+                'details' => array_filter([
+                    'Account Title' => env('MANUAL_PAY_ACCOUNT_TITLE'),
+                    'Account Number' => env('MANUAL_PAY_NAYAPAY'),
+                ]),
             ],
 
             'jazzcash' => [
                 'label' => 'JazzCash',
-                'enabled' => true,
-                'instructions' => 'Send the amount to the JazzCash number below. Use your invoice number as the reference.',
-                'details' => [
-                    'Account Title' => env('VERBENA_JAZZCASH_TITLE', 'Verbena Studio'),
-                    'Mobile Number' => env('VERBENA_JAZZCASH_NUMBER', '0300-0000000'),
-                ],
+                'enabled' => filled(env('MANUAL_PAY_JAZZCASH')),
+                'instructions' => 'Send the amount to the JazzCash account below. Use your invoice number as the reference.',
+                'details' => array_filter([
+                    'Account Title' => env('MANUAL_PAY_ACCOUNT_TITLE'),
+                    'Account Number' => env('MANUAL_PAY_JAZZCASH'),
+                ]),
             ],
 
-            'easypaisa' => [
-                'label' => 'Easypaisa',
-                'enabled' => true,
-                'instructions' => 'Send the amount to the Easypaisa account below. Use your invoice number as the reference.',
-                'details' => [
-                    'Account Title' => env('VERBENA_EASYPAISA_TITLE', 'Verbena Studio'),
-                    'Mobile Number' => env('VERBENA_EASYPAISA_NUMBER', '0300-0000000'),
-                ],
+            'raast' => [
+                'label' => 'Raast',
+                'enabled' => filled(env('MANUAL_PAY_RAAST_ID')),
+                'instructions' => 'Send the amount by Raast from any Pakistani bank app to the ID below.',
+                'details' => array_filter([
+                    'Account Title' => env('MANUAL_PAY_ACCOUNT_TITLE'),
+                    'Raast ID' => env('MANUAL_PAY_RAAST_ID'),
+                ]),
+            ],
+
+            'bank_transfer' => [
+                'label' => 'Bank Transfer',
+                'enabled' => filled(env('MANUAL_PAY_BANK_IBAN')),
+                'instructions' => 'Transfer the invoice amount to the bank account below, then send the transaction reference.',
+                'details' => array_filter([
+                    'Bank Name' => env('MANUAL_PAY_BANK_NAME'),
+                    'Account Title' => env('MANUAL_PAY_ACCOUNT_TITLE'),
+                    'IBAN' => env('MANUAL_PAY_BANK_IBAN'),
+                    'SWIFT (for intl)' => env('MANUAL_PAY_BANK_SWIFT'),
+                ]),
             ],
 
             'payoneer' => [
                 'label' => 'Payoneer',
-                'enabled' => true,
-                'instructions' => 'Send payment via Payoneer to the email below. Then submit the Payoneer transaction ID.',
-                'details' => [
-                    'Payoneer Email' => env('VERBENA_PAYONEER_EMAIL', 'payments@example.com'),
-                ],
+                'enabled' => filled(env('MANUAL_PAY_PAYONEER_EMAIL')),
+                'instructions' => 'Send payment via Payoneer to the email below, then send the Payoneer transaction ID.',
+                'details' => array_filter(['Payoneer Email' => env('MANUAL_PAY_PAYONEER_EMAIL')]),
             ],
 
             'wise' => [
                 'label' => 'Wise',
-                'enabled' => true,
-                'instructions' => 'Send payment via Wise using the details below. Then submit the Wise transaction reference.',
-                'details' => [
-                    'Account Holder' => env('VERBENA_WISE_HOLDER', 'Verbena Studio'),
-                    'Email' => env('VERBENA_WISE_EMAIL', 'payments@example.com'),
-                ],
-            ],
-
-            'other' => [
-                'label' => 'Other / Custom',
-                'enabled' => true,
-                'instructions' => 'If you used a different method, describe it below along with the reference number.',
-                'details' => [],
+                'enabled' => filled(env('MANUAL_PAY_WISE_EMAIL')),
+                'instructions' => 'Send payment via Wise using the details below, then send the Wise transaction reference.',
+                'details' => array_filter([
+                    'Account Holder' => env('MANUAL_PAY_ACCOUNT_TITLE'),
+                    'Email' => env('MANUAL_PAY_WISE_EMAIL'),
+                ]),
             ],
 
         ],
@@ -93,7 +105,6 @@ return [
         'proof_mimes' => 'jpg,jpeg,png,pdf,webp',
     ],
 
-
     /*
     |--------------------------------------------------------------------------
     | Plans
@@ -103,6 +114,19 @@ return [
     | generate per calendar month. The Pricing page shows the same numbers.
     |
     */
+
+    /*
+    | Where the AI writes: "queue" (a queue worker, the normal setup) or
+    | "browser" (serverless hosts with no worker: the request page asks for
+    | the draft in its own request, so the form returns at once).
+    */
+    'ai_generation' => env('AI_GENERATION', env('VERCEL') ? 'browser' : 'queue'),
+
+    // Vercel Cron sends this as a bearer token to /cron/daily.
+    'cron_secret' => env('CRON_SECRET'),
+
+    // Where the daily backup is emailed.
+    'backup_email' => env('BACKUP_NOTIFICATION_EMAIL', env('MAIL_FROM_ADDRESS')),
 
     'plans' => [
         'starter' => ['price' => 400, 'limits' => ['blog' => 2, 'social' => 10, 'email' => 0]],

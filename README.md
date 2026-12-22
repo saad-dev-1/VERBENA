@@ -76,7 +76,8 @@ If you want to build something similar, a few things are worth knowing.
 - **Infrastructure:** queued generation, scheduled renewals and invoices, automated backups (spatie/laravel-backup)
 - **Email:** Resend or any SMTP provider
 - **Analytics:** Google Analytics 4 with custom events
-- **Tests:** 80 tests covering billing, plan limits, private files, security, the AI service, the demo and every page
+- **Tests:** 91 tests covering billing, plan limits, private files, security, the AI service, backups, the daily cron, the demo and every page
+- **Operations:** one daily Vercel Cron job (`/cron/daily`, needs `CRON_SECRET`) bills renewals, sends reminders, ends cancelled plans and emails a database backup (`php artisan verbena:restore <file>` puts it back). AI drafts run without a queue worker on Vercel: the request page asks for the draft, so the form returns at once.
 
 ---
 

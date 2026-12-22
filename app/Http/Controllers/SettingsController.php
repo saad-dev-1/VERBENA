@@ -8,7 +8,6 @@ use App\Support\PrivateFiles;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
@@ -36,7 +35,7 @@ class SettingsController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email,' . $user->id,
+            'email' => 'required|email|max:255|unique:users,email,'.$user->id,
             // The email resets the password, so changing it takes the password.
             'current_password' => [Rule::requiredIf($request->input('email') !== $user->email), 'nullable', 'current_password'],
             'company_name' => 'nullable|string|max:255',
@@ -47,10 +46,15 @@ class SettingsController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
         ]);
-        if ($user->isDirty('email')) {
+        $emailChanged = $user->isDirty('email');
+        if ($emailChanged) {
             $user->email_verified_at = null;
         }
         $user->save();
+
+        if ($emailChanged) {
+            $user->sendEmailVerificationNotification();
+        }
 
         // Only owner / client admin can change company profile
         if ($client && $user->canManageClientProfile($client)) {
@@ -85,11 +89,11 @@ class SettingsController extends Controller
         $user = Auth::user();
         $client = $user->client();
 
-        if (!$client) {
+        if (! $client) {
             return back()->withErrors(['error' => 'Client profile not found.']);
         }
 
-        if (!$user->canManageBrand($client)) {
+        if (! $user->canManageBrand($client)) {
             abort(403, 'You do not have permission to update brand voice.');
         }
 
@@ -144,15 +148,15 @@ class SettingsController extends Controller
         $user = Auth::user();
         $client = $user->client();
 
-        if (!$client) {
+        if (! $client) {
             return back()->withErrors(['error' => 'Client not found.']);
         }
 
-        if (!$user->canManageBrand($client)) {
+        if (! $user->canManageBrand($client)) {
             abort(403, 'You do not have permission to update brand assets.');
         }
 
-        $path = PrivateFiles::store($request->file('logo'), 'brand-assets/' . $client->id . '/logo', 'logo');
+        $path = PrivateFiles::store($request->file('logo'), 'brand-assets/'.$client->id.'/logo', 'logo');
         PrivateFiles::delete($client->logo_path);
 
         $client->update(['logo_path' => $path]);
@@ -166,11 +170,11 @@ class SettingsController extends Controller
         $user = Auth::user();
         $client = $user->client();
 
-        if (!$client) {
+        if (! $client) {
             return back()->withErrors(['error' => 'Client not found.']);
         }
 
-        if (!$user->canManageBrand($client)) {
+        if (! $user->canManageBrand($client)) {
             abort(403, 'You do not have permission to update brand assets.');
         }
 
@@ -192,15 +196,15 @@ class SettingsController extends Controller
         $user = Auth::user();
         $client = $user->client();
 
-        if (!$client) {
+        if (! $client) {
             return back()->withErrors(['error' => 'Client not found.']);
         }
 
-        if (!$user->canManageBrand($client)) {
+        if (! $user->canManageBrand($client)) {
             abort(403, 'You do not have permission to update brand assets.');
         }
 
-        $path = PrivateFiles::store($request->file('style_guide'), 'brand-assets/' . $client->id . '/style-guide', 'style_guide');
+        $path = PrivateFiles::store($request->file('style_guide'), 'brand-assets/'.$client->id.'/style-guide', 'style_guide');
 
         PrivateFiles::delete($client->style_guide_path);
 
@@ -215,11 +219,11 @@ class SettingsController extends Controller
         $user = Auth::user();
         $client = $user->client();
 
-        if (!$client) {
+        if (! $client) {
             return back()->withErrors(['error' => 'Client not found.']);
         }
 
-        if (!$user->canManageBrand($client)) {
+        if (! $user->canManageBrand($client)) {
             abort(403, 'You do not have permission to update brand assets.');
         }
 
@@ -241,11 +245,11 @@ class SettingsController extends Controller
         $user = Auth::user();
         $client = $user->client();
 
-        if (!$client) {
+        if (! $client) {
             return back()->withErrors(['error' => 'Client not found.']);
         }
 
-        if (!$user->canManageBrand($client)) {
+        if (! $user->canManageBrand($client)) {
             abort(403, 'You do not have permission to update brand assets.');
         }
 
