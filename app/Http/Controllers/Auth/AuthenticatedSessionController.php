@@ -16,8 +16,13 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
-    public function create(): Response
+    public function create(Request $request): Response
     {
+        // Arriving from an invitation: accept it right after signing in.
+        if (is_string($token = $request->query('invitation')) && $token !== '') {
+            session(['pending_invitation_token' => $token]);
+        }
+
         return Inertia::render('Auth/Login', [
             'canResetPassword' => Route::has('password.request'),
             'status' => session('status'),
@@ -32,6 +37,10 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
+
+        if ($token = $request->session()->pull('pending_invitation_token')) {
+            return redirect()->to('/team/accept/'.rawurlencode($token));
+        }
 
         return redirect()->intended(route('dashboard', absolute: false));
     }

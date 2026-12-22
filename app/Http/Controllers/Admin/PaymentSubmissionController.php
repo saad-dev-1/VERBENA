@@ -11,6 +11,7 @@ use App\Models\Referral;
 use App\Services\ReferralService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
@@ -19,8 +20,8 @@ class PaymentSubmissionController extends Controller
 {
     public function paymentSubmissions(Request $request)
     {
-        $status = $request->query('status', 'pending');
-        $search = $request->query('search');
+        $status = $this->textInput($request, 'status', 'pending');
+        $search = $this->textInput($request, 'search');
 
         $query = PaymentSubmission::with(['client', 'invoice', 'reviewer']);
 
@@ -62,31 +63,41 @@ class PaymentSubmissionController extends Controller
 
     public function approvePaymentSubmission($id)
     {
-        $submission = PaymentSubmission::with(['invoice', 'client.user'])->findOrFail($id);
+        $approved = DB::transaction(function () use ($id) {
+            $submission = PaymentSubmission::whereKey($id)->lockForUpdate()->firstOrFail();
 
-        if (! $submission->isPending()) {
+            if (! $submission->isPending()) {
+                return null;
+            }
+
+            $submission->update([
+                'status' => 'approved',
+                'reviewed_by' => Auth::id(),
+                'reviewed_at' => now(),
+            ]);
+
+            if ($submission->invoice) {
+                $submission->invoice->update([
+                    'status' => 'paid',
+                    'paid_at' => now(),
+                ]);
+
+                // An upgrade invoice switches the plan once it is paid.
+                $submission->invoice->applyPaidUpgrade();
+
+                // Referral commission
+                app(ReferralService::class)
+                    ->recordCommissionForInvoice($submission->invoice->fresh());
+            }
+
+            return $submission;
+        });
+
+        if (! $approved) {
             return back()->withErrors(['error' => 'This submission has already been reviewed.']);
         }
 
-        $submission->update([
-            'status' => 'approved',
-            'reviewed_by' => Auth::id(),
-            'reviewed_at' => now(),
-        ]);
-
-        if ($submission->invoice) {
-            $submission->invoice->update([
-                'status' => 'paid',
-                'paid_at' => now(),
-            ]);
-
-            // An upgrade invoice switches the plan once it is paid.
-            $submission->invoice->applyPaidUpgrade();
-
-            // Referral commission
-            app(ReferralService::class)
-                ->recordCommissionForInvoice($submission->invoice->fresh());
-        }
+        $submission = $approved->load(['invoice', 'client.user']);
 
         if ($submission->client?->owner?->email) {
             try {
@@ -105,18 +116,26 @@ class PaymentSubmissionController extends Controller
             'reason' => 'required|string|max:1000',
         ]);
 
-        $submission = PaymentSubmission::with(['invoice', 'client.user'])->findOrFail($id);
+        $submission = DB::transaction(function () use ($id, $validated) {
+            $submission = PaymentSubmission::whereKey($id)->lockForUpdate()->firstOrFail();
 
-        if (! $submission->isPending()) {
+            if (! $submission->isPending()) {
+                return null;
+            }
+
+            $submission->update([
+                'status' => 'rejected',
+                'reviewed_by' => Auth::id(),
+                'reviewed_at' => now(),
+                'rejection_reason' => $validated['reason'],
+            ]);
+
+            return $submission->load(['invoice', 'client.user']);
+        });
+
+        if (! $submission) {
             return back()->withErrors(['error' => 'This submission has already been reviewed.']);
         }
-
-        $submission->update([
-            'status' => 'rejected',
-            'reviewed_by' => Auth::id(),
-            'reviewed_at' => now(),
-            'rejection_reason' => $validated['reason'],
-        ]);
 
         if ($submission->client?->owner?->email) {
             try {

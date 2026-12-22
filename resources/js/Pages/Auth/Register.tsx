@@ -10,12 +10,14 @@ import { Gift } from 'lucide-react';
 interface Props {
     ref?: string | null;
     invitation?: string | null;
+    invitedEmail?: string | null;
+    invitedCompany?: string | null;
 }
 
-export default function Register({ ref, invitation }: Props) {
+export default function Register({ ref, invitation, invitedEmail, invitedCompany }: Props) {
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
-        email: '',
+        email: invitedEmail ?? '',
         password: '',
         password_confirmation: '',
         ref: ref ?? '',
@@ -33,6 +35,12 @@ export default function Register({ ref, invitation }: Props) {
     return (
         <GuestLayout>
             <Head title="Register — Verbena" />
+
+            {invitedCompany && (
+                <div className="mb-6 p-4 bg-verbena-gold/10 border border-verbena-gold/30 rounded-lg text-sm text-verbena-text">
+                    Create your account to join <strong>{invitedCompany}</strong> on Verbena.
+                </div>
+            )}
 
             {ref && (
                 <div className="mb-6 p-4 bg-verbena-cream border border-verbena-gold/40 rounded-lg flex items-start gap-3">

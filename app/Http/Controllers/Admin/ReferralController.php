@@ -12,7 +12,7 @@ class ReferralController extends Controller
 {
     public function referrals(Request $request)
     {
-        $status = $request->query('status', 'all');
+        $status = $this->textInput($request, 'status', 'all');
 
         $query = Referral::with(['referrer:id,company_name', 'referred:id,company_name']);
 

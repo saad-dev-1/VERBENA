@@ -104,6 +104,29 @@ class ClientUser extends Model
     }
 
     // ============================================
+    // INVITATIONS
+    // ============================================
+
+    public const INVITATION_DAYS = 7;
+
+    public function invitationExpired(): bool
+    {
+        return ! $this->invited_at || $this->invited_at->lt(now()->subDays(self::INVITATION_DAYS));
+    }
+
+    /** A pending invitation that can still be accepted, or null. */
+    public static function openInvitation(mixed $token): ?self
+    {
+        if (! is_string($token) || $token === '') {
+            return null;
+        }
+
+        $invitation = self::where('invitation_token', $token)->where('status', 'invited')->with('client')->first();
+
+        return $invitation && ! $invitation->invitationExpired() && $invitation->client ? $invitation : null;
+    }
+
+    // ============================================
     // SCOPES
     // ============================================
 

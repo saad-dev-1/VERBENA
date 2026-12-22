@@ -37,8 +37,7 @@ class InvitationController extends Controller
             ]);
         }
 
-        // Check expiry (7 days)
-        if ($invitation->invited_at && $invitation->invited_at->diffInDays(now()) > 7) {
+        if ($invitation->invitationExpired()) {
             return Inertia::render('Team/AcceptInvitation', [
                 'error' => 'This invitation has expired. Please ask the team owner to resend it.',
             ]);
@@ -71,14 +70,14 @@ class InvitationController extends Controller
             ->with('client')
             ->firstOrFail();
 
-        if ($invitation->status !== 'invited') {
-            return redirect('/dashboard')->withErrors(['error' => 'This invitation is no longer valid.']);
+        if ($invitation->status !== 'invited' || $invitation->invitationExpired()) {
+            return redirect('/dashboard')->withErrors(['error' => 'This invitation is no longer valid. Please ask the team owner to resend it.']);
         }
 
         // If not logged in — user must register or login first
         if (!Auth::check()) {
             session(['pending_invitation_token' => $token]);
-            return redirect('/register?invitation=' . $token);
+            return redirect('/register?invitation='.rawurlencode($token));
         }
 
         /** @var \App\Models\User $user */
@@ -100,6 +99,7 @@ class InvitationController extends Controller
         }
 
         // Activate membership
+        session()->forget('pending_invitation_token');
         $invitation->update([
             'user_id' => $user->id,
             'status' => 'active',

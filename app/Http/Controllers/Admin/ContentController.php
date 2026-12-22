@@ -15,16 +15,16 @@ class ContentController extends Controller
         $query = ContentPiece::with('client');
 
         if ($request->filled('client_id')) {
-            $query->where('client_id', $request->client_id);
+            $query->where('client_id', (int) $request->input('client_id'));
         }
-        if ($request->filled('status') && $request->status !== 'all') {
-            $query->where('status', $request->status);
+        if ($this->textInput($request, 'status', 'all') !== 'all') {
+            $query->where('status', $this->textInput($request, 'status'));
         }
-        if ($request->filled('type') && $request->type !== 'all') {
-            $query->where('type', $request->type);
+        if ($this->textInput($request, 'type', 'all') !== 'all') {
+            $query->where('type', $this->textInput($request, 'type'));
         }
-        if ($request->filled('search')) {
-            $query->where('title', 'like', '%'.$request->search.'%');
+        if ($this->textInput($request, 'search') !== '') {
+            $query->where('title', 'like', '%'.$this->textInput($request, 'search').'%');
         }
 
         $content = $query->latest()
@@ -50,10 +50,10 @@ class ContentController extends Controller
             'contentItems' => $content,
             'clients' => $clients,
             'filters' => [
-                'client_id' => $request->client_id ?? '',
-                'status' => $request->status ?? 'all',
-                'type' => $request->type ?? 'all',
-                'search' => $request->search ?? '',
+                'client_id' => $this->textInput($request, 'client_id'),
+                'status' => $this->textInput($request, 'status', 'all'),
+                'type' => $this->textInput($request, 'type', 'all'),
+                'search' => $this->textInput($request, 'search'),
             ],
         ]);
     }

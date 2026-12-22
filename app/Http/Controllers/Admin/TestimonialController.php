@@ -13,7 +13,7 @@ class TestimonialController extends Controller
 {
     public function testimonials(Request $request)
     {
-        $status = $request->query('status', 'pending');
+        $status = $this->textInput($request, 'status', 'pending');
 
         $query = Testimonial::with(['client', 'user', 'reviewer']);
 

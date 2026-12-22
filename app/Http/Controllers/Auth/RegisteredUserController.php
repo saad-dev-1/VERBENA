@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Client;
+use App\Models\ClientUser;
 use App\Models\Invoice;
 use App\Models\Referral;
 use App\Models\Subscription;
@@ -12,6 +13,7 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
@@ -25,13 +27,18 @@ class RegisteredUserController extends Controller
      */
     public function create(Request $request): Response|RedirectResponse
     {
-        if (! config('verbena.registration_enabled', true)) {
+        $invitation = ClientUser::openInvitation($request->query('invitation') ?? session('pending_invitation_token'));
+
+        // Closed sign-up still lets an invited person join their team.
+        if (! $invitation && ! config('verbena.registration_enabled', true)) {
             return $this->closed();
         }
 
         return Inertia::render('Auth/Register', [
-            'ref' => $request->query('ref'),
-            'invitation' => $request->query('invitation'),
+            'ref' => $invitation ? null : $request->query('ref'),
+            'invitation' => $invitation?->invitation_token,
+            'invitedEmail' => $invitation?->email,
+            'invitedCompany' => $invitation?->client?->company_name,
         ]);
     }
 
@@ -42,7 +49,9 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        if (! config('verbena.registration_enabled', true)) {
+        $invitation = ClientUser::openInvitation($request->input('invitation') ?: session('pending_invitation_token'));
+
+        if (! $invitation && ! config('verbena.registration_enabled', true)) {
             return $this->closed();
         }
 
@@ -54,6 +63,10 @@ class RegisteredUserController extends Controller
             'ref' => 'nullable|string|max:16',
             'invitation' => 'nullable|string|max:128',
         ]);
+
+        if ($invitation) {
+            return $this->joinTeam($request, $invitation);
+        }
 
         $user = User::create([
             'name' => $request->name,
@@ -115,18 +128,48 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        // Pending invitation token — redirect to accept
-        if ($token = session('pending_invitation_token')) {
-            session()->forget('pending_invitation_token');
-            return redirect()->to('/team/accept/' . $token);
-        }
-
-        // Direct invitation param — redirect to accept
-        if ($invitation = $request->input('invitation')) {
-            return redirect()->to('/team/accept/' . $invitation);
-        }
-
         return redirect()->route('dashboard');
+    }
+
+    /**
+     * An invited person gets an account on their team's company instead of
+     * a company (and an invoice) of their own. The invitation reached them
+     * by email, so the address is already proven.
+     */
+    private function joinTeam(Request $request, ClientUser $invitation): RedirectResponse
+    {
+        if (strtolower($request->email) !== strtolower($invitation->email)) {
+            throw ValidationException::withMessages([
+                'email' => 'This invitation is for '.$invitation->email.'. Sign up with that address.',
+            ]);
+        }
+
+        $user = DB::transaction(function () use ($request, $invitation) {
+            $user = new User([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+                'notification_preferences' => User::DEFAULT_NOTIFICATIONS,
+            ]);
+            $user->email_verified_at = now();
+            $user->save();
+
+            $invitation->update([
+                'user_id' => $user->id,
+                'status' => 'active',
+                'accepted_at' => now(),
+                'invitation_token' => null,
+            ]);
+
+            return $user;
+        });
+
+        session()->forget('pending_invitation_token');
+        event(new Registered($user));
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('dashboard')->with('success', 'Welcome to '.$invitation->client->company_name.'!');
     }
 
     /** The live demo has sign-up turned off; point visitors at the demo accounts. */
