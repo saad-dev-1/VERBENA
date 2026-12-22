@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ErrorAlerts;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
@@ -38,6 +39,15 @@ class CronController extends Controller
             }
         }
 
-        return response()->json($results, collect($results)->every('ok') ? 200 : 500);
+        $failed = collect($results)->reject(fn ($r) => $r['ok']);
+        if ($failed->isNotEmpty()) {
+            ErrorAlerts::send(
+                'Daily jobs failed: '.$failed->keys()->implode(', '),
+                'cron|'.$failed->keys()->implode(','),
+                $failed->map(fn ($r, $command) => "{$command}:\n{$r['output']}")->implode("\n\n"),
+            );
+        }
+
+        return response()->json($results, $failed->isEmpty() ? 200 : 500);
     }
 }

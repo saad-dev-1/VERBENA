@@ -22,6 +22,7 @@ class DemoReadOnly
         'demo.admin',
         'content.generate',
         'requests.generate',
+        'client-errors',
         'onboarding.welcomeSeen',
         'onboarding.complete',
     ];

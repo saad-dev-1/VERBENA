@@ -6,6 +6,11 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 import { ToastProvider } from '@/contexts/ToastContext';
 import { trackPageView } from '@/lib/analytics';
+import { listenForErrors } from '@/lib/reportErrors';
+import axios from 'axios';
+
+// Crashes in the browser are emailed to the owner (live build only).
+listenForErrors((report: object) => axios.post('/client-errors', report));
 
 const appName = import.meta.env.VITE_APP_NAME || 'Verbena';
 

@@ -54,6 +54,10 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Errors on the live site are emailed here (App\Support\ErrorAlerts).
+    'alert_email' => env('ALERT_EMAIL', env('MAIL_FROM_ADDRESS')),
+    'error_alerts' => (bool) env('ERROR_ALERTS', env('APP_ENV') === 'production'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

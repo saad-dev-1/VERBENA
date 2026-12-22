@@ -1,8 +1,16 @@
 <?php
 
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\DemoReadOnly;
+use App\Http\Middleware\EndExpiredImpersonation;
+use App\Http\Middleware\EnsureClientPermission;
+use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\SecurityHeaders;
+use App\Support\ErrorAlerts;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 
 $app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,22 +19,22 @@ $app = Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+        $middleware->append(SecurityHeaders::class);
 
         // Changing a password signs that account out on every other device.
         $middleware->authenticateSessions();
 
         $middleware->web(append: [
-            \App\Http\Middleware\EndExpiredImpersonation::class,
-            \App\Http\Middleware\HandleInertiaRequests::class,
-            \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
-            \App\Http\Middleware\DemoReadOnly::class,
+            EndExpiredImpersonation::class,
+            HandleInertiaRequests::class,
+            AddLinkHeadersForPreloadedAssets::class,
+            DemoReadOnly::class,
         ]);
 
         $middleware->alias([
-            'admin'             => \App\Http\Middleware\AdminMiddleware::class,
-            'client.access'     => \App\Http\Middleware\EnsureClientPermission::class,
-            'client.permission' => \App\Http\Middleware\EnsureClientPermission::class,
+            'admin' => AdminMiddleware::class,
+            'client.access' => EnsureClientPermission::class,
+            'client.permission' => EnsureClientPermission::class,
         ]);
 
         // Vercel's edge terminates HTTPS and sets X-Forwarded-* itself, so trust
@@ -36,7 +44,10 @@ $app = Application::configure(basePath: dirname(__DIR__))
         }
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // Email the owner about errors on the live site (still logged as well).
+        $exceptions->report(function (Throwable $e) {
+            ErrorAlerts::exception($e);
+        });
     })->create();
 
 // On Vercel only /tmp is writable, so keep compiled views, cache and logs there.

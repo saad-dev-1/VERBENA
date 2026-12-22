@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\CaseStudyController;
+use App\Http\Controllers\ClientErrorController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\ContentGenerationController;
@@ -59,6 +60,9 @@ Route::get('/sitemap.xml', [PublicPageController::class, 'sitemap'])->name('site
 // ============================================
 // TEAM INVITATION (Public)
 // ============================================
+
+// Crashes in visitors' browsers, emailed to the owner
+Route::post('/client-errors', [ClientErrorController::class, 'store'])->middleware('throttle:10,1')->name('client-errors');
 
 // Daily jobs, called by Vercel Cron with a secret
 Route::get('/cron/daily', [CronController::class, 'daily'])->middleware('throttle:10,1')->name('cron.daily');
