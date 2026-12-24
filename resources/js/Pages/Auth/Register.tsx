@@ -42,6 +42,12 @@ export default function Register({ ref, invitation, invitedEmail, invitedCompany
                 </div>
             )}
 
+            {!invitation && (
+                <div className="mb-6 p-4 bg-verbena-cream border border-verbena-border rounded-lg text-sm text-verbena-text">
+                    <strong>30 days free</strong> on the Starter plan, no card needed. Pay your first invoice any time before the trial ends.
+                </div>
+            )}
+
             {ref && (
                 <div className="mb-6 p-4 bg-verbena-cream border border-verbena-gold/40 rounded-lg flex items-start gap-3">
                     <Gift size={18} className="text-verbena-gold mt-0.5 flex-shrink-0" />

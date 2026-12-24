@@ -9,7 +9,7 @@ export function useStartLink(): { href: string; label: string; open: boolean } {
     const { demo } = usePage().props as { demo?: { enabled: boolean; registration: boolean } };
 
     if (demo?.registration ?? true) {
-        return { href: '/register', label: 'Get Started', open: true };
+        return { href: '/register', label: 'Start Free Trial', open: true };
     }
     if (demo?.enabled) {
         return { href: '/login', label: 'Try the Live Demo', open: false };

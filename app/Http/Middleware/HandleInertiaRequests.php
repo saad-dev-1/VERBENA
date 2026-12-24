@@ -43,6 +43,8 @@ class HandleInertiaRequests extends Middleware
                 // Back-compat: keep the top-level helper that older components may use
                 'canManageTeam' => $permissions['canManageTeam'],
             ],
+            // The client's free trial, for the banner in the app (null when paid or none).
+            'trial' => fn () => $user && ! $user->is_admin ? $user->client()?->trial() : null,
             'impersonating' => Impersonation::active(),
             'contactEmail' => config('verbena.contact_email'),
             'demo' => [

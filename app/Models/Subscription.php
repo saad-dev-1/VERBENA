@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $status
  * @property \Carbon\Carbon $starts_at
  * @property \Carbon\Carbon|null $renews_at
+ * @property \Carbon\Carbon|null $trial_ends_at
  * @property \Carbon\Carbon|null $cancelled_at
  * @property \Carbon\Carbon $created_at
  * @property \Carbon\Carbon $updated_at
@@ -25,12 +26,13 @@ class Subscription extends Model
 
     protected $fillable = [
         'client_id', 'plan', 'price', 'status',
-        'starts_at', 'renews_at', 'cancelled_at',
+        'starts_at', 'renews_at', 'trial_ends_at', 'cancelled_at',
     ];
 
     protected $casts = [
         'starts_at' => 'datetime',
         'renews_at' => 'datetime',
+        'trial_ends_at' => 'datetime',
         'cancelled_at' => 'datetime',
     ];
 

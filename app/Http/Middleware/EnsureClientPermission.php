@@ -54,6 +54,11 @@ class EnsureClientPermission
             return redirect()->route('support')->with('error', 'Your account is suspended. Please contact support to reactivate it.');
         }
 
+        // The free trial is over and nothing is paid yet: billing and support only.
+        if (! Impersonation::active() && ! $request->routeIs('billing*', 'support*', 'profile*', 'logout') && $client->trialEnded()) {
+            return redirect()->route('billing')->with('error', 'Your 30-day free trial has ended. Pay your first invoice below to keep using Verbena. Your content is safe.');
+        }
+
         // No permission keyword → just require client access
         if ($permission === null) {
             return $next($request);

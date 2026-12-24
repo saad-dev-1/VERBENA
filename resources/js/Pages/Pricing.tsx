@@ -56,7 +56,7 @@ export default function Pricing() {
         <PublicLayout>
             <SEO
                 title="Pricing — Simple, Transparent Content Plans"
-                description="No hidden fees. No long-term contracts. Cancel anytime. Plans from $400/month."
+                description="30-day free trial. No hidden fees. No long-term contracts. Cancel anytime. Plans from $400/month."
                 keywords="content pricing, content marketing plans, blog subscription"
             />
 
@@ -64,7 +64,7 @@ export default function Pricing() {
                 eyebrow="Pricing"
                 centered
                 title={<>Simple. <Accent>Transparent.</Accent></>}
-                subtitle="One monthly price, a set number of pieces, no setup fee. Move up or down a plan whenever you need."
+                subtitle="Every account starts with a 30-day free trial on Starter, no card needed. Then one monthly price, a set number of pieces, no setup fee. Move up or down a plan whenever you need."
             />
 
             {/* Pricing Table */}
@@ -112,7 +112,7 @@ export default function Pricing() {
                                             : 'bg-verbena-text text-verbena-cream hover:bg-verbena-dark'
                                     }`}
                                 >
-                                    {start.open ? 'Get Started' : start.label}
+                                    {start.open ? 'Start 30-Day Free Trial' : start.label}
                                 </Link>
                             </div>
                         ))}
@@ -128,6 +128,7 @@ export default function Pricing() {
                     </h2>
                     <div className="space-y-5 md:space-y-6">
                         {[
+                            { q: 'How does the free trial work?', a: 'Every new account gets 30 days on Starter for free, with no card. Your first invoice is ready from day one: pay it any time, and the paid month starts when the trial ends. If the trial ends unpaid, only Billing and Support stay open until you pay; your content is kept.' },
                             { q: 'Can I cancel anytime?', a: 'Absolutely. No long-term contracts. Cancel anytime, no penalties.' },
                             { q: 'How fast is delivery?', a: 'First batch within 7 days. After that, we follow a monthly schedule.' },
                             { q: 'Do you handle SEO?', a: 'Yes. Full SEO optimization is included in Growth and Premium packages.' },

@@ -128,6 +128,9 @@ return [
     // Where the daily backup is emailed.
     'backup_email' => env('BACKUP_NOTIFICATION_EMAIL', env('MAIL_FROM_ADDRESS')),
 
+    // New sign-ups start on Starter with this many free days, then pay the first invoice.
+    'trial_days' => (int) env('TRIAL_DAYS', 30),
+
     'plans' => [
         'starter' => ['price' => 400, 'limits' => ['blog' => 2, 'social' => 10, 'email' => 0]],
         'growth' => ['price' => 800, 'limits' => ['blog' => 4, 'social' => 20, 'email' => 2]],

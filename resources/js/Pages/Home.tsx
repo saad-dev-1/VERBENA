@@ -561,7 +561,7 @@ export default function Home({
                             Simple. Transparent. Fair.
                         </h2>
                         <p className="text-sm sm:text-base md:text-base lg:text-lg text-verbena-muted leading-[1.6] sm:leading-[1.7]">
-                            No hidden fees. No long-term contracts. Cancel anytime.
+                            30-day free trial. No hidden fees. No long-term contracts. Cancel anytime.
                         </p>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 md:gap-6 lg:gap-8">
@@ -631,7 +631,7 @@ export default function Home({
                                             : 'bg-verbena-text text-verbena-cream hover:bg-verbena-dark'
                                     }`}
                                 >
-                                    {start.open ? 'Get Started' : start.label}
+                                    {start.open ? 'Start Free Trial' : start.label}
                                 </Link>
                             </div>
                         ))}

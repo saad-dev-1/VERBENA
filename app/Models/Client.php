@@ -93,6 +93,36 @@ class Client extends Model
         return $this->hasMany(ClientUser::class)->where('status', 'invited');
     }
 
+    /**
+     * The free trial, while the first invoice has not been paid: when it ends,
+     * how many days are left, and whether it is over. Null once anything has
+     * been paid, and for accounts that never had a trial.
+     *
+     * @return array{ends_at: string, days_left: int, ended: bool}|null
+     */
+    public function trial(): ?array
+    {
+        $subscription = $this->subscription()->where('status', 'active')->whereNotNull('trial_ends_at')->latest('id')->first();
+
+        if (! $subscription || Invoice::where('client_id', $this->id)->where('status', 'paid')->exists()) {
+            return null;
+        }
+
+        $ends = $subscription->trial_ends_at;
+
+        return [
+            'ends_at' => $ends->toIso8601String(),
+            'days_left' => max(0, (int) ceil(now()->diffInSeconds($ends, false) / 86400)),
+            'ended' => $ends->isPast(),
+        ];
+    }
+
+    /** The trial is over and nothing has been paid: only billing and support stay open. */
+    public function trialEnded(): bool
+    {
+        return $this->trial()['ended'] ?? false;
+    }
+
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');

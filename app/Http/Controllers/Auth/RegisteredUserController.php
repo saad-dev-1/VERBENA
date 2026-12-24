@@ -83,20 +83,24 @@ class RegisteredUserController extends Controller
             'status' => 'active',
         ]);
 
-        // Auto-create Subscription (Starter)
+        // Starter, free for the trial. The first paid month starts when it ends.
+        $trialEnds = now()->addDays((int) config('verbena.trial_days', 30));
         Subscription::create([
             'client_id' => $client->id,
             'plan' => 'starter',
             'price' => (int) config('verbena.plans.starter.price'),
             'status' => 'active',
             'starts_at' => now(),
-            'renews_at' => now()->addMonth(),
+            'renews_at' => $trialEnds,
+            'trial_ends_at' => $trialEnds,
         ]);
 
-        // Auto-create first Invoice
+        // The first month's invoice, ready to pay any time during the trial. It is
+        // numbered like a renewal on the trial's last day, so subscriptions:renew
+        // sees it is already billed and does not raise a second one.
         Invoice::create([
             'client_id' => $client->id,
-            'invoice_number' => Invoice::newNumber($client->id),
+            'invoice_number' => 'INV-'.$trialEnds->format('Ymd').'-'.str_pad((string) $client->id, 3, '0', STR_PAD_LEFT),
             'amount' => (int) config('verbena.plans.starter.price'),
             'status' => 'unpaid',
             'issued_at' => now(),

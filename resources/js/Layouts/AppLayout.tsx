@@ -19,6 +19,7 @@ import {
 import ToastContainer from '@/Components/ToastContainer';
 import FlashHandler from '@/Components/FlashHandler';
 import DemoBanner from '@/Components/DemoBanner';
+import TrialBanner from '@/Components/TrialBanner';
 import ImpersonationBanner from '@/Components/ImpersonationBanner';
 import { usePermissions } from '@/hooks/usePermissions';
 
@@ -62,6 +63,7 @@ export default function AppLayout({ header, children }: Props) {
             <ToastContainer />
             <FlashHandler />
             <DemoBanner />
+            <TrialBanner />
             <ImpersonationBanner />
 
             <div className="min-h-screen bg-verbena-bg flex w-full">
