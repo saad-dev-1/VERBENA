@@ -2,6 +2,7 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, router, Link } from '@inertiajs/react';
 import { useState } from 'react';
 import { Check, X, ExternalLink, Clock, CheckCircle2, XCircle } from 'lucide-react';
+import { rs } from '@/lib/money';
 
 interface Submission {
     id: number;
@@ -76,7 +77,7 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
                 </div>
                 <div className="bg-gray-900 text-white rounded-lg p-4">
                     <div className="font-mono text-xs uppercase tracking-widest text-red-500 mb-2">Pending $</div>
-                    <div className="font-serif text-2xl md:text-3xl">${stats.pending_amount.toFixed(0)}</div>
+                    <div className="font-serif text-2xl md:text-3xl">{rs(stats.pending_amount)}</div>
                 </div>
             </div>
 
@@ -134,7 +135,7 @@ export default function PaymentSubmissions({ submissions, stats, filters, method
                                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs mb-2">
                                             <div>
                                                 <div className="text-gray-500">Amount</div>
-                                                <div className="font-mono text-gray-900">${parseFloat(s.amount).toFixed(2)}</div>
+                                                <div className="font-mono text-gray-900">{rs(s.amount)}</div>
                                             </div>
                                             <div>
                                                 <div className="text-gray-500">Reference</div>

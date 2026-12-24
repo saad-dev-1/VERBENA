@@ -38,7 +38,7 @@
                                     </tr>
                                     <tr>
                                         <td style="font-size: 13px; color: #6B6B6B; padding: 6px 0;">Amount</td>
-                                        <td style="font-size: 13px; color: #0F0F0F; text-align: right; font-family: monospace;">${{ number_format($invoice->amount, 2) }}</td>
+                                        <td style="font-size: 13px; color: #0F0F0F; text-align: right; font-family: monospace;">Rs {{ number_format($invoice->amount) }}</td>
                                     </tr>
                                     <tr>
                                         <td style="font-size: 13px; color: #6B6B6B; padding: 6px 0;">Next renewal</td>

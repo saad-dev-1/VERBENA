@@ -4,6 +4,7 @@ import { X, Lock, Upload, CheckCircle2, Clock, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import { trackUpgrade, trackCancel } from '@/lib/analytics';
 import { usePermissions } from '@/hooks/usePermissions';
+import { rs, usePlanPrices } from '@/lib/money';
 
 interface Subscription {
     id: number;
@@ -72,10 +73,11 @@ export default function Billing({
     const [submitInvoice, setSubmitInvoice] = useState<Invoice | null>(null);
     const [processing, setProcessing] = useState(false);
 
+    const prices = usePlanPrices();
     const plans = [
-        { key: 'starter', name: 'Starter', price: 400, features: ['2 blog posts/month', '10 social posts/month', 'Email support'] },
-        { key: 'growth', name: 'Growth', price: 800, features: ['4 blog posts/month', '20 social posts/month', '2 emails/month', 'SEO optimization', 'Priority support'] },
-        { key: 'premium', name: 'Premium', price: 1500, features: ['8 blog posts/month', '40 social posts/month', '4 emails/month', 'Full SEO + strategy', 'Dedicated Slack'] },
+        { key: 'starter', name: 'Starter', price: prices.starter, features: ['2 blog posts/month', '10 social posts/month', 'Email support'] },
+        { key: 'growth', name: 'Growth', price: prices.growth, features: ['4 blog posts/month', '20 social posts/month', '2 emails/month', 'SEO optimization', 'Priority support'] },
+        { key: 'premium', name: 'Premium', price: prices.premium, features: ['8 blog posts/month', '40 social posts/month', '4 emails/month', 'Full SEO + strategy', 'Dedicated Slack'] },
     ];
 
     const currentPlan = subscription?.plan
@@ -105,7 +107,7 @@ export default function Billing({
         const name = target?.name ?? planKey;
         const isUpgrade = !!target && !!subscription && target.price > subscription.price;
         const message = isUpgrade
-            ? `Upgrade to ${name}? We will create an invoice for the ${target!.price - subscription!.price} difference. Your plan switches once the payment is approved.`
+            ? `Upgrade to ${name}? We will create an invoice for the ${rs(target!.price - subscription!.price)} difference. Your plan switches once the payment is approved.`
             : `Switch to ${name}? The new price applies from your next invoice.`;
         if (!confirm(message)) return;
         setProcessing(true);
@@ -213,7 +215,7 @@ export default function Billing({
                                     )}
                                 </div>
                                 <div className="sm:text-right">
-                                    <div className="font-serif text-2xl sm:text-3xl">${subscription.price}</div>
+                                    <div className="font-serif text-2xl sm:text-3xl">{rs(subscription.price)}</div>
                                     <div className="text-verbena-cream/60 text-xs md:text-sm">per month</div>
                                 </div>
                             </div>
@@ -239,7 +241,7 @@ export default function Billing({
                             <div className="font-mono text-xs uppercase tracking-widest text-verbena-muted mb-3 md:mb-4">
                                 {isCancelled ? 'Access Until' : 'Next Payment'}
                             </div>
-                            <div className="font-serif text-3xl md:text-4xl text-verbena-text mb-2">${subscription.price}.00</div>
+                            <div className="font-serif text-3xl md:text-4xl text-verbena-text mb-2">{rs(subscription.price)}</div>
                             <div className="text-xs md:text-sm text-verbena-muted">
                                 {isCancelled ? 'Ends' : 'Due'} {formatDate(subscription.renews_at)}
                             </div>
@@ -288,7 +290,7 @@ export default function Billing({
                                             <div key={plan.key} className={`border rounded-lg p-5 md:p-6 ${isCurrent ? 'border-verbena-gold bg-verbena-cream' : 'border-verbena-border'}`}>
                                                 <div className="font-serif text-xl md:text-2xl text-verbena-text mb-2">{plan.name}</div>
                                                 <div className="font-serif text-3xl md:text-4xl text-verbena-text mb-4">
-                                                    ${plan.price}<span className="text-sm text-verbena-muted">/mo</span>
+                                                    {rs(plan.price)}<span className="text-sm text-verbena-muted">/mo</span>
                                                 </div>
                                                 <ul className="space-y-2 mb-5 md:mb-6 text-sm">
                                                     {plan.features.map((f, i) => (
@@ -337,7 +339,7 @@ export default function Billing({
                                             <div className="text-xs md:text-sm text-verbena-muted">{formatDate(inv.issued_at)}</div>
                                         </div>
                                         <div className="flex items-center gap-3 md:gap-4 flex-wrap">
-                                            <div className="font-mono text-verbena-text text-sm">${inv.amount}.00</div>
+                                            <div className="font-mono text-verbena-text text-sm">{rs(inv.amount)}</div>
                                             <span className={`text-xs px-3 py-1 rounded font-medium whitespace-nowrap ${inv.status === 'paid' ? 'text-green-600 bg-green-50' : 'text-amber-600 bg-amber-50'}`}>
                                                 {inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}
                                             </span>
@@ -476,7 +478,7 @@ function PaymentSubmitModal({
                     <div>
                         <h3 className="font-serif text-lg md:text-2xl text-verbena-text">Submit Payment Proof</h3>
                         <div className="text-xs text-verbena-muted mt-1">
-                            Invoice {invoice.invoice_number} · ${invoice.amount}.00
+                            Invoice {invoice.invoice_number} · {rs(invoice.amount)}
                         </div>
                         <div className="text-xs text-verbena-muted mt-1">
                             Manual payments only for now. Card payments are coming soon.

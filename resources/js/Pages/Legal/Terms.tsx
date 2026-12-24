@@ -29,7 +29,7 @@ export default function Terms() {
                 You are responsible for maintaining the confidentiality of your account credentials and for all activity under your account. Subscription fees are invoiced monthly in advance and are non-refundable except as described in our Refund Policy.
             </p>
             <ul>
-                <li>Plans start at $400/month and are invoiced on the same day each month</li>
+                <li>Plans start at Rs 2,999/month and are invoiced on the same day each month</li>
                 <li>You pay by bank transfer or a supported wallet and submit the transaction reference from your Billing page; a plan or upgrade starts once we confirm the payment</li>
                 <li>Each plan includes a set number of blog posts, social posts and emails per month; unused pieces do not carry over</li>
                 <li>You may cancel anytime; access continues until the end of your current billing period</li>

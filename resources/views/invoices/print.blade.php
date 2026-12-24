@@ -102,7 +102,7 @@
                         <div class="desc">Verbena Content Subscription</div>
                         <div class="sub">Monthly retainer — {{ ucfirst($subscription->plan ?? 'growth') }} plan</div>
                     </td>
-                    <td class="right">${{ number_format($invoice->amount, 2) }}</td>
+                    <td class="right">Rs {{ number_format($invoice->amount) }}</td>
                 </tr>
             </tbody>
         </table>
@@ -112,15 +112,15 @@
             <div class="total-box">
                 <div class="total-line">
                     <span>Subtotal</span>
-                    <span>${{ number_format($invoice->amount, 2) }}</span>
+                    <span>Rs {{ number_format($invoice->amount) }}</span>
                 </div>
                 <div class="total-line">
                     <span>Tax</span>
-                    <span>$0.00</span>
+                    <span>Rs 0</span>
                 </div>
                 <div class="total-line final">
                     <span>Total</span>
-                    <span class="amount">${{ number_format($invoice->amount, 2) }}</span>
+                    <span class="amount">Rs {{ number_format($invoice->amount) }}</span>
                 </div>
             </div>
         </div>

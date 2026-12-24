@@ -4,6 +4,7 @@ import WelcomeModal from '@/Components/WelcomeModal';
 import OnboardingChecklist from '@/Components/OnboardingChecklist';
 import { useState } from 'react';
 import { Star, X } from 'lucide-react';
+import { rs } from '@/lib/money';
 
 interface ContentItem {
     id: number;
@@ -242,7 +243,7 @@ export default function Dashboard({
                             </div>
                             <div className="font-serif text-xl sm:text-2xl md:text-3xl mb-2 truncate">{planName}</div>
                             <div className="text-verbena-cream/60 text-xs md:text-sm mb-4 md:mb-6">
-                                ${planPrice}/month · Renews {renewsAt}
+                                {rs(planPrice)}/month · Renews {renewsAt}
                             </div>
                             {planFeatures.length > 0 && (
                                 <div className="space-y-1.5 md:space-y-2 mb-4 md:mb-6 text-xs md:text-sm">

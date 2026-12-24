@@ -132,9 +132,10 @@ return [
     'trial_days' => (int) env('TRIAL_DAYS', 30),
 
     'plans' => [
-        'starter' => ['price' => 400, 'limits' => ['blog' => 2, 'social' => 10, 'email' => 0]],
-        'growth' => ['price' => 800, 'limits' => ['blog' => 4, 'social' => 20, 'email' => 2]],
-        'premium' => ['price' => 1500, 'limits' => ['blog' => 8, 'social' => 40, 'email' => 4]],
+        // Monthly prices in Pakistani rupees.
+        'starter' => ['price' => (int) env('PRICE_STARTER', 2999), 'limits' => ['blog' => 2, 'social' => 10, 'email' => 0]],
+        'growth' => ['price' => (int) env('PRICE_GROWTH', 5999), 'limits' => ['blog' => 4, 'social' => 20, 'email' => 2]],
+        'premium' => ['price' => (int) env('PRICE_PREMIUM', 11999), 'limits' => ['blog' => 8, 'social' => 40, 'email' => 4]],
     ],
 
     /*

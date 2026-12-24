@@ -1,6 +1,7 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
+import { rs } from '@/lib/money';
 
 interface ClientRow {
     id: number;
@@ -108,7 +109,7 @@ export default function AdminClients({ clients }: Props) {
                                     <td className="px-6 py-4">
                                         <div className="text-sm text-gray-900 capitalize">{client.plan || '—'}</div>
                                         <div className="text-xs text-gray-500">
-                                            {client.price ? `$${client.price}/mo` : '—'}
+                                            {client.price ? `${rs(client.price)}/mo` : '—'}
                                         </div>
                                     </td>
                                     <td className="px-6 py-4">

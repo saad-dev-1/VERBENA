@@ -7,6 +7,7 @@ import { Lock, Star } from 'lucide-react';
 import { useStartLink } from '@/hooks/useStartLink';
 import Cover from '@/Components/Cover';
 import ExampleTag from '@/Components/ExampleTag';
+import { rs, usePlanPrices } from '@/lib/money';
 
 /** Hero entrance timing for the CSS .rise animation (app.css), which starts on first paint. */
 const enter = (delayMs: number, y?: number, scale?: number) =>
@@ -87,6 +88,7 @@ export default function Home({
     featuredCaseStudies = [],
 }: Props) {
     const start = useStartLink();
+    const prices = usePlanPrices();
 
     return (
         <PublicLayout>
@@ -144,7 +146,7 @@ export default function Home({
                         </div>
 
                         <ul style={enter(280)} className="rise mt-7 lg:mt-12 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2.5 text-sm text-verbena-cream/60">
-                            {['Drafts in about 30 seconds', 'Nothing goes live without you', 'Plans from $400 a month'].map((item) => (
+                            {['Drafts in about 30 seconds', 'Nothing goes live without you', `Plans from ${rs(prices.starter)} a month`].map((item) => (
                                 <li key={item} className="flex items-center gap-2">
                                     <span className="w-4 h-4 rounded-full bg-verbena-gold/15 flex items-center justify-center shrink-0" aria-hidden>
                                         <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-verbena-gold" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2.5 6.5l2.2 2L9.5 3.5" /></svg>
@@ -252,7 +254,7 @@ export default function Home({
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 md:gap-8">
                         {[
                             { value: '7 days', label: 'First Delivery' },
-                            { value: '$400', label: 'Starting Plan' },
+                            { value: rs(prices.starter), label: 'Starting Plan' },
                             { value: '3', label: 'Content Formats' },
                             { value: '0', label: 'Long Contracts' },
                         ].map((item, i) => (
@@ -286,7 +288,7 @@ export default function Home({
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-6 lg:gap-8">
                         {[
                             { title: 'Slow Output', body: 'Waiting weeks for a single blog post. By the time it publishes, the trend is gone.' },
-                            { title: 'High Cost', body: 'Agencies charge $500+ per piece. Freelancers disappear mid-project. Quality is a coin flip.' },
+                            { title: 'High Cost', body: 'Agencies charge thousands of rupees per piece. Freelancers disappear mid-project. Quality is a coin flip.' },
                             { title: 'Low ROI', body: 'Content gets published and forgotten. No ranking, no traffic, no leads. Just noise.' },
                         ].map((item, i) => (
                             <div
@@ -568,21 +570,21 @@ export default function Home({
                         {[
                             {
                                 name: 'Starter',
-                                price: '$400',
+                                price: rs(prices.starter),
                                 tagline: 'For small businesses testing content.',
                                 features: ['2 blog posts/month', '10 social posts/month', 'Basic keyword research', 'Email support'],
                                 popular: false,
                             },
                             {
                                 name: 'Growth',
-                                price: '$800',
+                                price: rs(prices.growth),
                                 tagline: 'For growing businesses ready to scale.',
                                 features: ['4 blog posts/month', '20 social posts/month', '2 emails/month', 'SEO optimization', 'Monthly reports', 'Priority support'],
                                 popular: true,
                             },
                             {
                                 name: 'Premium',
-                                price: '$1,500',
+                                price: rs(prices.premium),
                                 tagline: 'For businesses that want full content coverage.',
                                 features: ['8 blog posts/month', '40 social posts/month', '4 emails/month', 'Full SEO + strategy', 'Bi-weekly reports', 'Dedicated Slack channel'],
                                 popular: false,

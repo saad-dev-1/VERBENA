@@ -345,11 +345,11 @@
                 </div>
                 <div class="metric">
                     <div class="metric-label">MRR</div>
-                    <div class="metric-value">${{ number_format($mrr) }}</div>
+                    <div class="metric-value">Rs {{ number_format($mrr) }}</div>
                 </div>
                 <div class="metric">
                     <div class="metric-label">Total Revenue</div>
-                    <div class="metric-value">${{ number_format((int) $totalRevenue) }}</div>
+                    <div class="metric-value">Rs {{ number_format((int) $totalRevenue) }}</div>
                 </div>
             </div>
         </div>
@@ -383,7 +383,7 @@
                             <td class="plan-cell">{{ $client['plan'] }}</td>
                             <td class="text-right price-cell">
                                 @if($client['price'] > 0)
-                                    ${{ number_format($client['price']) }}
+                                    Rs {{ number_format($client['price']) }}
                                 @else
                                     —
                                 @endif
@@ -395,7 +395,7 @@
                             </td>
                             <td class="text-right money-cell">{{ $client['content_count'] }}</td>
                             <td class="text-right money-cell {{ $client['total_paid'] > 0 ? 'money-positive' : 'money-muted' }}">
-                                ${{ number_format($client['total_paid']) }}
+                                Rs {{ number_format($client['total_paid']) }}
                             </td>
                             <td class="email-cell">{{ $client['created_at']->format('M j, Y') }}</td>
                         </tr>

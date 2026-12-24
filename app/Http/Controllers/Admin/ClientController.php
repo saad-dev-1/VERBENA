@@ -118,8 +118,8 @@ class ClientController extends Controller
             fputcsv($file, [
                 $activeCount,
                 $suspendedCount,
-                '$'.number_format($mrr),
-                '$'.number_format((int) $totalRevenue),
+                'Rs '.number_format($mrr),
+                'Rs '.number_format((int) $totalRevenue),
             ]);
             fputcsv($file, []);
             fputcsv($file, []);
@@ -143,10 +143,10 @@ class ClientController extends Controller
                     $this->csvText($client->user?->email),
                     $this->csvText($client->industry),
                     $sub?->plan ? ucfirst($sub->plan) : 'No Plan',
-                    $sub?->price ? '$'.number_format($sub->price).'/mo' : '—',
+                    $sub?->price ? 'Rs '.number_format($sub->price).'/mo' : '—',
                     ucfirst($client->status),
                     $client->content_pieces_count,
-                    '$'.number_format((int) $totalPaid),
+                    'Rs '.number_format((int) $totalPaid),
                     $client->created_at->format('M j, Y'),
                 ]);
             }

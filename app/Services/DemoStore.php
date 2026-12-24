@@ -88,12 +88,12 @@ class DemoStore
             $this->addTicket($lumen, $owner, $admin);
 
             // An upgrade-style invoice waiting for the admin to check the proof.
-            $unpaid = $this->invoice($lumen, 1500, now()->subDays(2), 'unpaid');
+            $unpaid = $this->invoice($lumen, (int) config('verbena.plans.premium.price'), now()->subDays(2), 'unpaid');
             PaymentSubmission::create([
                 'client_id' => $lumen->id,
                 'invoice_id' => $unpaid->id,
-                'amount' => 1500,
-                'currency' => 'USD',
+                'amount' => (int) config('verbena.plans.premium.price'),
+                'currency' => 'PKR',
                 'method' => 'bank_transfer',
                 'reference_number' => 'MZN-48213907',
                 'client_notes' => 'Paid from our business account this morning.',

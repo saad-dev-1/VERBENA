@@ -1,5 +1,6 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, Link } from '@inertiajs/react';
+import { rs } from '@/lib/money';
 
 interface Stats {
     total_clients: number;
@@ -20,10 +21,10 @@ interface Props {
 
 export default function AdminDashboard({ stats, recentClients, recentContent }: Props) {
     const statCards = [
-        { label: 'MRR', value: `$${stats.mrr.toLocaleString()}`, change: `${stats.active_clients} active subs`, trend: 'up' },
-        { label: 'ARR', value: `$${stats.arr.toLocaleString()}`, change: 'Annual run rate', trend: 'up' },
+        { label: 'MRR', value: rs(stats.mrr), change: `${stats.active_clients} active subs`, trend: 'up' },
+        { label: 'ARR', value: rs(stats.arr), change: 'Annual run rate', trend: 'up' },
         { label: 'Total Clients', value: stats.total_clients.toString(), change: `${stats.active_clients} active`, trend: 'up' },
-        { label: 'Total Revenue', value: `$${stats.total_revenue.toLocaleString()}`, change: 'Lifetime paid', trend: 'up' },
+        { label: 'Total Revenue', value: rs(stats.total_revenue), change: 'Lifetime paid', trend: 'up' },
         { label: 'Total Content', value: stats.total_content.toString(), change: `${stats.published_content} published`, trend: 'neutral' },
         { label: 'Pending Review', value: stats.pending_content.toString(), change: 'Needs attention', trend: stats.pending_content > 0 ? 'neutral' : 'up' },
     ];

@@ -2,6 +2,7 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, router, Link } from '@inertiajs/react';
 import { useState } from 'react';
 import { X, DollarSign, Users, TrendingUp, Ban, CheckCircle2 } from 'lucide-react';
+import { rs } from '@/lib/money';
 
 interface Referral {
     id: number;
@@ -78,11 +79,11 @@ export default function Referrals({ referrals, stats, filters }: Props) {
                 </div>
                 <div className="bg-gray-900 text-white rounded-lg p-4">
                     <div className="font-mono text-xs uppercase tracking-widest text-red-500 mb-2">Pending Payouts</div>
-                    <div className="font-serif text-2xl md:text-3xl">${stats.pending_payouts.toFixed(0)}</div>
+                    <div className="font-serif text-2xl md:text-3xl">{rs(stats.pending_payouts)}</div>
                 </div>
                 <div className="bg-white border border-gray-200 rounded-lg p-4">
                     <div className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-2">Total Paid Out</div>
-                    <div className="font-serif text-2xl md:text-3xl">${stats.total_paid.toFixed(0)}</div>
+                    <div className="font-serif text-2xl md:text-3xl">{rs(stats.total_paid)}</div>
                 </div>
             </div>
 
@@ -208,7 +209,7 @@ function PayoutModal({ referral, onClose }: { referral: Referral; onClose: () =>
                 </div>
                 <form onSubmit={handleSubmit} className="p-4 md:p-6 space-y-4">
                     <div className="text-sm text-gray-500">
-                        Paying <strong>{referral.referrer?.company_name}</strong>. Pending balance: <strong>${pending.toFixed(2)}</strong>
+                        Paying <strong>{referral.referrer?.company_name}</strong>. Pending balance: <strong>{rs(pending)}</strong>
                     </div>
                     <div>
                         <label className="font-mono text-xs uppercase tracking-widest text-gray-500 block mb-2">Amount ($)</label>

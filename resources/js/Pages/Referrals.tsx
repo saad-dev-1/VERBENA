@@ -2,6 +2,7 @@ import AppLayout from '@/Layouts/AppLayout';
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
 import { Copy, Check, Users, DollarSign, TrendingUp, Clock, Link as LinkIcon } from 'lucide-react';
+import { rs } from '@/lib/money';
 
 interface Referral {
     id: number;
@@ -126,7 +127,7 @@ export default function Referrals({ referralCode, referralLink, stats, referrals
                         </div>
                     </div>
                     <div className="font-serif text-2xl md:text-3xl text-verbena-text">
-                        ${stats.total_earned.toFixed(2)}
+                        {rs(stats.total_earned)}
                     </div>
                 </div>
                 <div className="bg-verbena-surface border border-verbena-border rounded-lg p-4 md:p-6">
@@ -137,7 +138,7 @@ export default function Referrals({ referralCode, referralLink, stats, referrals
                         </div>
                     </div>
                     <div className="font-serif text-2xl md:text-3xl text-verbena-text">
-                        ${stats.pending_balance.toFixed(2)}
+                        {rs(stats.pending_balance)}
                     </div>
                 </div>
                 <div className="bg-verbena-surface border border-verbena-border rounded-lg p-4 md:p-6">
@@ -159,7 +160,7 @@ export default function Referrals({ referralCode, referralLink, stats, referrals
                         </div>
                     </div>
                     <div className="font-serif text-2xl md:text-3xl text-verbena-text">
-                        ${stats.total_paid.toFixed(2)}
+                        {rs(stats.total_paid)}
                     </div>
                 </div>
             </div>
@@ -186,8 +187,8 @@ export default function Referrals({ referralCode, referralLink, stats, referrals
                                 </div>
                                 <div className="flex items-center gap-3 flex-wrap">
                                     <div className="text-right">
-                                        <div className="text-sm font-mono text-verbena-text">${r.total_earned.toFixed(2)}</div>
-                                        <div className="text-xs text-verbena-muted">${r.pending_balance.toFixed(2)} pending</div>
+                                        <div className="text-sm font-mono text-verbena-text">{rs(r.total_earned)}</div>
+                                        <div className="text-xs text-verbena-muted">{rs(r.pending_balance)} pending</div>
                                     </div>
                                     <span className={`text-xs px-3 py-1 rounded font-medium ${statusBadge(r.status)}`}>
                                         {r.status}
@@ -217,7 +218,7 @@ export default function Referrals({ referralCode, referralLink, stats, referrals
                                         {c.invoice_number ?? '—'}
                                     </div>
                                     <div className="text-xs text-verbena-muted">
-                                        Invoice: ${c.invoice_amount.toFixed(2)} · {formatDate(c.created_at)}
+                                        Invoice: {rs(c.invoice_amount)} · {formatDate(c.created_at)}
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3">

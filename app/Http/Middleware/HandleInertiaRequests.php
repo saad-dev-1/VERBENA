@@ -47,6 +47,8 @@ class HandleInertiaRequests extends Middleware
             'trial' => fn () => $user && ! $user->is_admin ? $user->client()?->trial() : null,
             'impersonating' => Impersonation::active(),
             'contactEmail' => config('verbena.contact_email'),
+            // Monthly plan prices in rupees, for the pricing pages and billing.
+            'prices' => collect(config('verbena.plans'))->map(fn ($plan) => (int) $plan['price']),
             'demo' => [
                 'enabled' => (bool) config('verbena.demo_enabled'),
                 'registration' => (bool) config('verbena.registration_enabled', true),

@@ -3,13 +3,15 @@ import { Link } from '@inertiajs/react';
 import SEO from '@/Components/SEO';
 import PageHero, { Accent } from '@/Components/PageHero';
 import { useStartLink } from '@/hooks/useStartLink';
+import { rs, usePlanPrices } from '@/lib/money';
 
 export default function Pricing() {
     const start = useStartLink();
+    const prices = usePlanPrices();
     const tiers = [
         {
             name: 'Starter',
-            price: '$400',
+            price: rs(prices.starter),
             tagline: 'For small businesses testing content.',
             features: [
                 { text: '2 blog posts/month', included: true },
@@ -23,7 +25,7 @@ export default function Pricing() {
         },
         {
             name: 'Growth',
-            price: '$800',
+            price: rs(prices.growth),
             tagline: 'For growing businesses ready to scale.',
             popular: true,
             features: [
@@ -38,7 +40,7 @@ export default function Pricing() {
         },
         {
             name: 'Premium',
-            price: '$1,500',
+            price: rs(prices.premium),
             tagline: 'For businesses that want full coverage.',
             features: [
                 { text: '8 blog posts/month', included: true },
@@ -56,7 +58,7 @@ export default function Pricing() {
         <PublicLayout>
             <SEO
                 title="Pricing — Simple, Transparent Content Plans"
-                description="30-day free trial. No hidden fees. No long-term contracts. Cancel anytime. Plans from $400/month."
+                description="30-day free trial. No hidden fees. No long-term contracts. Cancel anytime. Plans from Rs 2,999/month."
                 keywords="content pricing, content marketing plans, blog subscription"
             />
 

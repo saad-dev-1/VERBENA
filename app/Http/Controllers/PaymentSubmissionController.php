@@ -100,7 +100,7 @@ class PaymentSubmissionController extends Controller
             'invoice_id' => $invoice->id,
             'subscription_id' => $client->subscription()->whereIn('status', ['active', 'cancelled'])->latest()->value('id'),
             'amount' => $invoice->amount,
-            'currency' => 'USD',
+            'currency' => 'PKR',
             'method' => $validated['method'],
             'reference_number' => $validated['reference_number'] ?? null,
             'proof_path' => $proofPath,

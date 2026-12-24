@@ -41,7 +41,7 @@
                                     </tr>
                                     <tr>
                                         <td style="font-size: 13px; color: #6B6B6B; padding: 6px 0;">Monthly price</td>
-                                        <td style="font-size: 13px; color: #0F0F0F; text-align: right; font-family: monospace;">${{ number_format($subscription->price) }}/mo</td>
+                                        <td style="font-size: 13px; color: #0F0F0F; text-align: right; font-family: monospace;">Rs {{ number_format($subscription->price) }}/mo</td>
                                     </tr>
                                     <tr>
                                         <td style="font-size: 13px; color: #6B6B6B; padding: 6px 0;">First invoice</td>

@@ -33,7 +33,7 @@ class BillingTest extends TestCase
         $this->actingAs($user)->post('/billing/upgrade', ['plan' => 'growth'])->assertSessionHasNoErrors();
 
         $invoice = Invoice::where('client_id', $client->id)->where('plan', 'growth')->sole();
-        $this->assertSame(400, $invoice->amount);
+        $this->assertSame(config('verbena.plans.growth.price') - config('verbena.plans.starter.price'), $invoice->amount);
         $this->assertSame('unpaid', $invoice->status);
         $this->assertSame('starter', $client->subscription()->first()->plan);
     }
@@ -47,7 +47,7 @@ class BillingTest extends TestCase
 
         $invoice = Invoice::where('client_id', $client->id)->whereNotNull('plan')->sole();
         $this->assertSame('premium', $invoice->plan);
-        $this->assertSame(1100, $invoice->amount);
+        $this->assertSame(config('verbena.plans.premium.price') - config('verbena.plans.starter.price'), $invoice->amount);
     }
 
     public function test_approving_the_payment_switches_the_plan(): void
@@ -66,7 +66,7 @@ class BillingTest extends TestCase
         $this->assertSame('paid', $invoice->fresh()->status);
         $subscription = $client->subscription()->first();
         $this->assertSame('growth', $subscription->plan);
-        $this->assertSame(800, $subscription->price);
+        $this->assertSame(config('verbena.plans.growth.price'), $subscription->price);
     }
 
     public function test_moving_to_a_cheaper_plan_applies_at_once(): void

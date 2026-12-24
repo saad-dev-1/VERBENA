@@ -43,13 +43,13 @@ export default function About() {
                             Verbena started with a simple question: <em>why is content so expensive and slow?</em>
                         </p>
                         <p>
-                            Agencies charge hundreds of dollars for a single blog post. Freelancers vanish mid-project. And AI tools on their own produce generic drafts that sound like everyone else.
+                            Agencies charge thousands of rupees for a single blog post. Freelancers vanish mid-project. And AI tools on their own produce generic drafts that sound like everyone else.
                         </p>
                         <p>
                             We asked: what if we could combine <strong>AI's speed with human craft</strong>?
                         </p>
                         <p>
-                            The result: Verbena. An AI-native content studio delivering high-quality content to businesses starting at <strong>$400/month</strong> — content that actually ranks, converts, and grows.
+                            The result: Verbena. An AI-native content studio delivering high-quality content to businesses starting at <strong>Rs 2,999/month</strong> — content that actually ranks, converts, and grows.
                         </p>
                     </div>
                 </div>

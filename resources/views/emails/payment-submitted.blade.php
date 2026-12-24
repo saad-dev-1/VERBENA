@@ -25,7 +25,7 @@
                 </tr>
                 <tr>
                     <td style="padding: 8px 0; color: #6E6A63;">Amount</td>
-                    <td style="padding: 8px 0; font-weight: 600;">${{ number_format($submission->amount, 2) }} {{ $submission->currency }}</td>
+                    <td style="padding: 8px 0; font-weight: 600;">Rs {{ number_format($submission->amount) }} {{ $submission->currency }}</td>
                 </tr>
                 <tr>
                     <td style="padding: 8px 0; color: #6E6A63;">Method</td>

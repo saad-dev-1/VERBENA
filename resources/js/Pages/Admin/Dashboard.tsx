@@ -2,6 +2,7 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, Link } from '@inertiajs/react';
 import { BarChart3, ExternalLink } from 'lucide-react';
 import { TrendingUp, TrendingDown, Users, FileText, DollarSign, AlertCircle, Download, LifeBuoy, Mail } from 'lucide-react';
+import { rs } from '@/lib/money';
 
 interface Stats {
     total_clients: number;
@@ -67,7 +68,7 @@ export default function AdminDashboard({
     const primaryStats = [
         {
             label: 'MRR',
-            value: `$${stats.mrr.toLocaleString()}`,
+            value: rs(stats.mrr),
             subtext: `${stats.active_clients} active subscriptions`,
             icon: DollarSign,
             color: 'text-green-600',
@@ -75,7 +76,7 @@ export default function AdminDashboard({
         },
         {
             label: 'ARR',
-            value: `$${stats.arr.toLocaleString()}`,
+            value: rs(stats.arr),
             subtext: 'Annual run rate',
             icon: TrendingUp,
             color: 'text-blue-600',
@@ -83,8 +84,8 @@ export default function AdminDashboard({
         },
         {
             label: 'Total Revenue',
-            value: `$${stats.total_revenue.toLocaleString()}`,
-            subtext: stats.unpaid_revenue > 0 ? `$${stats.unpaid_revenue} unpaid` : 'All invoices paid',
+            value: rs(stats.total_revenue),
+            subtext: stats.unpaid_revenue > 0 ? `${rs(stats.unpaid_revenue)} unpaid` : 'All invoices paid',
             icon: DollarSign,
             color: 'text-red-600',
             bg: 'bg-red-600/10',
@@ -191,7 +192,7 @@ export default function AdminDashboard({
                     </div>
                     <div className="sm:text-right shrink-0">
                         <div className="font-serif text-xl sm:text-2xl md:text-3xl text-gray-900 break-words">
-                            ${stats.total_revenue.toLocaleString()}
+                            {rs(stats.total_revenue)}
                         </div>
                         <div className="font-mono text-xs text-green-600 uppercase tracking-wider">
                             Total
@@ -207,7 +208,7 @@ export default function AdminDashboard({
                             <div key={i} className="flex-1 h-full flex flex-col items-center gap-1.5 sm:gap-2 md:gap-3 min-w-0">
                                 <div className="flex-1 w-full flex flex-col justify-end items-center gap-1.5 sm:gap-2">
                                     <div className="text-[9px] sm:text-xs text-gray-500 font-mono truncate max-w-full">
-                                        ${revenue.toLocaleString()}
+                                        {rs(revenue)}
                                     </div>
                                     <div
                                         className="w-full max-w-[64px] bg-gradient-to-t from-verbena-gold-dark to-verbena-gold rounded-t transition-all duration-500 hover:opacity-80"
@@ -250,7 +251,7 @@ export default function AdminDashboard({
                                     </div>
                                     <div className="text-right shrink-0">
                                         <div className="font-serif text-sm sm:text-base md:text-lg text-gray-900">
-                                            ${client.total_paid.toLocaleString()}
+                                            {rs(client.total_paid)}
                                         </div>
                                         <div className="text-[10px] sm:text-xs text-gray-500 capitalize">
                                             {client.plan || '—'}

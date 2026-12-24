@@ -25,7 +25,7 @@
             <table style="width: 100%; border-collapse: collapse; margin: 24px 0; padding: 16px; background: #F5F1EA; border-radius: 6px; font-size: 14px;">
                 <tr>
                     <td style="padding: 10px 16px; color: #6E6A63;">Amount</td>
-                    <td style="padding: 10px 16px; text-align: right; font-weight: 600;">${{ number_format($submission->amount, 2) }}</td>
+                    <td style="padding: 10px 16px; text-align: right; font-weight: 600;">Rs {{ number_format($submission->amount) }}</td>
                 </tr>
                 <tr>
                     <td style="padding: 10px 16px; color: #6E6A63;">Method</td>
